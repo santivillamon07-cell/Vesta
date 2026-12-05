@@ -3317,7 +3317,7 @@ function renderAlarms(){
 }
 
 function toggleAlarm(id){const a=alarms.find(x=>x.id===id);if(!a)return;a.active=!a.active;if(!a.active)stopAlarm(id);renderAlarms();saveStorage();if(a.active)requestWakeLock();else releaseWakeLockIfIdle();showBanner(a.active?'Alarma activada':'Alarma desactivada',3000,a.active?'ok':'info');}
-function deleteAlarm(id){stopAlarm(id);const i=alarms.findIndex(x=>x.id===id);if(i>-1){try{localStorage.removeItem('bat_audio_'+id);}catch(e){}alarms.splice(i,1);}renderAlarms();saveStorage();showBanner('Alarma eliminada',3000,'danger');}
+function deleteAlarm(id){stopAlarm(id);const i=alarms.findIndex(x=>x.id===id);if(i>-1){try{localStorage.removeItem('bat_audio_'+id);}catch(e){}idbDel('alarm_audio_'+id);_audioWritten.delete(id);alarms.splice
 // ── Reproducción de audio robusta ───────────────────────────────────────────
 // Detecta si un dataURL corresponde a un video (mp4/mov/webm/etc.). Los archivos
 // de video deben reproducirse en un <video> y no en un <audio>, porque muchos
@@ -4729,7 +4729,7 @@ function calKeyDate(k){const p=calKeyParts(k);return new Date(p.y,p.m,p.d);}
 function calDateKey(dt){return calKey(dt.getFullYear(),dt.getMonth(),dt.getDate());}
 function calDisplayDate(k){const{y,m,d}=calKeyParts(k);return `${d} de ${MONTHS_ES[m]} ${y}`;}
 function calShort(k){const{m,d}=calKeyParts(k);return `${d} ${MONTHS_ES_ABBR[m]}`;}
-// "09:30" → "9:30 a. m." (mismo formato de 12 h que las alarmas)
+//mismo formato de 12 h que las alarmas
 function calTime(t){
   if(!t)return '';
   const[h,mm]=t.split(':').map(Number);
@@ -4743,19 +4743,19 @@ function calRangeLabel(start,end,allDay,from,to){
 }
 
 // Qué días tocan algún evento (los rangos pintan todos sus días)
-function calCoverage(){
-  const cov=new Set();
-  Object.keys(calEvents).forEach(k=>{
-    (calEvents[k]||[]).forEach(ev=>{
-      cov.add(k);
-      if(ev.end&&ev.end>k){
-        const dt=calKeyDate(k);
-        for(let i=0;i<400;i++){dt.setDate(dt.getDate()+1);const kk=calDateKey(dt);cov.add(kk);if(kk>=ev.end)break;}
-      }
+  function calCoverage() {
+    const cov = new Set();
+    Object.keys(calEvents).forEach(k => {
+      (calEvents[k] || []).forEach(ev => {
+        cov.add(k);
+        if (ev.end && ev.end > k) {
+          const dt = calKeyDate(k);
+          for (let i = 0; i < 400; i++) { dt.setDate(dt.getDate() + 1); const kk = calDateKey(dt); cov.add(kk); if (kk >= ev.end) break; }
+        }
+      });
     });
-  });
-  return cov;
-}
+    return cov;
+  }
 
 // Arma la grilla del mes (de lunes a domingo, con los días de los meses
 // vecinos para completar las semanas). Solo se reconstruye al cambiar de
@@ -4938,10 +4938,20 @@ function saveStorage(){
     // localStorage escribe de forma síncrona (congela la interfaz). Antes se
     // reescribían TODOS en cada guardado, aunque solo hubieras apagado un
     // interruptor. Ahora solo se escribe el que realmente cambió.
-    alarms.forEach(a=>{
-      if(!a.audioDataUrl)return;
-      if(_audioWritten.get(a.id)===a.audioDataUrl)return;
-      try{localStorage.setItem('bat_audio_'+a.id,a.audioDataUrl);_audioWritten.set(a.id,a.audioDataUrl);}catch(e){}
+    // Los sonidos van a IndexedDB: tiene mucho más espacio y no congela la app.
+    alarms.forEach(a => {
+      if (!a.audioDataUrl) {
+        // Le quitaste el sonido a la alarma: borrarlo también del disco.
+        if (_audioWritten.has(a.id)) { _audioWritten.delete(a.id); idbDel('alarm_audio_' + a.id); }
+        return;
+      }
+      if (_audioWritten.get(a.id) === a.audioDataUrl) return;
+      _audioWritten.set(a.id, a.audioDataUrl);
+      idbSet('alarm_audio_' + a.id, a.audioDataUrl).then(ok => {
+        if (ok) { try { localStorage.removeItem('bat_audio_' + a.id); } catch (e) { } return; }
+        _audioWritten.delete(a.id); // se reintenta en el próximo guardado
+        showBanner('No hay espacio para guardar el sonido de "' + a.label + '". Probá con un audio más corto.', 6000, 'danger');
+      });
     });
     localStorage.setItem('bat_salary',salary!==null?String(salary):'');
     localStorage.setItem('bat_expenses',JSON.stringify(expenses));
@@ -4956,9 +4966,8 @@ function loadStorage(){
       if(!x||typeof x!=='object')return;
       const id=Safe.id(x.id),h24=Safe.num(x.h24,0,23),mm=Safe.num(x.mm,0,59);
       if(typeof id!=='number'||h24===null||mm===null)return;
-      const audioUrl=Safe.dataUrl(localStorage.getItem('bat_audio_'+id)||x.audioDataUrl,['audio','video']);
-      if(audioUrl)_audioWritten.set(id,audioUrl);   // ya está en disco: no reescribirlo
-      alarms.push({audio:null,paused:false,id,h24:Math.round(h24),mm:Math.round(mm),
+      const audioUrl = Safe.dataUrl(localStorage.getItem('bat_audio_' + id) || x.audioDataUrl, ['audio', 'video']);
+      alarms.push({audio: null, paused: false, id, h24: Math.round(h24), mm: Math.round(mm),
         label:Safe.text(x.label,30)||'Alarma',
         days:Array.isArray(x.days)?x.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6):[],
         audioName:Safe.text(x.audioName,80)||null,active:x.active===true,audioDataUrl:audioUrl});
@@ -4990,6 +4999,24 @@ function loadStorage(){
     if(lastTab&&/^[a-z]{3,12}$/.test(lastTab)&&document.getElementById('page-'+lastTab)){setTimeout(()=>switchTab(lastTab),0);}
   }catch(e){console.warn('loadStorage:',e);}
 }
+  // Carga los sonidos de las alarmas desde IndexedDB (alarm_audio_<id>).
+  // Si un sonido todavía estaba en localStorage (versión vieja), lo pasa a
+  // IndexedDB una sola vez y lo borra de localStorage para liberar espacio.
+  function loadAlarmAudios() {
+    alarms.forEach(a => {
+      idbGet('alarm_audio_' + a.id, null).then(v => {
+        const url = Safe.dataUrl(v, ['audio', 'video']);
+        if (url) { a.audioDataUrl = url; _audioWritten.set(a.id, url); return; }
+        if (!a.audioDataUrl) return;
+        const legacy = a.audioDataUrl;
+        idbSet('alarm_audio_' + a.id, legacy).then(ok => {
+          if (!ok) return;
+          _audioWritten.set(a.id, legacy);
+          try { localStorage.removeItem('bat_audio_' + a.id); } catch (e) { }
+        });
+      });
+    });
+  }
 
 // ── Audio unlock para iOS ──────────────────────────────────────────────────
 // iOS requiere que el audio sea iniciado desde un gesto del usuario.
@@ -5027,6 +5054,7 @@ function loadStorage(){
 })();
 
 loadStorage();
+loadAlarmAudios();
 expenseMigratePalette();
 renderAlarms();startWatching();renderBudgetFields();renderCalendar();
 
