@@ -3317,8 +3317,7 @@ function renderAlarms(){
 }
 
 function toggleAlarm(id){const a=alarms.find(x=>x.id===id);if(!a)return;a.active=!a.active;if(!a.active)stopAlarm(id);renderAlarms();saveStorage();if(a.active)requestWakeLock();else releaseWakeLockIfIdle();showBanner(a.active?'Alarma activada':'Alarma desactivada',3000,a.active?'ok':'info');}
-function deleteAlarm(id){stopAlarm(id);const i=alarms.findIndex(x=>x.id===id);if(i>-1){try{localStorage.removeItem('bat_audio_'+id);}catch(e){}idbDel('alarm_audio_'+id);_audioWritten.delete(id);alarms.splice
-// ── Reproducción de audio robusta ───────────────────────────────────────────
+function deleteAlarm(id) { stopAlarm(id); const i = alarms.findIndex(x => x.id === id); if (i > -1) { try { localStorage.removeItem('bat_audio_' + id); } catch (e) { } idbDel('alarm_audio_' + id); _audioWritten.delete(id); alarms.splice(i, 1); } renderAlarms(); saveStorage(); showBanner('Alarma eliminada', 3000, 'danger'); }// ── Reproducción de audio robusta ───────────────────────────────────────────
 // Detecta si un dataURL corresponde a un video (mp4/mov/webm/etc.). Los archivos
 // de video deben reproducirse en un <video> y no en un <audio>, porque muchos
 // navegadores móviles NO decodifican la pista de audio de un contenedor de video
