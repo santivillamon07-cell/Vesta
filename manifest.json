@@ -1,12 +1,21 @@
 {
+  "id": "./Vesta.html",
   "name": "Vesta",
   "short_name": "Vesta",
+  "description": "Alarmas, temporizador, presupuesto, calendario, armario y gym en una sola app que guarda todo en tu dispositivo.",
+  "lang": "es-CR",
+  "dir": "ltr",
   "start_url": "./Vesta.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#08110c",
   "theme_color": "#08110c",
   "orientation": "portrait",
+  "categories": [
+    "productivity",
+    "lifestyle",
+    "finance"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

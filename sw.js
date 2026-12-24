@@ -1,8 +1,8 @@
 // ── Vesta Service Worker ─────────────────────────────────────────────────
-// Estrategia: cache-first con revalidación en segundo plano (stale-while-
-// revalidate). Esto permite que Vesta funcione 100% offline y que arranque
-// instantáneo, mientras en segundo plano se descarga la versión más nueva
-// para la próxima vez que se abra.
+// Estrategia: el HTML y el manifiesto van network-first (con conexión se ve
+// siempre lo último que se subió a GitHub; sin conexión, la copia guardada).
+// Los íconos van cache-first porque casi nunca cambian. Así Vesta funciona
+// 100% offline y un cambio publicado se ve en la siguiente carga.
 //
 // IMPORTANTE sobre alarmas: este Service Worker NO puede hacer sonar una
 // alarma con el teléfono bloqueado o la app cerrada. Eso solo es posible
@@ -13,7 +13,7 @@
 //      (más confiable en Android/Chrome que "new Notification()" directo).
 //   3) Que al tocar la notificación se enfoque/abra la app.
 
-const CACHE_NAME = 'vesta-cache-v22';
+const CACHE_NAME = 'vesta-cache-v23';
 const CORE_ASSETS = [
   './',
   './Vesta.html',
