@@ -4,7 +4,28 @@ PWA personal de escritorio y teléfono: alarmas, cronómetro, presupuesto, calen
 armario inteligente y rutinas de gym. Todo en JavaScript, CSS y HTML puros, sin
 frameworks ni dependencias de red: una vez instalada funciona completa sin conexión.
 
-Publicada con GitHub Pages desde la raíz del repositorio.
+Publicada con GitHub Pages desde la raíz del repositorio:
+**https://santivillamon07-cell.github.io/Vesta/**
+
+Lighthouse (móvil): **100** rendimiento · **100** accesibilidad · **100** prácticas
+recomendadas · **100** SEO.
+
+---
+
+## Qué hace
+
+| Pestaña | Funciones |
+|---|---|
+| **Alarmas** | Alarmas por día de la semana con tu propio audio o video como tono |
+| **Tiempo** | Cronómetro con vueltas y temporizador con ruedas de duración y timbre propio |
+| **Presupuesto** | Sueldo bruto, descuento CCSS y neto; gastos **fijos** (se repiten cada mes) o del mes; dona de proporciones y gráfico de los **últimos 6 meses** con la diferencia contra el mes anterior |
+| **Calendario** | Eventos de un día o de un rango, con hora o todo el día; eventos que se **repiten cada semana o cada mes**; aviso el día antes, el mismo día y **1 hora antes**; pronóstico del día elegido |
+| **Armario** | Librería de prendas con foto, generador de outfits por colores y clima, IA que describe la prenda y elige el mejor outfit; **historial** de lo que te pusiste: no repite el outfit de hoy ni el de ayer y muestra qué prendas no usás hace 30 días |
+| **Gym** | Rutina por día con series y repeticiones, **descanso entre series** (1:00, 1:30, 2:00) y cargas máximas con **gráfico de progreso** por ejercicio |
+
+> Los avisos del calendario y las alarmas funcionan con Vesta abierta o en segundo
+> plano. Una página web no puede despertarse sola con la app cerrada sin un servidor
+> que le mande notificaciones push, y Vesta prefiere no mandar tus horarios afuera.
 
 ---
 
@@ -31,7 +52,7 @@ Publicada con GitHub Pages desde la raíz del repositorio.
 No hay `.sln` ni `.csproj` a propósito: es un sitio estático, así que el modo
 correcto es abrir la carpeta, no un proyecto.
 
-1. **Archivo → Abrir → Carpeta** y elegí la carpeta `Vesta`.
+1. **Archivo → Abrir → Carpeta** y elegí la carpeta del repositorio (`Vesta-github`).
 2. En el Explorador de soluciones vas a ver los archivos tal cual están en disco.
 3. Para probar: clic derecho sobre `Vesta.html` → **Ver en el explorador**
    (`Ctrl+Shift+W`).
@@ -45,6 +66,31 @@ correcto es abrir la carpeta, no un proyecto.
 > dominio, el navegador busca `sw.js`, no lo encuentra y antes tiraba un warning rojo
 > que parecía un error de Vesta. No lo era: ahora la app lo explica en la consola con
 > un mensaje informativo y sigue funcionando, solo que sin caché offline.
+
+> **Antes de subir cualquier cambio, probalo con F12 → Consola abierta.** El
+> contador de errores de Visual Studio no detecta todo (por ejemplo, una línea
+> cortada que deja una llave sin cerrar), y si el script principal falla, la app
+> publicada queda en blanco. `node --check` sobre el JavaScript también lo detecta.
+>
+> Visual Studio reformatea el código al pegar. Conviene apagarlo en
+> **Herramientas → Opciones → Editor de texto → JavaScript/TypeScript → Formato**
+> (*Dar formato al pegar*).
+
+### Flujo de trabajo con Git
+
+```
+cd "C:\Users\AsusVivobook\Desktop\Python proy\Vesta\Vesta-github"
+git status                 # tiene que decir "working tree clean" antes de empezar
+git pull                   # trae lo que se haya subido desde la web
+# … editar y probar en http://localhost:5500 …
+git add Vesta.html
+git commit -m "Qué cambió"
+git push
+```
+
+Si `git pull` avisa *"local changes would be overwritten"* y esos cambios no sirven
+(reformateos de Visual Studio, por ejemplo), descartalos con
+`git checkout -- Vesta.html` y repetí el `pull`.
 
 ### Ponerlo bajo Git desde Visual Studio
 
@@ -65,7 +111,7 @@ GitHub Pages sirve la rama configurada. Con hacer commit y push alcanza.
 El `sw.js` usa estrategia *network-first* para el HTML, así que la versión nueva
 se ve en la siguiente carga, sin tener que borrar la caché a mano.
 Cada vez que cambie algo estructural, subí el número en `CACHE_NAME`
-(va en `vesta-cache-v20`).
+(va en `vesta-cache-v22`).
 
 ---
 
@@ -238,8 +284,8 @@ de React Bits, sin three.js ni dependencias. Lo dibuja un solo shader de WebGL
 
 - Colores: líneas `#36523f` (verde bosque) y haz `#9ccfa6` (el acento de Vesta).
 - Todas las opciones del componente original están en el objeto `GRIDSCAN`.
-- Tocar la pantalla lanza una onda (`clickEffect:'ping'`) y en compu el túnel sigue
-  al mouse (`parallax`).
+- La onda al tocar la pantalla está apagada (`clickEffect:'none'`; con `'ping'`
+  vuelve). En compu el túnel sigue al mouse (`parallax`).
 - El haz acelera con el mismo motor que antes movía los engranajes: el cronómetro
   corriendo, guardar algo o una alarma sonando.
 - Se dibuja a resolución reducida, se detiene con la app en segundo plano y queda
@@ -250,19 +296,53 @@ de React Bits, sin three.js ni dependencias. Lo dibuja un solo shader de WebGL
 
 ## Privacidad
 
-Vesta no tiene servidores, ni cuentas, ni analítica. La única conexión es a
-[Open-Meteo](https://open-meteo.com) para el clima, con coordenadas redondeadas a ~1 km.
-El `<head>` tiene la prueba:
+Vesta no tiene cuentas ni analítica, y todo se guarda dentro del dispositivo. Solo
+hay dos conexiones, y el `<head>` tiene la prueba:
 
 ```
-connect-src open-meteo → solo el clima; cualquier otra conexión se bloquea
-default-src 'self'   → nada de CDNs, fuentes o scripts externos
-form-action 'none'   → ningún formulario puede enviarse a ningún lado
+connect-src open-meteo + vesta-ia → clima e IA del Armario; cualquier otra conexión se bloquea
+default-src 'self'                → nada de CDNs, fuentes o scripts externos
+form-action 'none'                → ningún formulario puede enviarse a ningún lado
 ```
+
+| Qué sale | A dónde | Cuándo |
+|---|---|---|
+| Coordenadas redondeadas a ~1 km | [Open-Meteo](https://open-meteo.com) | Para el clima |
+| Foto de la prenda (512 px) | Worker `vesta-ia` → Gemini | Solo si usás la IA del Armario |
+| Nombres y colores de los outfits + clima | Worker `vesta-ia` → Gemini | Al tocar *¿Cuál me pongo hoy?* |
+
+Al arrancar, Vesta pide `navigator.storage.persist()` para que el navegador no borre
+los datos por falta de espacio. La placa *Mecanismo* muestra si quedó protegido.
 
 Lo hace cumplir el navegador, no el código. Aunque una línea intentara mandar datos
 afuera, la conexión no saldría. Las fotos del clóset y los audios de las alarmas viven
 como Base64 dentro del dispositivo, por eso `img-src` y `media-src` permiten `data:`.
+
+### IA del Armario (Cloudflare Worker)
+
+`vesta-ia-worker.js` vive en Cloudflare, no en este repositorio. Es el intermediario
+entre Vesta y Gemini:
+
+- La API key está guardada **solo** como secreto `GEMINI_API_KEY` del Worker. Nunca va
+  en `Vesta.html`, en GitHub ni en un chat.
+- Los prompts los arma el Worker. Solo acepta dos acciones (`tag` y `pick`), pedidos
+  `POST` de los orígenes de Vesta y como máximo 1,5 MB.
+- **Límite diario** en el KV `RL`: 40 usos por persona (IP guardada como huella
+  SHA-256) y 200 en total. Se cambian con las variables `LIMIT_IP` y `LIMIT_TOTAL`.
+  Si el KV falla, niega el pedido.
+- La key está restringida en Google Cloud a *Gemini API*.
+- Si `IA_URL` queda vacía, la IA se apaga y Vesta funciona igual.
+
+### Dónde se guarda cada cosa
+
+| Dato | Dónde |
+|---|---|
+| Alarmas, sueldo, gastos, historial de gastos (`bat_exp_hist`), calendario, clima | `localStorage` |
+| Sonidos de alarmas (`alarm_audio_<id>`), sonido del temporizador, prendas, outfits guardados, historial de uso (`aw_worn`), rutina y cargas del gym | IndexedDB `VestaDB` |
+
+Los sonidos de alarmas están en IndexedDB porque pesan megabytes: en `localStorage`
+llenaban el límite de ~5 MB y congelaban la app al guardar. Los de versiones
+anteriores se migran solos al abrir.
 
 El engranaje de la cabecera de Alarmas abre la placa **Mecanismo**: qué guarda Vesta,
 dónde lo guarda y cuánto espacio ocupa. El dato de espacio sale de
@@ -298,7 +378,7 @@ movimiento se ejecuta al instante como antes.
 **Vesta no usa emojis en ninguna parte de la interfaz.** Cada símbolo es un SVG de
 trazo 1.8 que hereda el color del elemento que lo contiene. El motivo es práctico:
 los emojis los dibuja el sistema operativo, así que cambian de forma y de color
-entre Android, iOS y Windows, y nunca combinan con la paleta ámbar.
+entre Android, iOS y Windows, y nunca combinan con la paleta verde.
 
 Dos formas de usarlos:
 
@@ -312,9 +392,9 @@ Dos formas de usarlos:
 `<button>${ICON.trash(18)}</button>`
 ```
 
-Disponibles: `play` `pause` `stop` `plus` `trash` `refresh` `heart` `check`
-`alert` `info` `bell` `calendar` `music` `video` `shirt` `jacket` `pants`
-`shoe` `watch`.
+Disponibles: `play` `pause` `stop` `plus` `trash` `refresh` `chart` `heart` `check`
+`alert` `info` `bell` `clock` `calendar` `music` `video` `shirt` `jacket` `pants`
+`shoe` `gear` `watch`.
 
 Los avisos ya no llevan símbolo en el texto: el tono define color e icono.
 
@@ -325,7 +405,36 @@ showBanner('Sueldo guardado', 3000, 'ok');
 
 ---
 
-## Qué cambió en esta versión
+## Qué cambió en esta versión (diciembre 2026)
+
+**Funciones nuevas**
+
+- Presupuesto: gastos fijos o del mes, y gráfico de los últimos 6 meses con la
+  comparación contra el mes anterior. Los gastos de antes entran como fijos.
+- Calendario: eventos que se repiten cada semana o cada mes, y aviso 1 hora antes.
+- Armario: "¿Cuál te pusiste hoy?", el generador no repite lo de hoy ni lo de ayer,
+  y un resumen de la prenda más usada y las que no usás.
+- Gym: gráfico de progreso por ejercicio (historial en kg, se muestra en tu unidad)
+  y temporizador de descanso entre series con el timbre del temporizador.
+
+**Datos y seguridad**
+
+- `navigator.storage.persist()` para que el navegador no borre los datos solo.
+- Sonidos de alarmas en IndexedDB. De paso se corrigió que, al quitarle el sonido a
+  una alarma, volviera a aparecer al recargar.
+- Worker de la IA con límite diario por persona y total.
+
+**Lighthouse**
+
+- La app entraba con una animación desde `opacity:0`. Chrome nunca registraba
+  contenido pintado y Lighthouse no podía medir (`NO_FCP`). Ahora arranca en `.01`.
+- Contraste de `--muted` y `--faint` subido a 4,5:1 o más.
+- `<meta charset>` en los primeros 1024 bytes (el comentario de arriba lo empujaba).
+- Se puede hacer zoom (sin `user-scalable=no`) y hay meta descripción.
+
+---
+
+## Versiones anteriores
 
 **Errores corregidos**
 
