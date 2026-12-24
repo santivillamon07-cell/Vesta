@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<meta charset="UTF-8">
 <!--
   ╔══════════════════════════════════════════════════════════════════╗
   ║  VESTA — mapa del archivo                                        ║
@@ -59,12 +60,12 @@
 -->
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vesta">
 <title>Vesta</title>
+<meta name="description" content="Vesta: alarmas, temporizador, presupuesto, calendario, armario y gym en una sola app que guarda todo en tu dispositivo.">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -92,8 +93,8 @@
   // Paleta: verde bosque + verde salvia claro
   # ══════════════════════════════════════════════════════ */
   :root{--bg:#08110c;--ink:#e3eee5;
-  --muted:rgba(168,200,174,0.6);
-  --faint:rgba(118,166,128,0.4);
+  --muted:rgba(168,200,174,0.65);
+  --faint:rgba(118,166,128,0.8);
   --amber:#9ccfa6;
   --brass:#7fb38a;
   --line:rgba(127,179,138,0.18);
@@ -905,7 +906,7 @@ body.theme-light .reg-field-group{
    ────────────────────────────────────────────────────────────────── */
 
 /* 9 ── La app entra al cargar (fundido + ascenso) */
-@keyframes appIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@keyframes appIn{from{opacity:.01;transform:translateY(10px);}to{opacity:1;transform:none;}}
 .app{animation:appIn .6s cubic-bezier(.22,1,.36,1) both;}
 
 /* 10 ── Armario: las prendas aparecen con escala + cascada.
