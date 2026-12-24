@@ -111,7 +111,7 @@ GitHub Pages sirve la rama configurada. Con hacer commit y push alcanza.
 El `sw.js` usa estrategia *network-first* para el HTML, así que la versión nueva
 se ve en la siguiente carga, sin tener que borrar la caché a mano.
 Cada vez que cambie algo estructural, subí el número en `CACHE_NAME`
-(va en `vesta-cache-v25`).
+(va en `vesta-cache-v26`).
 
 ---
 
@@ -275,24 +275,28 @@ wrapAfter('miFuncion', () => Mech.burst(8, 850));
 
 ---
 
-## Fondo GridScan
+## Fondo Topography
 
-El fondo de la app es un túnel de cuadrícula en perspectiva con un haz de escaneo
-que lo recorre en profundidad: un port a JavaScript puro del componente *GridScan*
-de React Bits, sin three.js ni dependencias. Lo dibuja un solo shader de WebGL
-(buscá `9b) FONDO GRIDSCAN`).
+El fondo de la app es un mapa de curvas de nivel en 3D que la cámara sobrevuela
+despacio: un port a JavaScript puro del componente *Topography* de React Bits, sin
+React ni dependencias (WebGL2, buscá `9b) FONDO TOPOGRAPHY`).
 
-- Colores: líneas `#36523f` (verde bosque) y haz `#9ccfa6` (el acento de Vesta).
-- Todas las opciones del componente original están en el objeto `GRIDSCAN`.
-- La onda al tocar la pantalla está apagada (`clickEffect:'none'`; con `'ping'`
-  vuelve). En compu el túnel sigue al mouse (`parallax`).
-- El haz acelera con el mismo motor que antes movía los engranajes: el cronómetro
-  corriendo, guardar algo o una alarma sonando.
-- Se dibuja a resolución reducida, se detiene con la app en segundo plano y queda
-  quieto con *reducir movimiento*. Sin WebGL, queda el fondo CSS de siempre.
-- Para volver a los engranajes, borrá la regla `#mech{display:none}` del CSS.
+- Todas las opciones del componente original están en el objeto `TOPO`.
+- Líneas `#7fb38a` en modo oscuro y `#3d6e4a` (como tinta) en modo claro.
+- Sin efectos al tocar (`mouseInteraction:false`, `clickEffect:'none'`).
+- Se conecta al motor `Mech`: vuela más rápido con el cronómetro corriendo, destella
+  al guardar y se aviva con una alarma sonando.
+- Para ahorrar batería dibuja a 1,5× como máximo, se detiene con la app en segundo
+  plano y queda quieto con *reducir movimiento*. Sin WebGL2 queda el fondo CSS (`#bg`).
 
----
+## Modo claro
+
+En la tuerquita (hoja **Mecanismo**) está el interruptor **Modo claro**. Se guarda en
+`localStorage` (`vesta_theme`) y se aplica antes del primer pintado, así no hay
+destello oscuro al abrir. Casi todo sale de redefinir los tokens bajo
+`body.theme-light` (`--bg`, `--ink`, `--muted`, `--amber`, `--ember`, `--panel`…); el
+bloque *Modo claro* al final del CSS cubre los pocos lugares con colores escritos a
+mano. Si agregás un componente nuevo, usá los tokens y funciona en los dos modos.
 
 ## Privacidad
 
@@ -416,6 +420,8 @@ showBanner('Sueldo guardado', 3000, 'ok');
   la alarma o el temporizador sonando, la acción principal de cada pantalla, la
   opción que recomienda la IA, el mes actual del gráfico y los récords del gym.
 - Barra de abajo con etiquetas más legibles y una pastilla detrás de la pestaña activa.
+- Fondo nuevo **Topography** (curvas de nivel en 3D) en lugar del GridScan.
+- **Modo claro** con interruptor en la tuerquita.
 
 **Funciones nuevas**
 
