@@ -561,6 +561,15 @@ input,textarea{font-family:inherit;}
 .mini-cancel:active,.mini-ok:active{transform:scale(.97);}
 
 /* Modal de evento */
+.ev-opts{display:flex;flex-direction:column;gap:12px;margin:14px 0 18px;}
+.ev-opt-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.ev-seg{display:flex;gap:6px;}
+.ev-seg button{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:rgba(12,26,17,0.45);
+  color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:background-color var(--dur-2) ease,color var(--dur-2) ease;}
+.ev-seg button[aria-pressed="true"]{background:var(--brass);color:#0d2214;border-color:transparent;}
+.ev-seg button:disabled{opacity:.4;cursor:default;}
+.ev-note{font-size:12px;color:var(--faint);margin-top:6px;}
+.cal-event-rep{display:inline;font-size:11px;font-weight:700;color:var(--amber);}
 .event-date-display{text-align:center;font-size:15px;font-weight:600;color:var(--amber);margin-bottom:16px;}
 .event-textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);
   background:rgba(12,26,17,0.55);color:var(--ink);font-size:15px;padding:14px;resize:none;margin-bottom:20px;line-height:1.5;}
@@ -805,6 +814,29 @@ input,textarea{font-family:inherit;}
   border:1px solid rgba(150,198,160,0.35);background:rgba(150,198,160,0.08);
   color:var(--gym-gold-text);font-size:16px;line-height:1;cursor:pointer;transition:.15s;}
 .gym-load-update:active{transform:scale(.92);background:rgba(150,198,160,0.18);}
+/* Progreso por ejercicio */
+.gym-load-prog-btn{flex-shrink:0;width:40px;height:40px;border-radius:11px;border:1px solid rgba(150,198,160,0.2);
+  background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.gym-load-prog-btn[aria-expanded="true"]{color:var(--amber);border-color:rgba(150,198,160,0.5);background:rgba(150,198,160,0.08);}
+.gym-prog{margin-top:10px;padding-top:10px;border-top:1px solid rgba(150,198,160,0.12);}
+.gym-prog[hidden]{display:none;}
+.gym-prog-txt{font-size:12.5px;color:var(--muted);margin-bottom:6px;line-height:1.45;}
+.gym-prog-txt b{color:var(--amber);font-weight:700;}
+.gym-prog svg{display:block;width:100%;height:auto;overflow:visible;}
+.gym-prog .gp-line{fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.gym-prog .gp-area{fill:rgba(156,207,166,0.1);}
+.gym-prog .gp-dot{fill:var(--amber);}
+.gym-prog .gp-lbl{fill:var(--muted);font-size:10px;}
+/* Descanso entre series */
+.gym-rest{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px 12px;border-radius:14px;
+  background:var(--panel);border:1px solid var(--line);}
+.gym-rest-label{font-size:13px;font-weight:650;color:var(--ink);margin-right:auto;}
+.gym-rest-btn{padding:7px 11px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--amber);
+  font-family:var(--mono-font);font-size:13px;font-weight:600;cursor:pointer;}
+.gym-rest-time{font-family:var(--mono-font);font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;color:var(--amber);}
+.gym-rest.running .gym-rest-btn[data-s]{display:none;}
+.gym-rest:not(.running) .gym-rest-time,.gym-rest:not(.running) .gym-rest-stop{display:none;}
+.gym-rest.done{border-color:var(--amber);}
 
 /* ══════════════════════════════════════════════════════════════════
  //  ✦ Neomorfismo — Modo Claro para tarjetas (LISTO, no activado aún)
@@ -1908,6 +1940,22 @@ img,svg,video{max-width:100%;}
   display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color var(--dur-2) ease,color var(--dur-2) ease;}
 .exp-del:hover{background:rgba(224,92,92,0.12);color:#e05c5c;}
 
+/* Presupuesto: gastos fijos y comparación por mes */
+.exp-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:.6px;
+  text-transform:uppercase;vertical-align:1px;color:var(--amber);background:rgba(156,207,166,0.12);border:1px solid var(--line);}
+.exp-fixed-row{margin:2px 0 14px;}
+.bm-card{margin:4px 0 24px;padding:16px 16px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);}
+.bm-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;}
+.bm-title{font-size:15px;font-weight:650;color:var(--ink);}
+.bm-delta{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.bm-delta.up{color:#e0846c;}.bm-delta.down{color:var(--amber);}
+.bm-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.45;}
+.bm-chart{display:block;width:100%;height:auto;overflow:visible;}
+.bm-chart .bm-bar{fill:rgba(127,179,138,0.28);}
+.bm-chart .bm-bar.cur{fill:var(--amber);}
+.bm-chart .bm-lbl{fill:var(--muted);font-size:11px;text-anchor:middle;}
+.bm-chart .bm-val{fill:var(--ink);font-size:10px;text-anchor:middle;font-variant-numeric:tabular-nums;}
+
 /* Leyenda con porcentaje */
 .legend-item{padding:4px 9px 4px 7px;border-radius:20px;background:rgba(12,26,17,0.45);border:1px solid var(--line);color:var(--ink);}
 .legend-pct{color:var(--faint);font-variant-numeric:tabular-nums;margin-left:5px;}
@@ -2246,6 +2294,18 @@ html,body{overflow-x:hidden;}
 .aw-ia-why{margin:0;max-width:340px;text-align:center;font-size:13px;line-height:1.5;color:var(--ink);}
 .aw-ia-why:empty{display:none;}
 .aw-tilt-save.best{background:var(--amber);color:#0d2214;border-color:var(--amber);}
+/* Historial: qué te pusiste */
+.aw-wear{margin:14px 0 6px;text-align:center;}
+.aw-wear-q{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.aw-wear-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.aw-wear-btn{min-width:44px;padding:8px 12px;border-radius:12px;border:1px dashed var(--line-strong);background:transparent;
+  color:var(--muted);font-family:var(--mono-font);font-size:14px;font-weight:600;cursor:pointer;}
+.aw-wear-btn[aria-pressed="true"]{border-style:solid;border-color:var(--amber);color:var(--amber);background:rgba(156,207,166,0.1);}
+.aw-wear-done{font-size:12.5px;color:var(--muted);margin-top:8px;}
+.aw-stats{margin:6px 0 18px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);}
+.aw-stats p{margin:0 0 10px;font-size:13px;line-height:1.5;color:var(--muted);}
+.aw-stats p b{color:var(--ink);font-weight:650;}
+.aw-stats .aw-saved-thumbs{flex-wrap:wrap;}
 /* ══════════════════════════════════════════════════════════════════
  //  Fondo GridScan
  //  Reemplaza a los engranajes como fondo de la app. El lienzo queda
@@ -2482,11 +2542,19 @@ html,body{overflow-x:hidden;}
       </div>
     </div>
     <div class="reg-section-head">
-      <div class="reg-section-title">Gastos</div>
+      <div class="reg-section-title" id="expenseTitle">Gastos</div>
       <button class="reg-add" onclick="openExpenseModal()"><span data-icon="plus" data-icon-size="14"></span>Agregar gasto</button>
     </div>
     <div id="expenseList" class="reg-fields stagger" style="gap:8px;margin-bottom:20px;"></div>
-    <div id="expenseEmpty" style="text-align:center;color:rgba(118,166,128,0.3);font-size:clamp(12px,3.5vw,13px);padding:8px 0 20px;">Sin gastos registrados</div>
+    <div id="expenseEmpty" style="text-align:center;color:var(--faint);font-size:clamp(12px,3.5vw,13px);padding:8px 0 20px;">Sin gastos este mes</div>
+    <section class="bm-card" aria-labelledby="bmTitle">
+      <div class="bm-head">
+        <div class="bm-title" id="bmTitle">Últimos meses</div>
+        <div class="bm-delta" id="bmDelta"></div>
+      </div>
+      <div class="bm-sub" id="bmSub"></div>
+      <svg class="bm-chart" id="bmChart" viewBox="0 0 300 130" role="img" aria-label="Gastos de los últimos 6 meses"></svg>
+    </section>
   </div>
 
   <!-- Modal sueldo -->
@@ -2510,6 +2578,10 @@ html,body{overflow-x:hidden;}
       <input type="text" class="mini-input" id="expenseName" placeholder="Nombre del gasto" maxlength="40" autocomplete="off" style="font-size:clamp(14px,4vw,16px);text-align:left;padding:10px 14px;margin-bottom:8px;">
       <input type="hidden" id="expenseAmount">
       <div id="expensePicker"></div>
+      <div class="cal-switch-row exp-fixed-row">
+        <label for="expenseFixed">Se repite cada mes</label>
+        <button type="button" class="cal-switch" id="expenseFixed" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'))"><span></span></button>
+      </div>
       <div style="margin-bottom:14px;">
         <div style="font-size:clamp(9px,2.5vw,10px);font-weight:700;letter-spacing:2px;color:rgba(96,146,108,0.5);text-transform:uppercase;margin-bottom:8px;text-align:center;">Color en el gráfico: <span id="colorName" style="color:var(--ink);letter-spacing:.5px;text-transform:none;"></span></div>
         <div id="colorPicker" class="swatches" role="group" aria-label="Color en el gráfico"></div>
@@ -2615,6 +2687,7 @@ html,body{overflow-x:hidden;}
           <div class="aw-look-actions">
             <button class="aw-btn ghost" onclick="awGenerate()" data-icon="refresh" data-icon-size="16">Generar más opciones</button>
           </div>
+          <div id="awStats"></div>
           <div id="awSaved"></div>
         </section>
       </div>
@@ -2690,6 +2763,14 @@ html,body{overflow-x:hidden;}
 
     <!-- 1) Gestión de ejercicios diarios -->
     <section class="gym-pane active" id="gym-pane-routine">
+      <div class="gym-rest" id="gymRest" role="group" aria-label="Descanso entre series">
+        <span class="gym-rest-label" id="gymRestLabel">Descanso</span>
+        <span class="gym-rest-time" id="gymRestTime" role="timer" aria-live="off">0:00</span>
+        <button type="button" class="gym-rest-btn" data-s="60" onclick="gymRestStart(60)">1:00</button>
+        <button type="button" class="gym-rest-btn" data-s="90" onclick="gymRestStart(90)">1:30</button>
+        <button type="button" class="gym-rest-btn" data-s="120" onclick="gymRestStart(120)">2:00</button>
+        <button type="button" class="gym-rest-btn gym-rest-stop" onclick="gymRestStop()">Cancelar</button>
+      </div>
       <div class="gym-section-label">Rutina por día</div>
       <div id="gymRoutineList" class="stagger"></div>
       <div id="gymRoutineEmpty" class="gym-empty">
@@ -2758,6 +2839,22 @@ html,body{overflow-x:hidden;}
     <div class="event-modal-title">ANOTAR EVENTO</div>
     <div class="event-date-display" id="eventDateDisplay"></div>
     <textarea class="event-textarea" id="eventTextarea" placeholder="¿Qué tenés para ese día?" maxlength="300"></textarea>
+    <div class="ev-opts">
+      <div>
+        <div class="ev-opt-label" id="evRepLabel">Repetir</div>
+        <div class="ev-seg" id="evRepeat" role="group" aria-labelledby="evRepLabel">
+          <button type="button" data-rep="" aria-pressed="true">No</button>
+          <button type="button" data-rep="weekly" aria-pressed="false">Cada semana</button>
+          <button type="button" data-rep="monthly" aria-pressed="false">Cada mes</button>
+        </div>
+        <div class="ev-note" id="evRepNote" hidden>Solo los eventos de un día se pueden repetir.</div>
+      </div>
+      <div class="cal-switch-row">
+        <label for="evRemind">Avisarme 1 hora antes</label>
+        <button type="button" class="cal-switch" id="evRemind" role="switch" aria-checked="false"><span></span></button>
+      </div>
+      <div class="ev-note" id="evRemindNote" hidden>Para avisar antes, el evento necesita hora (apagá "Todo el día").</div>
+    </div>
     <div class="event-modal-btns">
       <button class="event-btn-cancel" onclick="closeEventModal()">Cancelar</button>
       <button class="event-btn-save" onclick="saveEvent()">GUARDAR</button>
@@ -2902,6 +2999,7 @@ const ICON=(()=>{
     plus:'<path d="M12 5v14M5 12h14" stroke-width="2.2"/>',
     trash:'<path d="M4.2 6.8h15.6"/><path d="M9.6 6.8V5.1A1.3 1.3 0 0 1 10.9 3.8h2.2a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="m6.6 6.8.9 12a1.8 1.8 0 0 0 1.8 1.7h5.4a1.8 1.8 0 0 0 1.8-1.7l.9-12"/><path d="M10.4 10.6v6.2M13.6 10.6v6.2"/>',
     refresh:'<path d="M20.3 12a8.3 8.3 0 1 1-2.6-6"/><path d="M18.4 2.6v3.9h-3.9"/>',
+    chart:'<path d="M3.5 20.5h17"/><path d="m5 16 4.5-5 3.5 3 6-7"/><path d="M15.5 7H19v3.5"/>',
     heart:'<path d="M12 20.2S4.6 16 4.6 10.7A3.9 3.9 0 0 1 12 8.6a3.9 3.9 0 0 1 7.4 2.1c0 5.3-7.4 9.5-7.4 9.5z"/>',
     check:'<path d="M20 6.4 9.3 17.1 4 11.8" stroke-width="2.2"/>',
     alert:'<path d="M12 3.7 2.9 19.3a1.2 1.2 0 0 0 1 1.8h16.2a1.2 1.2 0 0 0 1-1.8z"/><path d="M12 9.4v4.3"/><path d="M12 17.3h.01" stroke-width="2.2"/>',
@@ -4191,6 +4289,19 @@ document.addEventListener('visibilitychange',()=>{
 let salary=null;
 const expenses=[];
 const CCSS_RATE=0.1067;
+// Cada gasto es FIJO (se repite todos los meses: alquiler, Netflix) o del
+// mes en que se anotó (month = 'AAAA-MM'). La lista y el gráfico de dona
+// muestran solo los del mes actual. expenseHist guarda el total de cada
+// mes para el gráfico de comparación (se actualiza al guardar).
+const expenseHist={};
+function curMonth(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function monthExpenses(m=curMonth()){return expenses.filter(e=>e.fixed||e.month===m);}
+function monthTotal(m=curMonth()){return monthExpenses(m).reduce((s,e)=>s+e.amount,0);}
+function expenseRecordMonth(){
+  expenseHist[curMonth()]=monthTotal();
+  const keys=Object.keys(expenseHist).sort();
+  while(keys.length>12)delete expenseHist[keys.shift()];
+}
 // Paleta de gastos: 16 colores elegidos por distancia perceptual (OKLab)
 // sobre el fondo oscuro. La pareja más parecida está a 0,103 (la paleta
 // anterior tenía pares a 0,067: rojo/carmesí, cian/azul cielo…), y todos
@@ -4274,7 +4385,7 @@ function updateDonut(){
   // reducción automática de la Caja (CCSS) cabe como su propio segmento.
   const ccss      = salary !== null ? salary * CCSS_RATE : null;
   const net       = salary !== null ? salary - ccss : null;
-  const totalExp  = expenses.reduce((s, e) => s + e.amount, 0);
+  const totalExp  = monthTotal();
   const available = net !== null ? net - totalExp : null;
 
   // Texto central (sigue mostrando lo disponible del neto)
@@ -4336,7 +4447,7 @@ function updateDonut(){
   legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${CCSS_COLOR};"></div>Caja (CCSS)<span class="legend-pct">${pctTxt(ccss)}</span></div>`;
 
   // 3) UN SEGMENTO POR CADA GASTO (fracción sobre el bruto)
-  expenses.forEach((e, i) => {
+  monthExpenses().forEach((e, i) => {
     const color = e.color || EXPENSE_COLORS[i % EXPENSE_COLORS.length].hex;
     drawSeg(e.amount / salary, color);
     legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${Safe.hex(color,'#888888')};"></div>${Safe.esc(e.name)}<span class="legend-pct">${pctTxt(e.amount)}</span></div>`;
@@ -4359,7 +4470,45 @@ function renderBudgetFields(){
   if(document.getElementById('salaryVal'))document.getElementById('salaryVal').textContent=salary!==null?fmtMoney(salary):'No ingresado';
   if(document.getElementById('ccssVal'))document.getElementById('ccssVal').textContent=ccss!==null?'−'+fmtMoney(ccss):'—';
   if(document.getElementById('netVal'))document.getElementById('netVal').textContent=net!==null?fmtMoney(net):'—';
-  renderExpenses();updateDonut();
+  renderExpenses();updateDonut();renderBudgetMonths();
+}
+// Gráfico de barras: total gastado en cada uno de los últimos 6 meses
+// (el actual resaltado) y la diferencia contra el mes anterior.
+function renderBudgetMonths(){
+  const svg=document.getElementById('bmChart');if(!svg)return;
+  expenseRecordMonth();
+  const now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const k=curMonth(d);months.push({k,m:d.getMonth(),v:k in expenseHist?expenseHist[k]:null});}
+  const max=Math.max(1,...months.map(x=>x.v||0));
+  const W=300,H=130,top=16,base=104,bw=30,step=W/6;
+  const short=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace('.',',')+'M':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
+  let out='';
+  months.forEach((x,i)=>{
+    const cx=step*i+step/2,cur=i===5;
+    if(x.v!==null){
+      const h=Math.max(2,(base-top)*(x.v/max));
+      out+=`<rect class="bm-bar${cur?' cur':''}" x="${(cx-bw/2).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5"></rect>`;
+      out+=`<text class="bm-val" x="${cx.toFixed(1)}" y="${(base-h-5).toFixed(1)}">₡${short(x.v)}</text>`;
+    }else{
+      out+=`<rect class="bm-bar" x="${(cx-bw/2).toFixed(1)}" y="${base-2}" width="${bw}" height="2" rx="1" opacity=".5"></rect>`;
+    }
+    out+=`<text class="bm-lbl" x="${cx.toFixed(1)}" y="${H-8}">${MONTHS_ES_ABBR[x.m]}</text>`;
+  });
+  svg.innerHTML=out;
+  const cur=months[5],prev=months[4];
+  const sub=document.getElementById('bmSub'),delta=document.getElementById('bmDelta');
+  const name=i=>MONTHS_ES[months[i].m];
+  if(prev.v===null){
+    sub.textContent=`${name(5)}: ${fmtMoney(cur.v)}. Todavía no hay datos de ${name(4).toLowerCase()} para comparar.`;
+    delta.textContent='';delta.className='bm-delta';
+  }else{
+    const diff=cur.v-prev.v,pct=prev.v>0?Math.round(Math.abs(diff)/prev.v*100):null;
+    sub.textContent=`${name(5)}: ${fmtMoney(cur.v)} · ${name(4)}: ${fmtMoney(prev.v)}`;
+    if(Math.abs(diff)<1){delta.textContent='Igual que el mes pasado';delta.className='bm-delta';}
+    else{delta.textContent=(diff>0?'▲ ':'▼ ')+(pct!==null?pct+'% ':'')+(diff>0?'más':'menos');delta.className='bm-delta '+(diff>0?'up':'down');}
+  }
+  svg.setAttribute('aria-label','Gastos por mes: '+months.map(x=>MONTHS_ES[x.m]+' '+(x.v===null?'sin datos':fmtMoney(x.v))).join(', '));
 }
 // Cache de montos previos por gasto, para saber a cuáles aplicarles el
 // destello "Phosphor Trail" (solo a los nuevos o con monto modificado).
@@ -4368,12 +4517,15 @@ function renderExpenses(){
   const list=document.getElementById('expenseList');
   const empty=document.getElementById('expenseEmpty');
   if(!list)return;
-  if(expenses.length===0){list.innerHTML='';if(empty)empty.style.display='block';_expensePrevAmounts={};return;}
+  const title=document.getElementById('expenseTitle');
+  if(title)title.textContent='Gastos de '+MONTHS_ES[new Date().getMonth()].toLowerCase();
+  const items=monthExpenses();
+  if(items.length===0){list.innerHTML='';if(empty)empty.style.display='block';_expensePrevAmounts={};return;}
   if(empty)empty.style.display='none';
   // Cada gasto muestra su parte del sueldo neto como barra y porcentaje
   const net=salary!==null&&salary>0?salary*(1-CCSS_RATE):null;
   const frag=document.createDocumentFragment();
-  expenses.forEach(e=>{
+  items.forEach(e=>{
     const isNewOrChanged=_expensePrevAmounts[e.id]!==e.amount;
     _expensePrevAmounts[e.id]=e.amount;
     const pct=net?e.amount/net:null;
@@ -4386,6 +4538,7 @@ function renderExpenses(){
         <div class="exp-pct">${pct!==null?(pct*100).toFixed(pct<0.1?1:0)+'% del neto':''}</div></div>
       <button class="exp-del" aria-label="Eliminar gasto">${ICON.trash(17)}</button>`;
     row.querySelector('.exp-name').textContent=e.name;
+    if(e.fixed){const t=document.createElement('span');t.className='exp-tag';t.textContent='Fijo';t.title='Se repite cada mes';row.querySelector('.exp-name').appendChild(t);}
     row.querySelector('.exp-del').setAttribute('aria-label','Eliminar '+e.name);
     row.querySelector('.exp-del').addEventListener('click',()=>deleteExpense(e.id));
     frag.appendChild(row);
@@ -4567,6 +4720,7 @@ function saveBudgetModal(){
 function openExpenseModal(){
   selectedColor=expenseNextColor();
   document.getElementById('expenseName').value='';
+  document.getElementById('expenseFixed').setAttribute('aria-checked','false');
   MoneyPicker.open('expenseAmount',0);
   const cp=document.getElementById('colorPicker');
   cp.replaceChildren(...EXPENSE_COLORS.map(c=>{
@@ -4596,7 +4750,8 @@ function saveExpense(){
   if(!name){showBanner('Ingresá un nombre',3000,'warn');return;}
   if(amount===null){showBanner('Monto inválido',3000,'warn');return;}
   const color=EXPENSE_COLORS.some(c=>c.hex===selectedColor)?selectedColor:EXPENSE_COLORS[0].hex;
-  expenses.push({id:uid(),name,amount,color});
+  const fixed=document.getElementById('expenseFixed').getAttribute('aria-checked')==='true';
+  expenses.push(fixed?{id:uid(),name,amount,color,fixed:true}:{id:uid(),name,amount,color,fixed:false,month:curMonth()});
   closeExpenseModal();renderBudgetFields();saveStorage();showBanner('Gasto agregado',3000,'ok');
 }
 function deleteExpense(id){
@@ -4742,11 +4897,46 @@ function calRangeLabel(start,end,allDay,from,to){
   return s;
 }
 
+// ── Eventos que se repiten ──────────────────────────────────────────
+// ev.repeat = 'weekly' (mismo día de la semana) o 'monthly' (mismo número
+// de día; si el mes no lo tiene, ese mes se salta). Solo eventos de un día.
+// ev.remind = 60 → aviso una hora antes (solo eventos con hora).
+const CAL_WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function calOccursOn(startKey,ev,key){
+  if(key===startKey)return true;
+  if(!ev.repeat||key<startKey)return false;
+  const a=calKeyDate(startKey),b=calKeyDate(key);
+  if(ev.repeat==='weekly')return a.getDay()===b.getDay();
+  if(ev.repeat==='monthly')return a.getDate()===b.getDate();
+  return false;
+}
+// Todos los eventos que caen en un día (los que empiezan ahí y las repeticiones).
+function calEventsOn(key){
+  const out=[];
+  Object.keys(calEvents).forEach(k=>(calEvents[k]||[]).forEach(ev=>{if(calOccursOn(k,ev,key))out.push({k,ev});}));
+  return out;
+}
+function calRepeatLabel(k,ev){
+  const d=calKeyDate(k);
+  if(ev.repeat==='weekly')return 'Cada '+CAL_WD[d.getDay()];
+  if(ev.repeat==='monthly')return 'El '+d.getDate()+' de cada mes';
+  return '';
+}
+
 // Qué días tocan algún evento (los rangos pintan todos sus días)
   function calCoverage() {
     const cov = new Set();
+    // Ventana visible de la grilla (con margen) para marcar las repeticiones.
+    const y=calCurrent.getFullYear(),mo=calCurrent.getMonth();
+    const wFrom=new Date(y,mo,-7),wTo=new Date(y,mo+1,14);
     Object.keys(calEvents).forEach(k => {
       (calEvents[k] || []).forEach(ev => {
+        if (ev.repeat) {
+          for (let dt=new Date(wFrom); dt<=wTo; dt.setDate(dt.getDate()+1)) {
+            const kk=calDateKey(dt); if (calOccursOn(k,ev,kk)) cov.add(kk);
+          }
+          return;
+        }
         cov.add(k);
         if (ev.end && ev.end > k) {
           const dt = calKeyDate(k);
@@ -4852,6 +5042,7 @@ function renderCalEvents(){
   Object.keys(calEvents).sort().forEach(k=>{
     (calEvents[k]||[]).forEach(ev=>{
       const e=ev.end||k;
+      if(ev.repeat){if(k<=mEnd)items.push({k,ev});return;}   // se repite: aparece desde su inicio en adelante
       if(k<=mEnd&&e>=mStart)items.push({k,ev});   // empieza, termina o cruza este mes
     });
   });
@@ -4867,10 +5058,14 @@ function renderCalEvents(){
     const info=document.createElement('div');info.style.flex='1';
     const t=document.createElement('div');t.className='cal-event-text';t.textContent=ev.text;
     const d=document.createElement('div');d.className='cal-event-date';
-    d.textContent=calRangeLabel(k,ev.end,ev.allDay!==false,ev.from,ev.to);
+    d.textContent=ev.repeat
+      ?calRepeatLabel(k,ev)+(ev.allDay===false&&ev.from?` · ${calTime(ev.from)} – ${calTime(ev.to||ev.from)}`:'')
+      :calRangeLabel(k,ev.end,ev.allDay!==false,ev.from,ev.to);
+    if(ev.remind){const r=document.createElement('span');r.className='cal-event-rep';r.textContent=' · aviso 1 h antes';d.appendChild(r);}
     info.append(t,d);
     const del=document.createElement('button');del.className='cal-event-del';del.setAttribute('aria-label','Eliminar evento');
     del.innerHTML=ICON.trash(18);del.addEventListener('click',()=>deleteCalEvent(k,ev.id));
+    if(ev.repeat)del.setAttribute('aria-label','Eliminar evento y todas sus repeticiones');
     card.append(info,del);frag.appendChild(card);
   });
   list.replaceChildren(frag);
@@ -4886,6 +5081,15 @@ function openEventModal(){
   calEventEditId=null;
   document.getElementById('eventDateDisplay').textContent=calRangeLabel(start,end,allDay,from,to);
   document.getElementById('eventTextarea').value='';
+  const single=!end||end===start;
+  document.querySelectorAll('#evRepeat button').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.dataset.rep===''));
+    b.disabled=!single&&b.dataset.rep!=='';
+  });
+  document.getElementById('evRepNote').hidden=single;
+  const rm=document.getElementById('evRemind');
+  rm.setAttribute('aria-checked','false');rm.disabled=allDay;
+  document.getElementById('evRemindNote').hidden=!allDay;
   document.getElementById('eventModalOverlay').classList.add('open');
   setTimeout(()=>document.getElementById('eventTextarea').focus(),200);
 }
@@ -4903,6 +5107,9 @@ function saveEvent(){
   const ev={id:uid(),text,allDay};
   if(end&&end!==start)ev.end=end;
   if(!allDay){ev.from=from;ev.to=to;}
+  const rp=document.querySelector('#evRepeat button[aria-pressed="true"]');
+  if(rp&&rp.dataset.rep&&!ev.end)ev.repeat=rp.dataset.rep;
+  if(!allDay&&document.getElementById('evRemind').getAttribute('aria-checked')==='true')ev.remind=60;
   (calEvents[start]=calEvents[start]||[]).push(ev);
   closeEventModal();
   calSel.start=calSel.end=null;
@@ -4920,6 +5127,16 @@ function deleteCalEvent(key,id){
   saveStorage();
   showBanner('Evento eliminado',3000,'danger');
 }
+
+// Opciones de la hoja de evento: repetir (botones excluyentes) y aviso previo.
+document.getElementById('evRepeat').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  document.querySelectorAll('#evRepeat button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
+document.getElementById('evRemind').addEventListener('click',function(){
+  if(this.disabled)return;
+  this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'));
+});
 
 // Un solo listener para toda la grilla (en vez de uno por día)
 document.getElementById('calGrid').addEventListener('click',e=>{
@@ -4955,6 +5172,8 @@ function saveStorage(){
     });
     localStorage.setItem('bat_salary',salary!==null?String(salary):'');
     localStorage.setItem('bat_expenses',JSON.stringify(expenses));
+    expenseRecordMonth();
+    localStorage.setItem('bat_exp_hist',JSON.stringify(expenseHist));
     localStorage.setItem('bat_cal',JSON.stringify(calEvents));
   }catch(e){console.warn('saveStorage:',e);}
 }
@@ -4979,8 +5198,18 @@ function loadStorage(){
       if(!e||typeof e!=='object')return;
       const amount=Safe.num(e.amount,0,1e9),name=Safe.text(e.name,40);
       if(amount===null||!name)return;
-      expenses.push({id:typeof Safe.id(e.id)==='number'?e.id:uid(),name,amount,
-        color:Safe.hex(e.color,EXPENSE_COLORS[0].hex)});
+      // Los gastos de antes de esta versión no tenían mes: se repetían
+      // siempre, así que entran como fijos y nada cambia para el usuario.
+      const month=/^\d{4}-\d{2}$/.test(String(e.month))?String(e.month):null;
+      const fixed=e.fixed===true||(e.fixed===undefined)||!month;
+      if(!fixed&&month<curMonth(new Date(new Date().getFullYear(),new Date().getMonth()-12,1)))return; // más de un año: se descarta
+      expenses.push(Object.assign({id:typeof Safe.id(e.id)==='number'?e.id:uid(),name,amount,
+        color:Safe.hex(e.color,EXPENSE_COLORS[0].hex),fixed},fixed?{}:{month}));
+    });
+    const eh=Safe.readJSON('bat_exp_hist',{});
+    if(eh&&typeof eh==='object')Object.keys(eh).forEach(k=>{
+      const v=Safe.num(eh[k],0,1e10);
+      if(/^\d{4}-\d{2}$/.test(k)&&v!==null)expenseHist[k]=v;
     });
     const cal=Safe.readJSON('bat_cal',null)||Safe.readJSON('aizo_cal',{});
     if(cal&&typeof cal==='object')Object.keys(cal).forEach(k=>{
@@ -4991,6 +5220,8 @@ function loadStorage(){
         const o={id:typeof Safe.id(ev.id)==='number'?ev.id:uid(),text:Safe.text(ev.text,300),allDay:ev.allDay!==false};
         const end=Safe.date(ev.end);if(end&&end>k)o.end=end;
         if(!o.allDay&&tm(ev.from)){o.from=tm(ev.from);o.to=tm(ev.to)||o.from;}
+        if(!o.end&&(ev.repeat==='weekly'||ev.repeat==='monthly'))o.repeat=ev.repeat;
+        if(o.from&&ev.remind===60)o.remind=60;
         return o;
       }).filter(ev=>ev&&ev.text);
       if(list.length)calEvents[k]=list;
@@ -5113,6 +5344,7 @@ let awCurrentSub='lib';      // sub-pestaña activa: 'lib' | 'look'
 let awOutfit=null;           // outfit "principal" (compat. con awDeleteItem)
 let awOutfitOptions=[];      // las N opciones generadas en la última tanda
 let awSaved=[];              // outfits guardados como favoritos
+let awWorn=[];               // historial: [{d:'AAAA-MM-DD', ids:[id de cada prenda]}], 90 días
 let awPickCat='top';         // categoría elegida en la hoja de "agregar prenda"
 
 // Cuántas opciones se arman de una sola vez cada vez que el usuario genera.
@@ -5237,7 +5469,7 @@ function awPairKey(o){return o.base.id+'|'+o.bottom.id;}
 // De todas las combinaciones posibles Base × Inferior, devuelve al azar una
 // cuyos colores combinen (sección 3), evitando —cuando se puede— repetir
 // parejas ya usadas en `excludeKeys`.
-function awPickCompatiblePair(basePool,bottomPool,excludeKeys){
+function awPickCompatiblePair(basePool,bottomPool,excludeKeys,avoidKeys){
   const valid=[];
   for(const base of basePool){
     for(const bottom of bottomPool){
@@ -5246,7 +5478,9 @@ function awPickCompatiblePair(basePool,bottomPool,excludeKeys){
   }
   if(!valid.length)return null;
   const fresh=excludeKeys&&excludeKeys.size?valid.filter(p=>!excludeKeys.has(awPairKey(p))):valid;
-  const pool=fresh.length?fresh:valid; // si ya se usaron todas, se reutiliza el universo completo
+  // Si ya se usaron todas: primero las que no te pusiste hoy/ayer, y si no queda otra, cualquiera.
+  const notRecent=avoidKeys&&avoidKeys.size?valid.filter(p=>!avoidKeys.has(awPairKey(p))):valid;
+  const pool=fresh.length?fresh:(notRecent.length?notRecent:valid);
   return pool[Math.floor(Math.random()*pool.length)];
 }
 // De una capa opcional, elige al azar una prenda que combine por color con
@@ -5265,12 +5499,12 @@ function awPickOptionalItem(pool,refColors){
 // la generación. Si ninguna pareja Base+Inferior combina bien por color, arma
 // igual el outfit y marca `colorMatched:false` para que la UI avise que no
 // fue una combinación perfecta.
-function awBuildOneOutfit(excludeKeys){
+function awBuildOneOutfit(excludeKeys,avoidKeys){
   const basePool=awFilterByLayer('base');
   const bottomPool=awFilterByLayer('bottom');
   if(!basePool.length||!bottomPool.length)return null;
 
-  let pair=awPickCompatiblePair(basePool,bottomPool,excludeKeys);
+  let pair=awPickCompatiblePair(basePool,bottomPool,excludeKeys,avoidKeys);
   let colorMatched=true;
   if(!pair){
     const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
@@ -5306,9 +5540,10 @@ function awBuildOneOutfit(excludeKeys){
 }
 // Punto de entrada: arma AW_OPTIONS_PER_BATCH outfits distintos de una sola vez.
 function awGenerate(){
-  const opts=[],used=new Set();
+  // Lo que te pusiste hoy y ayer no se repite (si el clóset da para otra cosa).
+  const recent=awRecentPairKeys(2),opts=[],used=new Set(recent);
   for(let i=0;i<AW_OPTIONS_PER_BATCH;i++){
-    const o=awBuildOneOutfit(used);
+    const o=awBuildOneOutfit(used,recent);
     if(!o)break; // sin prendas suficientes en Base o Inferior (las únicas capas obligatorias)
     used.add(awPairKey(o));
     opts.push(o);
@@ -5971,7 +6206,70 @@ async function awRenderLook(){
   if(token!==awLookToken)return;                    // llegó otra tanda mientras tanto
   awTiltMount(document.getElementById('awTilt'),images);
   document.getElementById('awTiltPick').innerHTML=awOutfitOptions.map((o,i)=>
-    `<button type="button" class="aw-tilt-save" onclick="awSaveOutfit(${i})" aria-label="Guardar opción ${i+1}">${ICON.heart(14)}<span>${i+1}</span></button>`).join('');
+    `<button type="button" class="aw-tilt-save" onclick="awSaveOutfit(${i})" aria-label="Guardar opción ${i+1}">${ICON.heart(14)}<span>${i+1}</span></button>`).join('')+
+    `</div><div class="aw-wear"><div class="aw-wear-q" id="awWearQ">¿Cuál te pusiste hoy?</div>
+     <div class="aw-wear-row" role="group" aria-labelledby="awWearQ">${awOutfitOptions.map((o,i)=>
+      `<button type="button" class="aw-wear-btn" data-i="${i}" aria-pressed="false" onclick="awMarkWorn(${i})" aria-label="Me puse la opción ${i+1}">${i+1}</button>`).join('')}</div>
+     <div class="aw-wear-done" id="awWearDone" aria-live="polite"></div>`;
+  awPaintWorn();
+}
+
+// ── 9b) HISTORIAL DE USO ─────────────────────────────────────────────
+// Marcás qué opción te pusiste hoy. Con eso: el generador no te repite el
+// outfit de hoy ni el de ayer, y abajo te dice qué prendas no usás hace rato.
+function awToday(off=0){const d=new Date();d.setDate(d.getDate()-off);return calDateKey(d);}
+function awOutfitIds(o){return ['base','outer','bottom','shoes','acc'].map(k=>o[k]).filter(Boolean).map(it=>String(it.id));}
+function awRecentPairKeys(days){
+  const keys=new Set(),since=awToday(days-1);
+  awWorn.forEach(w=>{if(w.d>=since&&w.ids.length>=2){
+    // La pareja Base+Inferior es la que identifica el outfit (ver awPairKey).
+    const b=awItems.find(it=>w.ids.includes(String(it.id))&&it.category==='base');
+    const p=awItems.find(it=>w.ids.includes(String(it.id))&&it.category==='bottom');
+    if(b&&p)keys.add(b.id+'|'+p.id);
+  }});
+  return keys;
+}
+function awMarkWorn(i){
+  const o=awOutfitOptions[i];if(!o)return;
+  const today=awToday(),ids=awOutfitIds(o);
+  const cur=awWorn.find(w=>w.d===today);
+  if(cur&&cur.ids.join()===ids.join()){awWorn=awWorn.filter(w=>w.d!==today);}   // tocar de nuevo lo desmarca
+  else{awWorn=awWorn.filter(w=>w.d!==today);awWorn.push({d:today,ids});}
+  awPaintWorn();awRenderStats();idbSetList('aw_worn',awWorn);
+}
+function awPaintWorn(){
+  const today=awWorn.find(w=>w.d===awToday());
+  let marked=-1;
+  document.querySelectorAll('.aw-wear-btn').forEach(b=>{
+    const o=awOutfitOptions[+b.dataset.i];
+    const on=!!(today&&o&&awOutfitIds(o).join()===today.ids.join());
+    if(on)marked=+b.dataset.i;
+    b.setAttribute('aria-pressed',String(on));
+  });
+  const done=document.getElementById('awWearDone');
+  if(done)done.textContent=marked>=0?`Anotado: hoy te pusiste la opción ${marked+1}. Mañana no te la repito.`:
+    (today?'Hoy ya anotaste otro outfit.':'');
+}
+function awRenderStats(){
+  const box=document.getElementById('awStats');if(!box)return;
+  const days=new Set(awWorn.map(w=>w.d)).size;
+  if(!awItems.length){box.innerHTML='';return;}
+  if(days<3){
+    box.innerHTML=`<div class="aw-stats"><p>Marcá qué te ponés cada día. Con <b>3 días</b> anotados te digo qué prendas no estás usando${days?` (llevás ${days})`:''}.</p></div>`;
+    return;
+  }
+  const since=awToday(29),used=new Set();
+  awWorn.forEach(w=>{if(w.d>=since)w.ids.forEach(id=>used.add(id));});
+  const idle=awItems.filter(it=>!used.has(String(it.id)));
+  const top={};awWorn.forEach(w=>w.ids.forEach(id=>top[id]=(top[id]||0)+1));
+  const favId=Object.keys(top).sort((a,b)=>top[b]-top[a])[0];
+  const fav=awItems.find(it=>String(it.id)===favId);
+  box.innerHTML=`<div class="aw-stats"><div class="aw-saved-title">Tu historial</div>
+    <p>Anotaste <b>${days} ${days===1?'día':'días'}</b>.${fav?` La que más usás: <b>${awEsc(fav.name)}</b> (${top[favId]} ${top[favId]===1?'vez':'veces'}).`:''}</p>
+    ${idle.length?`<p><b>${idle.length} ${idle.length===1?'prenda':'prendas'}</b> sin usar en los últimos 30 días:</p>
+      <div class="aw-saved-thumbs">${idle.slice(0,10).map(it=>`<div class="t" title="${awEsc(it.name)}">${awImg(it)}</div>`).join('')}${idle.length>10?`<div class="t" style="display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)">+${idle.length-10}</div>`:''}</div>`
+      :'<p>Usaste todas tus prendas en los últimos 30 días.</p>'}
+  </div>`;
 }
 
 
@@ -6020,8 +6318,12 @@ function awCleanItem(it){
 function awLoad(){
   return Promise.all([
     idbMigrateListFromLocalStorage('aw_items','aw_items'),
-    idbMigrateListFromLocalStorage('aw_saved','aw_saved')
-  ]).then(([items,saved])=>{
+    idbMigrateListFromLocalStorage('aw_saved','aw_saved'),
+    idbGetList('aw_worn')
+  ]).then(([items,saved,worn])=>{
+    const since=awToday(89);
+    awWorn=worn.filter(w=>w&&Safe.date(w.d)&&w.d>=since&&Array.isArray(w.ids))
+      .map(w=>({d:w.d,ids:w.ids.slice(0,5).map(id=>String(Safe.id(id))).filter(id=>id!=='null')}));
     if(items.length)awItems=items.map(awCleanItem).filter(Boolean);
     if(saved.length)awSaved=saved.map(o=>{
       const id=Safe.id(o&&o.id);if(id===null||!o.items)return null;
@@ -6042,7 +6344,7 @@ function awOnEnter(){
 }
 awLoad().then(()=>{
   awApplyView();
-  awRenderFilters();awRenderGrid();awRenderSaved();
+  awRenderFilters();awRenderGrid();awRenderSaved();awRenderStats();
 });
 Clima.get().then(()=>{awRenderWeather();calPaintWeather();});
 
@@ -6085,9 +6387,107 @@ function gymCleanEx(ex){
 function gymCleanLoad(l){
   if(!l||typeof l!=='object')return null;
   const id=Safe.id(l.id),w=Safe.num(l.weight,0,2000);
-  return Object.assign({},l,{id:id===null?gymId():String(id),name:Safe.text(l.name,60),
+  const out=Object.assign({},l,{id:id===null?gymId():String(id),name:Safe.text(l.name,60),
     weight:w===null?'':w,unit:l.unit==='lbs'?'lbs':'kg',date:Safe.date(l.date)});
+  // Historial de progreso: [{d:'AAAA-MM-DD', kg}] (siempre en kg para poder
+  // comparar aunque cambies de unidad). Los registros viejos arrancan con
+  // su peso y fecha actuales como primer punto.
+  out.hist=(Array.isArray(l.hist)?l.hist:[]).map(h=>{
+    const d=Safe.date(h&&h.d),kg=Safe.num(h&&h.kg,0,2000);
+    return d&&kg!==null?{d,kg}:null;
+  }).filter(Boolean).sort((a,b)=>a.d<b.d?-1:1).slice(-60);
+  if(!out.hist.length&&w)out.hist=[{d:out.date||gymTodayISO(),kg:out.unit==='lbs'?Math.round(w/2.20462*10)/10:w}];
+  return out;
 }
+// Anota el peso actual en el historial con la fecha de HOY (uno por día:
+// si ya hay de hoy, lo reemplaza). Los días anteriores no se tocan.
+function gymRecordHist(l){
+  const w=parseFloat(l.weight);if(isNaN(w)||w<=0)return;
+  const kg=l.unit==='lbs'?Math.round(w/2.20462*10)/10:w;
+  const d=gymTodayISO();
+  l.hist=(l.hist||[]).filter(h=>h.d!==d);
+  l.hist.push({d,kg});
+  l.hist.sort((a,b)=>a.d<b.d?-1:1);
+  if(l.hist.length>60)l.hist=l.hist.slice(-60);
+  gymPaintProg(l);
+}
+const gymProgOpen=new Set();
+function gymToggleProg(id){
+  if(gymProgOpen.has(id))gymProgOpen.delete(id);else gymProgOpen.add(id);
+  const row=document.querySelector('.gym-load-row[data-id="'+id+'"]');if(!row)return;
+  const open=gymProgOpen.has(id);
+  row.querySelector('.gym-load-prog-btn').setAttribute('aria-expanded',String(open));
+  row.querySelector('.gym-prog').hidden=!open;
+  if(open)gymPaintProg(gymLoads.find(x=>x.id===id));
+}
+// Mini gráfico de línea con el peso de cada fecha anotada (en la unidad que estás usando).
+function gymPaintProg(l){
+  if(!l||!gymProgOpen.has(l.id))return;
+  const row=document.querySelector('.gym-load-row[data-id="'+l.id+'"]');if(!row)return;
+  const box=row.querySelector('.gym-prog');if(!box)return;
+  const conv=kg=>l.unit==='lbs'?Math.round(kg*2.20462*10)/10:kg;
+  const pts=(l.hist||[]).map(h=>({d:h.d,v:conv(h.kg)}));
+  const fmt=v=>String(v).replace('.',',');
+  const fd=d=>{const p=d.split('-');return +p[2]+' '+MONTHS_ES_ABBR[+p[1]-1];};
+  if(pts.length<2){
+    box.innerHTML=`<div class="gym-prog-txt">${pts.length?`Primer registro: <b>${fmt(pts[0].v)} ${l.unit}</b> el ${fd(pts[0].d)}. `:''}Cuando subas el peso otro día, acá vas a ver tu progreso.</div>`;
+    return;
+  }
+  const first=pts[0],last=pts[pts.length-1],diff=Math.round((last.v-first.v)*10)/10;
+  const W=280,H=86,pl=6,pr=6,pt=12,pb=20;
+  const min=Math.min(...pts.map(p=>p.v)),max=Math.max(...pts.map(p=>p.v));
+  const span=max-min||1;
+  const t0=calKeyDate(first.d).getTime(),t1=calKeyDate(last.d).getTime(),ts=t1-t0||1;
+  const xy=pts.map(p=>[pl+(calKeyDate(p.d).getTime()-t0)/ts*(W-pl-pr),pt+(1-(p.v-min)/span)*(H-pt-pb)]);
+  const line=xy.map(([x,y])=>x.toFixed(1)+','+y.toFixed(1)).join(' ');
+  const area=`M${xy[0][0].toFixed(1)},${H-pb} L`+line.replace(/ /g,' L')+` L${xy[xy.length-1][0].toFixed(1)},${H-pb} Z`;
+  box.innerHTML=`<div class="gym-prog-txt">${diff>0?`Subiste <b>+${fmt(diff)} ${l.unit}</b>`:diff<0?`Bajaste <b>${fmt(diff)} ${l.unit}</b>`:'Mismo peso'} desde el ${fd(first.d)} (${pts.length} registros).</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Progreso: ${pts.map(p=>fd(p.d)+' '+fmt(p.v)+' '+l.unit).join(', ')}">
+      <path class="gp-area" d="${area}"></path>
+      <polyline class="gp-line" points="${line}"></polyline>
+      ${xy.map(([x,y])=>`<circle class="gp-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"></circle>`).join('')}
+      <text class="gp-lbl" x="${pl}" y="${H-4}">${fd(first.d)}</text>
+      <text class="gp-lbl" x="${W-pr}" y="${H-4}" text-anchor="end">${fd(last.d)}</text>
+      <text class="gp-lbl" x="${(W-pr).toFixed(1)}" y="${Math.max(10,xy[xy.length-1][1]-7).toFixed(1)}" text-anchor="end">${fmt(last.v)}</text>
+    </svg>`;
+}
+
+// ── Descanso entre series ─────────────────────────────────────────────
+// Cuenta contra una hora límite (no sumando ticks) y al terminar suena el
+// mismo timbre del temporizador y vibra.
+let gymRestEnd=0,gymRestRaf=null;
+function gymRestFmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function gymRestStart(sec){
+  try{tmUnlockAudio();}catch(e){}
+  gymRestEnd=performance.now()+sec*1000;
+  const box=document.getElementById('gymRest');
+  box.classList.add('running');box.classList.remove('done');
+  document.getElementById('gymRestLabel').textContent='Descansando';
+  if(!gymRestRaf)gymRestRaf=requestAnimationFrame(gymRestTick);
+}
+function gymRestTick(){
+  const left=gymRestEnd-performance.now();
+  document.getElementById('gymRestTime').textContent=gymRestFmt(left);
+  if(left<=0){gymRestRaf=null;gymRestFinish();return;}
+  gymRestRaf=requestAnimationFrame(gymRestTick);
+}
+function gymRestFinish(){
+  const box=document.getElementById('gymRest');
+  box.classList.remove('running');box.classList.add('done');
+  document.getElementById('gymRestLabel').textContent='¡A la siguiente serie!';
+  try{tmChime();}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}
+  setTimeout(()=>{if(!box.classList.contains('running')){box.classList.remove('done');document.getElementById('gymRestLabel').textContent='Descanso';}},6000);
+}
+function gymRestStop(){
+  if(gymRestRaf)cancelAnimationFrame(gymRestRaf);gymRestRaf=null;
+  const box=document.getElementById('gymRest');box.classList.remove('running','done');
+  document.getElementById('gymRestLabel').textContent='Descanso';
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible'||!document.getElementById('gymRest').classList.contains('running'))return;
+  if(!gymRestRaf)gymRestRaf=requestAnimationFrame(gymRestTick);
+});
 function gymEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function gymTodayISO(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 
@@ -6331,8 +6731,10 @@ function gymLoadRowHTML(l){
     </div>
     <div class="gym-load-foot">
       <input class="gym-load-date" type="date" value="${l.date||''}" onchange="gymSetLoad('${l.id}','date',this.value)">
+      <button class="gym-load-prog-btn" onclick="gymToggleProg('${l.id}')" aria-expanded="${gymProgOpen.has(l.id)}" aria-label="Ver progreso" title="Ver progreso">${ICON.chart(18)}</button>
       <button class="gym-load-update" onclick="gymStampToday('${l.id}')" aria-label="Actualizar a hoy" title="Actualizar a hoy">${ICON.refresh(18)}</button>
     </div>
+    <div class="gym-prog"${gymProgOpen.has(l.id)?'':' hidden'}></div>
   </div>`;
 }
 // Devuelve el historial ORDENADO alfabéticamente por nombre de ejercicio
@@ -6354,6 +6756,7 @@ function renderGymLoads(){
   if(gymLoads.length===0){list.innerHTML='';if(empty)empty.style.display='block';return;}
   if(empty)empty.style.display='none';
   list.innerHTML=gymSortedLoads().map(gymLoadRowHTML).join('');
+  gymLoads.forEach(gymPaintProg);
 }
 function gymAddLoad(){
   if(gymFocusBlank('#gymLoadsList .gym-load-row','.gym-load-name'))return;
@@ -6379,6 +6782,7 @@ function gymSetLoad(id,field,val){
     }
   }
   l[field]=val; // fecha en ISO y nombre tal cual; el peso ya quedó validado arriba
+  if(field==='weight')gymRecordHist(l);
   gymPersist('loads');
 }
 // Sube o baja el peso sin teclado. Redondea a 0,5 para no arrastrar
@@ -6391,6 +6795,7 @@ function gymStepLoad(id,delta){
   l.weight=Math.round(n*2)/2;
   const row=document.querySelector('.gym-load-row[data-id="'+id+'"]');
   if(row){const wi=row.querySelector('.gym-load-w');if(wi)wi.value=l.weight;}
+  gymRecordHist(l);
   gymPersist('loads');
 }
 function gymSetUnit(id,unit){
@@ -6405,7 +6810,7 @@ function gymSetUnit(id,unit){
   l.unit=unit;
   // Se redibuja solo esta fila (cambió el número y el botón activo), no la lista entera
   const row=document.querySelector('.gym-load-row[data-id="'+id+'"]');
-  if(row)row.outerHTML=gymLoadRowHTML(l);else renderGymLoads();
+  if(row){row.outerHTML=gymLoadRowHTML(l);gymPaintProg(l);}else renderGymLoads();
   gymPersist('loads');
 }
 function gymStampToday(id){
@@ -6413,6 +6818,7 @@ function gymStampToday(id){
   l.date=gymTodayISO();
   const row=document.querySelector('.gym-load-row[data-id="'+id+'"]');
   if(row){const di=row.querySelector('.gym-load-date');if(di)di.value=l.date;}
+  gymRecordHist(l);
   gymPersist('loads');showBanner('Carga actualizada a hoy',3000,'ok');
 }
 function gymDeleteLoad(id){
@@ -6542,8 +6948,8 @@ function scheduleCalNotifications(){
   [0,1].forEach(offset=>{
     const d=new Date(now);d.setDate(d.getDate()+offset);
     const key=calKey(d.getFullYear(),d.getMonth(),d.getDate());
-    const evs=calEvents[key];
-    if(!evs||!evs.length) return;
+    const evs=calEventsOn(key).map(x=>x.ev);
+    if(!evs.length) return;
     // offset 1 = "mañana": es el recordatorio del día ANTERIOR que cada evento registrado.
     // offset 0 = "hoy": aviso el mismo día. Cada uno tiene su propia clave (antes
     // compartían una sola y el segundo aviso nunca llegaba a dispararse).
@@ -6551,7 +6957,8 @@ function scheduleCalNotifications(){
     const title=isEve?'Vesta — Recordatorio':'Vesta — Hoy';
     const prefix=isEve?'Mañana: ':'';
     evs.forEach(ev=>{
-      const nk='notified_'+ev.id+'_'+offset;
+      // Los que se repiten llevan la fecha en la clave: si no, solo avisarían la primera vez.
+      const nk='notified_'+ev.id+(ev.repeat?'_'+key:'')+'_'+offset;
       if(localStorage.getItem(nk)) return;
       setTimeout(()=>{
         try{
@@ -6562,6 +6969,35 @@ function scheduleCalNotifications(){
     });
   });
 }
+// Aviso 1 hora antes (eventos con hora y ev.remind). Se programa mientras
+// Vesta está abierta o en segundo plano, igual que el resto de avisos.
+const _calPreTimers=new Map();
+function scheduleCalPreReminders(){
+  if(!('Notification' in window)||Notification.permission!=='granted') return;
+  const now=Date.now();
+  [0,1].forEach(offset=>{
+    const d=new Date();d.setDate(d.getDate()+offset);
+    const key=calKey(d.getFullYear(),d.getMonth(),d.getDate());
+    calEventsOn(key).forEach(({ev})=>{
+      if(!ev.remind||!ev.from) return;
+      const [h,m]=ev.from.split(':').map(Number);
+      const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime();
+      const fire=at-ev.remind*60000, nk='notified_'+ev.id+'_'+key+'_pre';
+      if(at<=now||localStorage.getItem(nk)||_calPreTimers.has(nk)) return;
+      const go=()=>{
+        _calPreTimers.delete(nk);
+        if(localStorage.getItem(nk)) return;
+        if(!calEventsOn(key).some(x=>x.ev.id===ev.id)) return;   // lo borraste mientras tanto
+        localStorage.setItem(nk,'1');
+        try{showAppNotification('Vesta — En 1 hora',{body:calTime(ev.from)+' · '+ev.text,icon:'./icon-192.png',vibrate:[150,80,150],tag:'calpre-'+ev.id});}catch(e){}
+      };
+      if(fire<=now) go();
+      else if(fire-now<2147483000) _calPreTimers.set(nk,setTimeout(go,fire-now));
+    });
+  });
+}
+const _rawScheduleCal=scheduleCalNotifications;
+scheduleCalNotifications=function(){_rawScheduleCal();scheduleCalPreReminders();};
 document.addEventListener('touchstart', initNotifications, {once:true, passive:true});
 document.addEventListener('click', initNotifications, {once:true});
 window.addEventListener('load',()=>{if(typeof Notification!=='undefined'&&Notification.permission==='granted')scheduleCalNotifications();});
