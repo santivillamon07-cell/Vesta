@@ -95,6 +95,13 @@
   :root{--bg:#08110c;--ink:#e3eee5;
   --muted:rgba(168,200,174,0.65);
   --faint:rgba(118,166,128,0.8);
+  /* Brasa: el único acento cálido. El verde es el hogar; la brasa es el fuego
+     encendido. Se usa poco y solo para lo que tiene que saltar a la vista:
+     lo que está sonando, la acción principal, lo que recomienda la IA y los
+     récords. Para cambiar el tono alcanza con tocar estas tres líneas. */
+  --ember:#e8b273;
+  --ember-rgb:232,178,115;
+  --ember-ink:#2a1606;
   --amber:#9ccfa6;
   --brass:#7fb38a;
   --line:rgba(127,179,138,0.18);
@@ -2317,6 +2324,43 @@ html,body{overflow-x:hidden;}
 #gridScan.on{opacity:.6;}
 #gridScan.on~#mech,#mech{display:none;}
 .bg-grid{display:none;}
+
+/* ══════════════════════════════════════════════════════════════════
+ //  ✦ Acento brasa (ver --ember en :root)
+   ══════════════════════════════════════════════════════════════════ */
+/* Acción principal de cada pantalla */
+.btn-add{color:var(--ember);border-color:rgba(var(--ember-rgb),.45);background:rgba(var(--ember-rgb),.10);}
+.btn-add:active{background:rgba(var(--ember-rgb),.2);}
+.reg-add{color:var(--ember);border-color:rgba(var(--ember-rgb),.45);background:rgba(var(--ember-rgb),.10);}
+.reg-add:hover{background:rgba(var(--ember-rgb),.18);}
+.btn-save,.event-btn-save,.mini-ok,.cal-btn.solid,.aw-btn.solid{background:var(--ember);color:var(--ember-ink);}
+.aw-fab{background:var(--ember);color:var(--ember-ink);box-shadow:0 8px 24px rgba(var(--ember-rgb),.35);}
+/* Lo que está sonando */
+.alarm-card.ringing-card{border-color:var(--ember);box-shadow:var(--neo-shadow),0 0 0 1px rgba(var(--ember-rgb),.45),0 0 28px rgba(var(--ember-rgb),.16);}
+.status-badge.ringing{color:var(--ember);background:rgba(var(--ember-rgb),.16);}
+.status-badge.ringing .dot{background:var(--ember);}
+.ring-btn.pause-btn{color:var(--ember);border-color:rgba(var(--ember-rgb),.45);}
+.notif-banner.tone-alarm .banner-ic{color:var(--ember);}
+@keyframes tmRing{
+  0%,100%{box-shadow:inset 0 2px 24px rgba(0,0,0,0.5),0 0 0 0 rgba(var(--ember-rgb),0);}
+  50%{box-shadow:inset 0 2px 24px rgba(0,0,0,0.5),0 0 34px 6px rgba(var(--ember-rgb),0.4);}
+}
+.gym-rest.done{border-color:var(--ember);box-shadow:0 0 0 1px rgba(var(--ember-rgb),.35);}
+.gym-rest.done .gym-rest-label{color:var(--ember);}
+/* Lo que recomienda la IA y lo que elegiste */
+.aw-tilt-save.best{background:var(--ember);border-color:var(--ember);color:var(--ember-ink);}
+#awIaPickBtn{border-color:rgba(var(--ember-rgb),.55);color:var(--ember);}
+.aw-wear-btn[aria-pressed="true"]{border-color:var(--ember);color:var(--ember);background:rgba(var(--ember-rgb),.10);}
+/* Récords y el dato de este mes */
+.bm-chart .bm-bar.cur{fill:var(--ember);}
+.gym-prog-txt b{color:var(--ember);}
+.gym-prog .gp-dot:last-of-type{fill:var(--ember);}
+
+/* ── Barra de abajo: etiquetas más legibles y pastilla en la activa ── */
+.tab-btn{color:var(--muted);font-size:clamp(8.5px,2.45vw,10.5px);letter-spacing:.1px;}
+.tab-btn.active{color:var(--amber);}
+.tab-ink{height:46px;top:4px;
+  background:rgba(156,207,166,0.10);box-shadow:inset 0 0 0 1px rgba(156,207,166,0.16);}
 </style>
 </head>
 <body>

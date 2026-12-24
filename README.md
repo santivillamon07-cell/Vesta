@@ -111,7 +111,7 @@ GitHub Pages sirve la rama configurada. Con hacer commit y push alcanza.
 El `sw.js` usa estrategia *network-first* para el HTML, así que la versión nueva
 se ve en la siguiente carga, sin tener que borrar la caché a mano.
 Cada vez que cambie algo estructural, subí el número en `CACHE_NAME`
-(va en `vesta-cache-v24`).
+(va en `vesta-cache-v25`).
 
 ---
 
@@ -406,6 +406,16 @@ showBanner('Sueldo guardado', 3000, 'ok');
 ---
 
 ## Qué cambió en esta versión (diciembre 2026)
+
+**Identidad**
+
+- Ícono nuevo: una V con una llama. La base es verde (el hogar) y el corazón de la
+  llama es brasa (el fuego encendido de Vesta).
+- Acento **brasa** `#e8b273` (variable `--ember` en `:root`). El verde sigue siendo el
+  90 % de la interfaz; la brasa aparece solo en lo que tiene que saltar a la vista:
+  la alarma o el temporizador sonando, la acción principal de cada pantalla, la
+  opción que recomienda la IA, el mes actual del gráfico y los récords del gym.
+- Barra de abajo con etiquetas más legibles y una pastilla detrás de la pestaña activa.
 
 **Funciones nuevas**
 
