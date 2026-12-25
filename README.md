@@ -16,12 +16,12 @@ recomendadas · **100** SEO.
 
 | Pestaña | Funciones |
 |---|---|
-| **Alarmas** | Alarmas por día de la semana con tu propio audio o video como tono |
+| **Alarmas** | Alarmas por día de la semana con tu propio audio o video como tono y un **color** que pinta el borde de la tarjeta |
 | **Tiempo** | Cronómetro con vueltas y temporizador con ruedas de duración y timbre propio |
-| **Presupuesto** | Sueldo bruto, descuento CCSS y neto; gastos **fijos** (se repiten cada mes) o del mes; dona de proporciones y gráfico de los **últimos 6 meses** con la diferencia contra el mes anterior |
-| **Calendario** | Eventos de un día o de un rango, con hora o todo el día; eventos que se **repiten cada semana o cada mes**; aviso el día antes, el mismo día y **1 hora antes**; pronóstico del día elegido |
-| **Armario** | Librería de prendas con foto, generador de outfits por colores y clima, IA que describe la prenda y elige el mejor outfit; **historial** de lo que te pusiste: no repite el outfit de hoy ni el de ayer y muestra qué prendas no usás hace 30 días |
-| **Gym** | Rutina por día con series y repeticiones, **descanso entre series** (1:00, 1:30, 2:00) y cargas máximas con **gráfico de progreso** por ejercicio |
+| **Presupuesto** | Pago **mensual o quincenal** (un bruto por quincena), descuento CCSS y neto; vista **Mes / 1ª / 2ª quincena** con *"Te quedan ₡X · ₡Y por día · faltan N días"*; gastos **fijos** o del mes, con quincena (1ª, 2ª o las dos) y **24 colores** para elegir; tocar un gasto lo **edita**; dona de proporciones; gráfico por mes o **por quincena**; **metas de ahorro**; exportar a **CSV** |
+| **Calendario** | Eventos de un día o de un rango, con hora o todo el día; eventos que se **repiten cada semana o cada mes**; aviso el día antes, el mismo día y **1 hora antes**; pronóstico del día elegido; exportar a **.ics** (Google / Apple Calendar / Outlook) |
+| **Armario** | Librería de prendas con foto (Muro o Cuadrícula), generador de outfits por colores y clima, IA que describe la prenda y elige el mejor outfit; **historial** de lo que te pusiste: no repite el outfit de hoy ni el de ayer y muestra qué prendas no usás hace 30 días; **compartir** el outfit con el menú del teléfono |
+| **Gym** | Rutina por día con series y repeticiones, **importar la rutina** desde foto, captura, PDF (con IA) o TXT/CSV (sin IA), **descanso entre series** (1:00, 1:30, 2:00) y cargas máximas con **gráfico de progreso** por ejercicio |
 
 > Los avisos del calendario y las alarmas funcionan con Vesta abierta o en segundo
 > plano. Una página web no puede despertarse sola con la app cerrada sin un servidor
@@ -111,7 +111,7 @@ GitHub Pages sirve la rama configurada. Con hacer commit y push alcanza.
 El `sw.js` usa estrategia *network-first* para el HTML, así que la versión nueva
 se ve en la siguiente carga, sin tener que borrar la caché a mano.
 Cada vez que cambie algo estructural, subí el número en `CACHE_NAME`
-(va en `vesta-cache-v26`).
+(va en `vesta-cache-v27`).
 
 ---
 
@@ -304,7 +304,7 @@ Vesta no tiene cuentas ni analítica, y todo se guarda dentro del dispositivo. S
 hay dos conexiones, y el `<head>` tiene la prueba:
 
 ```
-connect-src open-meteo + vesta-ia → clima e IA del Armario; cualquier otra conexión se bloquea
+connect-src open-meteo + vesta-ia → clima y tu Worker de IA; cualquier otra conexión se bloquea
 default-src 'self'                → nada de CDNs, fuentes o scripts externos
 form-action 'none'                → ningún formulario puede enviarse a ningún lado
 ```
@@ -314,6 +314,10 @@ form-action 'none'                → ningún formulario puede enviarse a ningú
 | Coordenadas redondeadas a ~1 km | [Open-Meteo](https://open-meteo.com) | Para el clima |
 | Foto de la prenda (512 px) | Worker `vesta-ia` → Gemini | Solo si usás la IA del Armario |
 | Nombres y colores de los outfits + clima | Worker `vesta-ia` → Gemini | Al tocar *¿Cuál me pongo hoy?* |
+| Foto o PDF de la rutina (fotos a 1280 px) | Worker `vesta-ia` → Gemini | Solo si importás una rutina desde imagen o PDF |
+
+Los TXT y CSV de rutina, la exportación a CSV y a `.ics` y la imagen para compartir el
+outfit se arman en el propio teléfono: no pasan por ningún servidor.
 
 Al arrancar, Vesta pide `navigator.storage.persist()` para que el navegador no borre
 los datos por falta de espacio. La placa *Mecanismo* muestra si quedó protegido.
@@ -329,8 +333,17 @@ entre Vesta y Gemini:
 
 - La API key está guardada **solo** como secreto `GEMINI_API_KEY` del Worker. Nunca va
   en `Vesta.html`, en GitHub ni en un chat.
-- Los prompts los arma el Worker. Solo acepta dos acciones (`tag` y `pick`), pedidos
-  `POST` de los orígenes de Vesta y como máximo 1,5 MB.
+- Los prompts los arma el Worker. Solo acepta tres acciones, pedidos `POST` de los
+  orígenes de Vesta y como máximo 6 MB:
+
+  | Acción | Qué hace | ¿Cuenta para el límite? |
+  |---|---|---|
+  | `tag` | Describe una prenda a partir de su foto | Sí |
+  | `pick` | Elige el mejor outfit para el clima | Sí |
+  | `routine` | Pasa una rutina (imagen o PDF) a una lista de ejercicios | Sí |
+
+- Nada se guarda sin revisar: la rutina abre una pantalla para corregirla (lo dudoso
+  sale marcado en brasa).
 - **Límite diario** en el KV `RL`: 40 usos por persona (IP guardada como huella
   SHA-256) y 200 en total. Se cambian con las variables `LIMIT_IP` y `LIMIT_TOTAL`.
   Si el KV falla, niega el pedido.
@@ -341,7 +354,7 @@ entre Vesta y Gemini:
 
 | Dato | Dónde |
 |---|---|
-| Alarmas, sueldo, gastos, historial de gastos (`bat_exp_hist`), calendario, clima | `localStorage` |
+| Alarmas, sueldo, forma de pago (`bat_pay`), gastos, historial por mes (`bat_exp_hist`) y por quincena (`bat_exp_histq`), metas (`bat_goals`), calendario, clima | `localStorage` |
 | Sonidos de alarmas (`alarm_audio_<id>`), sonido del temporizador, prendas, outfits guardados, historial de uso (`aw_worn`), rutina y cargas del gym | IndexedDB `VestaDB` |
 
 Los sonidos de alarmas están en IndexedDB porque pesan megabytes: en `localStorage`
@@ -410,6 +423,35 @@ showBanner('Sueldo guardado', 3000, 'ok');
 ---
 
 ## Qué cambió en esta versión (diciembre 2026)
+
+**Presupuesto quincenal y más exacto**
+
+- Forma de pago mensual o **quincenal**, con un bruto distinto por quincena si hace falta.
+- Vista **Mes / 1ª / 2ª**; arranca en la quincena de hoy. Tarjeta *"Te quedan ₡X esta
+  quincena · ₡Y por día · faltan N días"*; la barra se pone brasa pasado el 80 %.
+- Cada gasto sale de la 1ª, la 2ª o **las dos** (se reparte a la mitad). Los gastos de
+  antes quedan en *Las dos*, así el mes da lo mismo que antes.
+- **Editar** un gasto tocándolo.
+- Paleta de colores de gastos ampliada de 16 a **24**.
+- Gráfico **por quincena** (3 meses) cuando el pago es quincenal.
+- **Metas de ahorro** con barra y abonos, y **exportar a CSV** (abre en Excel).
+
+**Colores en todo**
+
+- Alarmas: color que pinta el borde de la tarjeta.
+- Armario Muro: fichas opacas y un marco sólido detrás (el fondo ya no se ve a través).
+
+**Conexiones**
+
+- Gym: **importar rutina** desde foto, captura, PDF (IA) o TXT/CSV (sin IA), con
+  pantalla de revisión y *Agregar* o *Reemplazar*.
+- Calendario: exportar a **.ics**. Armario: **compartir** el outfit.
+- Worker con la acción nueva `routine`.
+
+**Arreglos**
+
+- Modo claro: AM/PM, días de la alarma y "No repetir" elegidos se veían en blanco.
+- Interruptor de las alarmas con nombre para lectores de pantalla.
 
 **Identidad**
 

@@ -77,7 +77,8 @@
      promesa: esto es la prueba. La política de abajo la aplica el
      navegador, no el código, así que aunque una línea intentara mandar
      datos afuera, la conexión no saldría.
-       connect-src         → api.open-meteo.com (clima) y tu Worker de IA; nada más
+       connect-src         → api.open-meteo.com (clima) y tu Worker de IA (ropa
+                             y rutina); nada más
        default-src 'self'  → nada de CDNs, fuentes o scripts externos
        img/media data:     → las fotos del clóset y los audios de las
                              alarmas viven como Base64 dentro del propio
@@ -2425,12 +2426,126 @@ body.theme-light .aw-chip.active,body.theme-light .ampm-btn.selected,body.theme-
 body.theme-light .ev-seg button[aria-pressed="true"],body.theme-light .cal-day.is-start .cal-day-num,
 body.theme-light .cal-day.is-end .cal-day-num,body.theme-light .aw-view.active{color:#fff;}
 body.theme-light .cal-day.selected.has-event::after{background:#fff;}
+/* Lo elegido conserva su fondo verde (la regla de fondos claros de arriba lo tapaba) */
+body.theme-light .ampm-btn.selected,body.theme-light .day-chip.selected,
+body.theme-light .ev-seg button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);}
+
 body.theme-light .cal-day.other-month .cal-day-num{color:rgba(19,38,27,0.4);}
 body.theme-light .reg-add,body.theme-light .btn-add{background:rgba(255,255,255,0.85);}
 body.theme-light .ring-btn.stop-btn{background:rgba(194,59,59,0.10);border-color:rgba(194,59,59,0.45);color:#a52f2f;}
 body.theme-light .gym-ex-row,body.theme-light .gym-load-row{box-shadow:0 6px 18px rgba(30,64,42,0.10);}
 body.theme-light .gym-ex-variant::placeholder{color:var(--faint);}
 body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
+
+/* ══════════════════════════════════════════════════════════════════
+ //  Fase quincenas · categorías · metas · importar (dic 2026)
+   ══════════════════════════════════════════════════════════════════ */
+/* Selector de período / opciones en pastilla (Mes · 1ª · 2ª, moneda…) */
+.bv-seg{display:flex;gap:4px;padding:4px;margin:0 auto 14px;max-width:360px;border-radius:14px;
+  background:rgba(12,26,17,0.55);border:1px solid var(--line);}
+.bv-seg[hidden]{display:none;}
+.bv-seg button{flex:1;min-height:36px;padding:7px 6px;border:none;border-radius:10px;background:transparent;
+  color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;
+  transition:background-color var(--dur-2) ease,color var(--dur-2) ease;}
+.bv-seg button[aria-pressed="true"]{background:var(--brass);color:#0d2214;}
+.bv-seg-sm{margin:0 0 12px;max-width:none;}
+.bv-seg-sm button{font-size:12px;min-height:34px;}
+body.theme-light .bv-seg{background:rgba(25,60,38,0.07);}
+body.theme-light .bv-seg button[aria-pressed="true"]{color:#fff;}
+/* Tarjeta "Te quedan esta quincena" */
+.q-card{margin:0 0 16px;padding:14px 16px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);}
+.q-card[hidden]{display:none;}
+.q-k{font-size:var(--kicker);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);}
+.q-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px;flex-wrap:wrap;}
+.q-big{font-size:clamp(22px,7vw,28px);font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums;}
+.q-big.neg{color:#e0846c;}
+.q-day{font-size:13px;font-weight:650;color:var(--amber);font-variant-numeric:tabular-nums;}
+.q-bar{height:7px;border-radius:7px;background:rgba(127,179,138,0.14);overflow:hidden;}
+.q-bar span{display:block;height:100%;background:var(--amber);transform-origin:0 50%;border-radius:7px;
+  transition:transform var(--dur-3) var(--ease-glide),background-color var(--dur-2) ease;}
+.q-card.hot .q-bar span{background:var(--ember);}
+.q-card.hot .q-day{color:var(--ember);}
+.q-foot{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+/* Fila de gasto: se toca para editar */
+.exp-main.exp-edit{border:none;background:transparent;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;gap:4px;}
+.exp-main.exp-edit:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:6px;}
+.exp-meta{font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.exp-meta:empty{display:none;}
+.exp-main .exp-bar{display:block;margin-top:3px;}
+/* Modal de gasto */
+.exp-sec-label{font-size:clamp(9px,2.5vw,10px);font-weight:700;letter-spacing:2px;color:var(--faint);
+  text-transform:uppercase;margin:4px 0 8px;text-align:center;}
+.exp-sec-label[hidden]{display:none;}
+#expQLabel{margin-top:16px;}
+body.theme-light .swatch{box-shadow:inset 0 0 0 1px rgba(25,60,38,0.18);}
+.bm-chart .bm-bar.q1{fill:rgba(127,179,138,0.45);}
+.bm-chart .bm-bar.q1.cur,.bm-chart .bm-bar.cur{fill:var(--amber);}
+/* Metas de ahorro */
+.goal-list{display:flex;flex-direction:column;gap:10px;}
+.goal{padding:13px 14px 11px;border-radius:14px;background:var(--panel);border:1px solid var(--line);}
+.goal.done{border-color:rgba(var(--ember-rgb),.5);}
+.goal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.goal-name{border:none;background:none;padding:0;font:inherit;font-size:14.5px;font-weight:650;color:var(--ink);cursor:pointer;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.goal-pct{font-size:13px;font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums;}
+.goal.done .goal-pct{color:var(--ember);}
+.goal-bar{height:7px;border-radius:7px;background:rgba(127,179,138,0.14);overflow:hidden;}
+.goal-bar span{display:block;height:100%;background:var(--amber);transform-origin:0 50%;border-radius:7px;transition:transform var(--dur-3) var(--ease-glide);}
+.goal.done .goal-bar span{background:var(--ember);}
+.goal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.goal-acts{display:flex;align-items:center;gap:4px;}
+.goal-add{min-height:32px;padding:5px 11px;border-radius:10px;border:1px solid rgba(var(--ember-rgb),.45);
+  background:rgba(var(--ember-rgb),.10);color:var(--ember);font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.goal-del{width:32px;height:32px;border-radius:9px;border:none;background:transparent;color:rgba(224,120,100,0.75);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.goal-empty{font-size:13px;color:var(--muted);text-align:center;padding:14px 8px;line-height:1.5;}
+.exp-export{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:16px 0 8px;
+  border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer;}
+.exp-export:hover{color:var(--ink);border-color:var(--line-strong);}
+body.theme-light .goal-add{background:rgba(255,255,255,0.85);}
+/* Alarmas: color del borde */
+.al-colors{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px;}
+.al-color{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;
+  background:var(--c);box-shadow:0 0 0 1px var(--line);transition:transform var(--dur-2) var(--ease-spring);}
+.al-color.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-strong);
+  background-image:linear-gradient(135deg,transparent 46%,var(--faint) 46%,var(--faint) 54%,transparent 54%);}
+.al-color[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08);}
+.alarm-card.colored{border-color:color-mix(in srgb,var(--ac) 65%,transparent);border-left:4px solid var(--ac);}
+.alarm-card.colored .card-label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--ac);margin-right:7px;vertical-align:1px;}
+/* Armario Muro: fichas opacas y un marco sólido detrás, así el fondo
+   animado no se ve a través de las prendas ni en el desvanecido */
+.aw-wall-frame{position:relative;border-radius:var(--radius);margin-bottom:8px;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,#0e1d14,#08110c 75%);border:1px solid var(--line);overflow:hidden;}
+.aw-wall-frame .aw-wall{margin-bottom:0;}
+.aw-wall-frame:has(.aw-wall.is-off){display:none;}
+.dw-inner{opacity:1;}
+.dw-ov{opacity:.5;}
+body.theme-light .aw-wall-frame{background:radial-gradient(ellipse 80% 70% at 50% 45%,#f7faf5,#e9f0e6 75%);}
+body.theme-light .dw-ov{opacity:.38;}
+/* Armario: compartir outfit */
+.aw-share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px;}
+.aw-share-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:17px;
+  border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer;}
+.aw-share-btn:hover{color:var(--ink);border-color:var(--line-strong);}
+/* Gym: importar rutina */
+.gym-import{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 14px;
+  border-radius:12px;border:1px dashed rgba(var(--ember-rgb),.55);background:rgba(var(--ember-rgb),.08);
+  color:var(--ember);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;}
+.gym-import.busy{opacity:.7;cursor:progress;}
+.gi-list{display:flex;flex-direction:column;gap:6px;max-height:44dvh;overflow:auto;margin:4px 0 12px;padding-right:2px;}
+.gi-row{display:grid;grid-template-columns:1fr 48px 52px 64px 30px;gap:6px;align-items:center;}
+.gi-row input,.gi-row select{min-width:0;min-height:38px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(12,26,17,0.45);color:var(--ink);font:inherit;font-size:13px;}
+.gi-row input[type=number]{text-align:center;font-variant-numeric:tabular-nums;padding:6px 4px;}
+.gi-row.doubt input.gi-n{border-color:var(--ember);box-shadow:0 0 0 1px rgba(var(--ember-rgb),.35);}
+.gi-flag{grid-column:1/-1;margin:-2px 0 2px;font-size:11px;font-weight:650;color:var(--ember);}
+.gi-del{width:30px;height:30px;border:none;border-radius:8px;background:transparent;color:rgba(224,120,100,0.8);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;}
+.gi-head{display:grid;grid-template-columns:1fr 48px 52px 64px 30px;gap:6px;font-size:10px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--faint);padding:0 2px;}
+.gi-note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 10px;line-height:1.45;}
+body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(255,255,255,0.85);}
 </style>
 </head>
 <body>
@@ -2621,6 +2736,11 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
     <div class="reg-title-row">
       <div class="reg-title">Presupuesto</div>
     </div>
+    <div class="bv-seg" id="budgetViewSeg" role="group" aria-label="Qué período ver" hidden>
+      <button type="button" data-v="mes" aria-pressed="false">Mes</button>
+      <button type="button" data-v="1" aria-pressed="false">1ª quincena</button>
+      <button type="button" data-v="2" aria-pressed="false">2ª quincena</button>
+    </div>
     <div class="donut-wrap">
       <svg viewBox="0 0 260 260" id="donutSvg">
         <circle cx="130" cy="130" r="100" fill="none" stroke="rgba(10,22,14,0.55)" stroke-width="28"/>
@@ -2632,10 +2752,16 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
       </div>
     </div>
     <div class="donut-legend stagger" id="budgetLegend" style="justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+    <section class="q-card" id="qCard" hidden aria-live="polite">
+      <div class="q-k" id="qKicker">Te quedan esta quincena</div>
+      <div class="q-row"><span class="q-big" id="qLeft">—</span><span class="q-day" id="qPerDay"></span></div>
+      <div class="q-bar" aria-hidden="true"><span id="qBar"></span></div>
+      <div class="q-foot"><span id="qSpent"></span><span id="qDays"></span></div>
+    </section>
     <div class="reg-fields">
       <div class="reg-field-group" onclick="openBudgetModal()">
         <div class="reg-field-left">
-          <div class="reg-field-title">Sueldo bruto</div>
+          <div class="reg-field-title" id="salaryTitle">Sueldo bruto</div>
           <div class="reg-field-val" id="salaryVal">No ingresado</div>
         </div>
         <svg class="reg-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v1.5m0 9V18m-2.5-5.5h4a1.5 1.5 0 010 3H10a1.5 1.5 0 010-3h.5m1-2a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
@@ -2670,15 +2796,32 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
       <div class="bm-sub" id="bmSub"></div>
       <svg class="bm-chart" id="bmChart" viewBox="0 0 300 130" role="img" aria-label="Gastos de los últimos 6 meses"></svg>
     </section>
+    <div class="reg-section-head">
+      <div class="reg-section-title">Metas de ahorro</div>
+      <button class="reg-add" onclick="openGoalModal()"><span data-icon="plus" data-icon-size="14"></span>Nueva meta</button>
+    </div>
+    <div id="goalList" class="goal-list"></div>
+    <div id="goalEmpty" class="goal-empty">Poné una meta (un viaje, un celular, un fondo de emergencia) y andá abonándole.</div>
+    <button type="button" class="exp-export" onclick="exportExpensesCSV()"><span data-icon="download" data-icon-size="16"></span>Exportar mis gastos (Excel / CSV)</button>
   </div>
 
   <!-- Modal sueldo -->
   <div class="mini-modal-overlay" id="budgetModalOverlay" onclick="if(event.target===this)closeBudgetModal()">
     <div class="mini-modal">
-      <div class="mini-modal-title">SUELDO BRUTO</div>
+      <div class="mini-modal-title">SUELDO BRUTO MENSUAL</div>
+      <div class="bv-seg bv-seg-sm" id="payFreqSeg" role="group" aria-label="Cada cuánto te pagan">
+        <button type="button" data-f="monthly" aria-pressed="true">Me pagan al mes</button>
+        <button type="button" data-f="biweekly" aria-pressed="false">Por quincena</button>
+      </div>
+      <div class="exp-sec-label" id="budgetQ1Label" hidden>Bruto de la 1ª quincena</div>
       <input type="hidden" id="budgetInput">
       <div id="budgetPicker"></div>
-      <div class="mini-hint">Deslizá sobre la regla o tocá el monto para escribirlo</div>
+      <div id="budgetQ2Wrap" hidden>
+        <div class="exp-sec-label">Bruto de la 2ª quincena</div>
+        <input type="hidden" id="budgetInput2">
+        <div id="budgetPicker2"></div>
+      </div>
+      <div class="mini-hint" id="budgetHint">Deslizá sobre la regla o tocá el monto para escribirlo</div>
       <div class="mini-btns">
         <button class="mini-cancel" onclick="closeBudgetModal()">Cancelar</button>
         <button class="mini-ok" onclick="saveBudgetModal()">GUARDAR</button>
@@ -2689,25 +2832,64 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
   <!-- Modal gasto -->
   <div class="mini-modal-overlay" id="expenseModalOverlay" onclick="if(event.target===this)closeExpenseModal()">
     <div class="mini-modal" style="max-width:340px;">
-      <div class="mini-modal-title">NUEVO GASTO</div>
+      <div class="mini-modal-title" id="expenseModalTitle">NUEVO GASTO</div>
       <input type="text" class="mini-input" id="expenseName" placeholder="Nombre del gasto" maxlength="40" autocomplete="off" style="font-size:clamp(14px,4vw,16px);text-align:left;padding:10px 14px;margin-bottom:8px;">
       <input type="hidden" id="expenseAmount">
       <div id="expensePicker"></div>
+      <div id="expenseQWrap" hidden>
+        <div class="exp-sec-label" id="expQLabel">¿De qué quincena sale?</div>
+        <div class="bv-seg bv-seg-sm" id="expenseQSeg" role="group" aria-labelledby="expQLabel">
+          <button type="button" data-q="1" aria-pressed="true">1ª</button>
+          <button type="button" data-q="2" aria-pressed="false">2ª</button>
+          <button type="button" data-q="b" aria-pressed="false">Las dos</button>
+        </div>
+      </div>
       <div class="cal-switch-row exp-fixed-row">
         <label for="expenseFixed">Se repite cada mes</label>
         <button type="button" class="cal-switch" id="expenseFixed" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'))"><span></span></button>
       </div>
       <div style="margin-bottom:14px;">
-        <div style="font-size:clamp(9px,2.5vw,10px);font-weight:700;letter-spacing:2px;color:rgba(96,146,108,0.5);text-transform:uppercase;margin-bottom:8px;text-align:center;">Color en el gráfico: <span id="colorName" style="color:var(--ink);letter-spacing:.5px;text-transform:none;"></span></div>
+        <div class="exp-sec-label" style="margin-top:0;">Color en el gráfico: <span id="colorName" style="color:var(--ink);letter-spacing:.5px;text-transform:none;"></span></div>
         <div id="colorPicker" class="swatches" role="group" aria-label="Color en el gráfico"></div>
       </div>
       <div class="mini-btns">
         <button class="mini-cancel" onclick="closeExpenseModal()">Cancelar</button>
-        <button class="mini-ok" onclick="saveExpense()">AGREGAR</button>
+        <button class="mini-ok" id="expenseSaveBtn" onclick="saveExpense()">AGREGAR</button>
       </div>
     </div>
   </div>
 
+
+  <!-- Modal metas de ahorro (nueva meta o abono) -->
+  <div class="mini-modal-overlay" id="goalModalOverlay" onclick="if(event.target===this)closeGoalModal()">
+    <div class="mini-modal" style="max-width:340px;">
+      <div class="mini-modal-title" id="goalModalTitle">NUEVA META</div>
+      <input type="text" class="mini-input" id="goalName" placeholder="¿Para qué ahorrás?" maxlength="40" autocomplete="off" style="font-size:clamp(14px,4vw,16px);text-align:left;padding:10px 14px;margin-bottom:8px;">
+      <div class="exp-sec-label" id="goalAmountLabel">Cuánto necesitás</div>
+      <input type="hidden" id="goalAmount">
+      <div id="goalPicker"></div>
+      <div class="mini-hint" id="goalHint"></div>
+      <div class="mini-btns">
+        <button class="mini-cancel" onclick="closeGoalModal()">Cancelar</button>
+        <button class="mini-ok" id="goalSaveBtn" onclick="saveGoal()">GUARDAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal revisar rutina importada -->
+  <div class="mini-modal-overlay" id="gymImportOverlay" onclick="if(event.target===this)closeGymImport()">
+    <div class="mini-modal" style="max-width:440px;">
+      <div class="mini-modal-title">REVISÁ LA RUTINA</div>
+      <div class="gi-note" id="giNote"></div>
+      <div class="gi-head" aria-hidden="true"><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Día</span><span></span></div>
+      <div class="gi-list" id="giList"></div>
+      <div class="mini-btns">
+        <button class="mini-cancel" onclick="closeGymImport()">Cancelar</button>
+        <button class="mini-cancel" id="giReplace" onclick="applyGymImport(true)">Reemplazar</button>
+        <button class="mini-ok" id="giAdd" onclick="applyGymImport(false)">AGREGAR</button>
+      </div>
+    </div>
+  </div>
 
   <!-- CALENDARIO -->
   <div class="page" id="page-calendario">
@@ -2766,6 +2948,7 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
     <div class="cal-events-section">
       <div class="cal-events-title" id="calEventsTitle">Eventos</div>
       <div id="calEventsList" class="stagger"></div>
+      <button type="button" class="exp-export" id="calIcsBtn" onclick="exportCalICS()"><span data-icon="download" data-icon-size="16"></span>Pasar mis eventos a Google / Apple Calendar (.ics)</button>
     </div>
   </div>
 
@@ -2791,7 +2974,7 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
             <button class="aw-view active" data-view="wall" role="tab" onclick="awSetView('wall')">Muro</button>
             <button class="aw-view" data-view="grid" role="tab" onclick="awSetView('grid')">Cuadrícula</button>
           </div>
-          <div class="aw-wall" id="awWall" role="group" aria-label="Muro de prendas"></div>
+          <div class="aw-wall-frame"><div class="aw-wall" id="awWall" role="group" aria-label="Muro de prendas"></div></div>
           <div class="aw-grid stagger pop is-off" id="awGrid"></div>
         </section>
 
@@ -2886,6 +3069,9 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
         <button type="button" class="gym-rest-btn" data-s="120" onclick="gymRestStart(120)">2:00</button>
         <button type="button" class="gym-rest-btn gym-rest-stop" onclick="gymRestStop()">Cancelar</button>
       </div>
+      <button type="button" class="gym-import" id="gymImportBtn" onclick="document.getElementById('gymImportFile').click()">
+        <span data-icon="scan" data-icon-size="17"></span><span id="gymImportTxt">Importar rutina (foto, captura, PDF o texto)</span></button>
+      <input type="file" id="gymImportFile" accept="image/*,application/pdf,.pdf,.txt,.csv,text/plain,text/csv" hidden>
       <div class="gym-section-label">Rutina por día</div>
       <div id="gymRoutineList" class="stagger"></div>
       <div id="gymRoutineEmpty" class="gym-empty">
@@ -2993,6 +3179,8 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
     </div>
     <div class="field-label">Nombre</div>
     <input class="text-input" id="inp-label" type="text" placeholder="Ej: Despertar, Gym…" maxlength="30">
+    <div class="field-label" id="alColorLabel">Color</div>
+    <div class="al-colors" id="alColors" role="group" aria-labelledby="alColorLabel"></div>
     <div class="field-label">Repetir</div>
     <div class="day-row" id="dayRow"></div>
     <div class="day-presets">
@@ -3038,10 +3226,10 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
       </div>
       <button type="button" class="cal-switch" id="themeSwitch" role="switch" aria-checked="false" aria-labelledby="themeLabel"><span></span></button>
     </div>
-    <p class="mech-lead">Vesta guarda todo dentro de este dispositivo. No hay cuentas ni analítica. Solo salen tu zona aproximada para el clima y, si usás la IA del Armario, la foto de la prenda.</p>
+    <p class="mech-lead">Vesta guarda todo dentro de este dispositivo. No hay cuentas ni analítica. Solo salen tu zona aproximada para el clima y, cuando vos usás la IA, la foto que elegís (prenda o rutina).</p>
     <div class="mech-plate">
       <div class="mech-row">
-        <span class="mech-row-what">Alarmas, sueldo, gastos y eventos</span>
+        <span class="mech-row-what">Alarmas, sueldo, gastos, metas y eventos</span>
         <span class="mech-row-where">almacenamiento local</span>
       </div>
       <div class="mech-row">
@@ -3064,7 +3252,9 @@ body.theme-light .alarm-card .card-time span{color:var(--faint)!important;}
       <li id="mechFactOffline">Funciona completa en modo avión</li>
       <li id="mechFactPersist">Comprobando si tus datos están protegidos…</li>
       <li>Las notificaciones las arma el propio dispositivo, sin pasar por nadie</li>
-      <li>Solo puede conectarse al clima y a tu IA del Armario; cualquier otra conexión se bloquea</li>
+      <li>Solo puede conectarse al clima y a tu Worker de IA; cualquier otra conexión se bloquea</li>
+      <li>Rutina: la foto o el PDF va a tu Worker, la lee Gemini y no se guarda en ningún servidor. Los TXT y CSV se leen acá, sin internet</li>
+      <li>Exportar a CSV o .ics y compartir un outfit arman el archivo en tu teléfono: no pasa por nadie</li>
     </ul>
 
     <div class="modal-btns">
@@ -3122,6 +3312,9 @@ const ICON=(()=>{
     trash:'<path d="M4.2 6.8h15.6"/><path d="M9.6 6.8V5.1A1.3 1.3 0 0 1 10.9 3.8h2.2a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="m6.6 6.8.9 12a1.8 1.8 0 0 0 1.8 1.7h5.4a1.8 1.8 0 0 0 1.8-1.7l.9-12"/><path d="M10.4 10.6v6.2M13.6 10.6v6.2"/>',
     refresh:'<path d="M20.3 12a8.3 8.3 0 1 1-2.6-6"/><path d="M18.4 2.6v3.9h-3.9"/>',
     chart:'<path d="M3.5 20.5h17"/><path d="m5 16 4.5-5 3.5 3 6-7"/><path d="M15.5 7H19v3.5"/>',
+    download:'<path d="M12 4v11"/><path d="m7.5 10.8 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
+    share:'<circle cx="17.5" cy="6" r="2.4"/><circle cx="6.5" cy="12" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="m8.6 10.9 6.8-3.7M8.6 13.1l6.8 3.7"/>',
+    scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7.5 9.5h9M7.5 12h9M7.5 14.5h5.5"/>',
     heart:'<path d="M12 20.2S4.6 16 4.6 10.7A3.9 3.9 0 0 1 12 8.6a3.9 3.9 0 0 1 7.4 2.1c0 5.3-7.4 9.5-7.4 9.5z"/>',
     check:'<path d="M20 6.4 9.3 17.1 4 11.8" stroke-width="2.2"/>',
     alert:'<path d="M12 3.7 2.9 19.3a1.2 1.2 0 0 0 1 1.8h16.2a1.2 1.2 0 0 0 1-1.8z"/><path d="M12 9.4v4.3"/><path d="M12 17.3h.01" stroke-width="2.2"/>',
@@ -3433,8 +3626,27 @@ function daysLabel(days){
   return DAY_ORDER.filter(d=>s.has(d)).map(d=>DAY_LABEL[DAY_ORDER.indexOf(d)]).join(' ');
 }
 
+// Color de la alarma: pinta el borde de su tarjeta. Mismos tonos que las
+// categorías de gastos y las etiquetas del calendario.
+const ALARM_COLORS=[
+  {hex:'',name:'Sin color'},{hex:'#6fa8d6',name:'Azul'},{hex:'#a48ad6',name:'Lila'},
+  {hex:'#e09a5a',name:'Naranja'},{hex:'#5cc2b6',name:'Turquesa'},{hex:'#c9707a',name:'Rosa'},{hex:'#d8c062',name:'Mostaza'}
+];
+let alarmColor='';
+function setAlarmColor(hex){
+  alarmColor=ALARM_COLORS.some(c=>c.hex===hex)?hex:'';
+  const box=document.getElementById('alColors');
+  if(!box.children.length)box.replaceChildren(...ALARM_COLORS.map(c=>{
+    const b=document.createElement('button');b.type='button';b.className='al-color'+(c.hex?'':' none');b.dataset.c=c.hex;
+    if(c.hex)b.style.setProperty('--c',c.hex);
+    b.setAttribute('aria-label',c.name);b.title=c.name;
+    b.addEventListener('click',()=>setAlarmColor(c.hex));return b;
+  }));
+  box.querySelectorAll('.al-color').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===alarmColor)));
+}
 function openModal(id=null){
   editingId=id;
+  {const a=id!==null?alarms.find(x=>x.id===id):null;setAlarmColor(a&&a.color||'');}
   if(id!==null){
     const a=alarms.find(x=>x.id===id);if(!a)return;
     document.getElementById('modalTitle').textContent='EDITAR ALARMA';
@@ -3494,9 +3706,9 @@ function saveAlarm(){
   const days=Array.from(selectedDays).sort((a,b)=>a-b);
   if(editingId!==null){
     const idx=alarms.findIndex(x=>x.id===editingId);
-    if(idx>-1){stopAlarm(editingId);alarms[idx].audio=null;Object.assign(alarms[idx],{h24,mm,label,days,audioDataUrl:pendingAudioUrl,audioName:pendingAudioName,active:true,paused:false,ringingNow:false,usingFallback:false});blessMedia(ensureAlarmMedia(alarms[idx]));}
+    if(idx>-1){stopAlarm(editingId);alarms[idx].audio=null;Object.assign(alarms[idx],{h24,mm,label,days,color:alarmColor,audioDataUrl:pendingAudioUrl,audioName:pendingAudioName,active:true,paused:false,ringingNow:false,usingFallback:false});blessMedia(ensureAlarmMedia(alarms[idx]));}
   }else{
-    const na={id:uid(),h24,mm,label,days,audioDataUrl:pendingAudioUrl,audioName:pendingAudioName,active:true,paused:false,ringingNow:false,usingFallback:false,audio:null};
+    const na={id:uid(),h24,mm,label,days,color:alarmColor,audioDataUrl:pendingAudioUrl,audioName:pendingAudioName,active:true,paused:false,ringingNow:false,usingFallback:false,audio:null};
     alarms.push(na);
     blessMedia(ensureAlarmMedia(na));
   }
@@ -3518,13 +3730,14 @@ function renderAlarms(){
     else if(paused)badge='<span class="status-badge paused"><i class="dot"></i>Pausado</span>';
     else if(a.active)badge='<span class="status-badge waiting"><i class="dot"></i>Activa</span>';
     const c=document.createElement('div');
-    c.className='alarm-card'+(a.active?' active-card':'')+(ringing?' ringing-card':'');
+    c.className='alarm-card'+(a.active?' active-card':'')+(ringing?' ringing-card':'')+(a.color?' colored':'');
+    if(a.color)c.style.setProperty('--ac',a.color);
     c.id='card-'+a.id;
     c.innerHTML=`<div class="card-row">
       <div class="card-time" onclick="openModal(${a.id})">${pad(h12)}:${pad(a.mm)} <span style="font-size:17px;color:rgba(118,166,128,0.5)">${ap}</span></div>
       <div class="card-right">
         <div class="toggle-wrap">
-          <button class="toggle ${a.active?'on':''}" onclick="toggleAlarm(${a.id})"></button>
+          <button class="toggle ${a.active?'on':''}" onclick="toggleAlarm(${a.id})" role="switch" aria-checked="${a.active}" aria-label="Alarma ${Safe.esc(a.label)}"></button>
           <button class="btn-delete" onclick="deleteAlarm(${a.id})" aria-label="Eliminar alarma">${ICON.trash(18)}</button>
         </div>${badge}
       </div></div>
@@ -4416,14 +4629,43 @@ const CCSS_RATE=0.1067;
 // muestran solo los del mes actual. expenseHist guarda el total de cada
 // mes para el gráfico de comparación (se actualiza al guardar).
 const expenseHist={};
+// Historial por quincena: {'AAAA-MM-1': total, 'AAAA-MM-2': total}
+const expenseHistQ={};
+// Metas de ahorro: [{id, name, target, saved}]
+let goals=[];
+// Cada cuánto te pagan: 'monthly' o 'biweekly' (quincenal, el 15 y fin de mes).
+let payFreq='monthly';
+// Qué período mira el Presupuesto: 'mes', '1' (1ª quincena) o '2' (2ª).
+let budgetView='mes';
 function curMonth(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function curQ(d=new Date()){return d.getDate()<=15?'1':'2';}
 function monthExpenses(m=curMonth()){return expenses.filter(e=>e.fixed||e.month===m);}
 function monthTotal(m=curMonth()){return monthExpenses(m).reduce((s,e)=>s+e.amount,0);}
+// Cuánto de un gasto cae en el período: 'Las dos' se reparte a la mitad.
+function viewAmount(e,v=budgetView){
+  if(v==='mes')return e.amount;
+  const q=e.q||'b';
+  return q==='b'?e.amount/2:(q===v?e.amount:0);
+}
+function viewExpenses(v=budgetView){return monthExpenses().filter(e=>viewAmount(e,v)>0);}
+function viewTotal(v=budgetView){return monthExpenses().reduce((s,e)=>s+viewAmount(e,v),0);}
+function viewGross(v=budgetView){
+  if(salary===null)return null;
+  if(v==='mes')return salary;
+  return salaryQ&&typeof salaryQ[v]==='number'?salaryQ[v]:salary/2;
+}
 function expenseRecordMonth(){
-  expenseHist[curMonth()]=monthTotal();
+  const m=curMonth();
+  expenseHist[m]=monthTotal();
+  expenseHistQ[m+'-1']=viewTotal('1');expenseHistQ[m+'-2']=viewTotal('2');
   const keys=Object.keys(expenseHist).sort();
   while(keys.length>12)delete expenseHist[keys.shift()];
+  const qk=Object.keys(expenseHistQ).sort();
+  while(qk.length>24)delete expenseHistQ[qk.shift()];
 }
+// Color con el que se dibuja un gasto (el que elegiste al agregarlo).
+function expColor(e){return Safe.hex(e.color,'#9aa3a0');}
+const Q_NAME={'1':'1ª','2':'2ª','b':'Las dos'};
 // Paleta de gastos: 16 colores elegidos por distancia perceptual (OKLab)
 // sobre el fondo oscuro. La pareja más parecida está a 0,103 (la paleta
 // anterior tenía pares a 0,067: rojo/carmesí, cian/azul cielo…), y todos
@@ -4445,7 +4687,15 @@ const EXPENSE_COLORS=[
   {hex:'#ab84fa',name:'Violeta'},
   {hex:'#f5a3e6',name:'Rosa'},
   {hex:'#ce5393',name:'Frambuesa'},
-  {hex:'#f1e9da',name:'Marfil'}
+  {hex:'#f1e9da',name:'Marfil'},
+  {hex:'#b3352f',name:'Granate'},
+  {hex:'#ff9a76',name:'Salmón'},
+  {hex:'#e8b273',name:'Brasa'},
+  {hex:'#c8e06b',name:'Lima'},
+  {hex:'#2f7d5b',name:'Bosque'},
+  {hex:'#2b5fb3',name:'Marino'},
+  {hex:'#7b4fc9',name:'Uva'},
+  {hex:'#9aa3a0',name:'Gris'}
 ];
 // Distancia perceptual entre dos colores (OKLab): la usan la migración y
 // la elección automática del color más distinto a los que ya usás.
@@ -4505,9 +4755,10 @@ function updateDonut(){
 
   // El círculo completo ahora representa el SUELDO BRUTO, de modo que la
   // reducción automática de la Caja (CCSS) cabe como su propio segmento.
-  const ccss      = salary !== null ? salary * CCSS_RATE : null;
-  const net       = salary !== null ? salary - ccss : null;
-  const totalExp  = monthTotal();
+  const gross     = viewGross();
+  const ccss      = gross !== null ? gross * CCSS_RATE : null;
+  const net       = gross !== null ? gross - ccss : null;
+  const totalExp  = viewTotal();
   const available = net !== null ? net - totalExp : null;
 
   // Texto central (sigue mostrando lo disponible del neto)
@@ -4526,12 +4777,12 @@ function updateDonut(){
   hoursEl.style.color = (available !== null && available < 0) ? 'var(--danger)' : '';
   labelEl.textContent = available !== null ? (available >= 0 ? 'disponible' : 'excedido') : 'disponible';
 
-  if (salary === null || salary <= 0) return;
+  if (gross === null || gross <= 0) return;
 
   // Arrancamos arriba (12 en punto = CIRC/4) y restamos cada segmento.
   let offset = -CIRC / 2;
   const SEG_GAP = 1.6;
-  const pctTxt = v => { const p = v / salary * 100; return p < 10 ? p.toFixed(1) + '%' : Math.round(p) + '%'; };
+  const pctTxt = v => { const p = v / gross * 100; return p < 10 ? p.toFixed(1) + '%' : Math.round(p) + '%'; };
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');   // arranca arriba (12 en punto) y avanza en sentido horario
   const drawSeg = (frac, color) => {
     frac = Math.max(0, Math.min(frac, 1));
@@ -4565,19 +4816,19 @@ function updateDonut(){
   };
 
   // 2) REDUCCIÓN DE LA CAJA (CCSS) — color exclusivo, fracción sobre el bruto
-  drawSeg(ccss / salary, CCSS_COLOR);
+  drawSeg(ccss / gross, CCSS_COLOR);
   legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${CCSS_COLOR};"></div>Caja (CCSS)<span class="legend-pct">${pctTxt(ccss)}</span></div>`;
 
-  // 3) UN SEGMENTO POR CADA GASTO (fracción sobre el bruto)
-  monthExpenses().forEach((e, i) => {
-    const color = e.color || EXPENSE_COLORS[i % EXPENSE_COLORS.length].hex;
-    drawSeg(e.amount / salary, color);
-    legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${Safe.hex(color,'#888888')};"></div>${Safe.esc(e.name)}<span class="legend-pct">${pctTxt(e.amount)}</span></div>`;
+  // 3) UN SEGMENTO POR CADA GASTO (fracción sobre el bruto del período)
+  viewExpenses().forEach(e => {
+    const amt = viewAmount(e), color = expColor(e);
+    drawSeg(amt / gross, color);
+    legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${color};"></div>${Safe.esc(e.name)}<span class="legend-pct">${pctTxt(amt)}</span></div>`;
   });
 
   // 4) Segmento "Disponible" (verde) para lo que sobra del neto
   if (available > 0) {
-    drawSeg(available / salary, '#4a8c3a');
+    drawSeg(available / gross, '#4a8c3a');
     legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:#4a8c3a;"></div>Disponible<span class="legend-pct">${pctTxt(available)}</span></div>`;
   }
 
@@ -4587,18 +4838,56 @@ function updateDonut(){
   if (page && page.classList.contains('active')) playDonutAnimation();
 }
 function renderBudgetFields(){
-  const net=salary!==null?salary*(1-CCSS_RATE):null;
-  const ccss=salary!==null?salary*CCSS_RATE:null;
-  if(document.getElementById('salaryVal'))document.getElementById('salaryVal').textContent=salary!==null?fmtMoney(salary):'No ingresado';
+  const gross=viewGross();
+  const net=gross!==null?gross*(1-CCSS_RATE):null;
+  const ccss=gross!==null?gross*CCSS_RATE:null;
+  const half=budgetView!=='mes';
+  const st=document.getElementById('salaryTitle');
+  if(st)st.textContent=half?'Sueldo bruto de la quincena':'Sueldo bruto';
+  if(document.getElementById('salaryVal'))document.getElementById('salaryVal').textContent=gross!==null?fmtMoney(gross):'No ingresado';
   if(document.getElementById('ccssVal'))document.getElementById('ccssVal').textContent=ccss!==null?'−'+fmtMoney(ccss):'—';
   if(document.getElementById('netVal'))document.getElementById('netVal').textContent=net!==null?fmtMoney(net):'—';
-  renderExpenses();updateDonut();renderBudgetMonths();
+  renderBudgetView();renderQCard();
+  renderExpenses();updateDonut();renderBudgetMonths();renderGoals();
+}
+// Selector Mes / 1ª / 2ª: solo aparece si te pagan por quincena.
+function renderBudgetView(){
+  const seg=document.getElementById('budgetViewSeg');if(!seg)return;
+  seg.hidden=payFreq!=='biweekly';
+  if(payFreq!=='biweekly')budgetView='mes';
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===budgetView)));
+}
+function setBudgetView(v){
+  if(!['mes','1','2'].includes(v))return;
+  budgetView=v;renderBudgetFields();
+}
+// Tarjeta "Te quedan esta quincena": cuánto queda, cuántos días faltan
+// para el próximo pago y cuánto podés gastar por día.
+function renderQCard(){
+  const card=document.getElementById('qCard');if(!card)return;
+  if(payFreq!=='biweekly'||budgetView==='mes'||salary===null){card.hidden=true;return;}
+  card.hidden=false;
+  const net=viewGross()*(1-CCSS_RATE),spent=viewTotal(),left=net-spent;
+  const now=new Date(),isCur=budgetView===curQ(now);
+  const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const end=budgetView==='1'?15:last;
+  const days=isCur?Math.max(1,end-now.getDate()+1):null;
+  document.getElementById('qKicker').textContent=isCur?'Te quedan esta quincena':(budgetView==='1'?'Te quedan en la 1ª quincena':'Te quedan en la 2ª quincena');
+  const l=document.getElementById('qLeft');l.textContent=fmtMoney(left);l.classList.toggle('neg',left<0);
+  document.getElementById('qPerDay').textContent=days&&left>0?fmtMoney(left/days)+' por día':'';
+  const pct=net>0?Math.max(0,Math.min(1,spent/net)):1;
+  const bar=document.getElementById('qBar');bar.style.transform='scaleX('+pct.toFixed(4)+')';
+  card.classList.toggle('hot',pct>=0.8);
+  document.getElementById('qSpent').textContent=Math.round(pct*100)+'% gastado';
+  document.getElementById('qDays').textContent=days?(days===1?'Último día':'Faltan '+days+' días'):(budgetView==='1'?'Del 1 al 15':'Del 16 al '+last);
 }
 // Gráfico de barras: total gastado en cada uno de los últimos 6 meses
 // (el actual resaltado) y la diferencia contra el mes anterior.
 function renderBudgetMonths(){
   const svg=document.getElementById('bmChart');if(!svg)return;
   expenseRecordMonth();
+  if(payFreq==='biweekly')return renderBudgetQuincenas(svg);
+  document.getElementById('bmTitle').textContent='Últimos meses';
   const now=new Date(),months=[];
   for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);
     const k=curMonth(d);months.push({k,m:d.getMonth(),v:k in expenseHist?expenseHist[k]:null});}
@@ -4632,6 +4921,41 @@ function renderBudgetMonths(){
   }
   svg.setAttribute('aria-label','Gastos por mes: '+months.map(x=>MONTHS_ES[x.m]+' '+(x.v===null?'sin datos':fmtMoney(x.v))).join(', '));
 }
+// Con pago quincenal: los últimos 3 meses en pares de barras (1ª y 2ª).
+function renderBudgetQuincenas(svg){
+  document.getElementById('bmTitle').textContent='Por quincena';
+  const now=new Date(),cq=curQ(now),list=[];
+  for(let i=2;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=curMonth(d);
+    ['1','2'].forEach(q=>{
+      const key=k+'-'+q,future=i===0&&q==='2'&&cq==='1';
+      list.push({key,m:d.getMonth(),q,v:future?null:(key in expenseHistQ?expenseHistQ[key]:null),cur:i===0&&q===cq});
+    });}
+  const max=Math.max(1,...list.map(x=>x.v||0));
+  const W=300,H=130,top=16,base=104,bw=24,group=W/3;
+  const short=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+'M':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
+  let out='';
+  list.forEach((x,i)=>{
+    const g=Math.floor(i/2),cx=group*g+group/2+(x.q==='1'?-bw/2-3:bw/2+3);
+    if(x.v!==null){
+      const h=Math.max(2,(base-top)*(x.v/max));
+      out+=`<rect class="bm-bar${x.cur?' cur':''}${x.q==='1'?' q1':''}" x="${(cx-bw/2).toFixed(1)}" y="${(base-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4"></rect>`;
+      out+=`<text class="bm-val" x="${cx.toFixed(1)}" y="${(base-h-5).toFixed(1)}">${short(x.v)}</text>`;
+    }else out+=`<rect class="bm-bar" x="${(cx-bw/2).toFixed(1)}" y="${base-2}" width="${bw}" height="2" rx="1" opacity=".5"></rect>`;
+    if(x.q==='1')out+=`<text class="bm-lbl" x="${(group*g+group/2).toFixed(1)}" y="${H-8}">${MONTHS_ES_ABBR[x.m]}</text>`;
+  });
+  svg.innerHTML=out;
+  const ci=list.findIndex(x=>x.cur),cur=list[ci],prev=list[ci-1];
+  const sub=document.getElementById('bmSub'),delta=document.getElementById('bmDelta');
+  const nm=x=>(x.q==='1'?'1ª':'2ª')+' de '+MONTHS_ES[x.m].toLowerCase();
+  if(!prev||prev.v===null){sub.textContent=`${nm(cur)}: ${fmtMoney(cur.v)}. Barras oscuras: 1ª quincena; claras: 2ª.`;delta.textContent='';delta.className='bm-delta';}
+  else{
+    const diff=cur.v-prev.v,pct=prev.v>0?Math.round(Math.abs(diff)/prev.v*100):null;
+    sub.textContent=`${nm(cur)}: ${fmtMoney(cur.v)} · ${nm(prev)}: ${fmtMoney(prev.v)}`;
+    if(Math.abs(diff)<1){delta.textContent='Igual que la anterior';delta.className='bm-delta';}
+    else{delta.textContent=(diff>0?'▲ ':'▼ ')+(pct!==null?pct+'% ':'')+(diff>0?'más':'menos');delta.className='bm-delta '+(diff>0?'up':'down');}
+  }
+  svg.setAttribute('aria-label','Gastos por quincena: '+list.map(x=>nm(x)+' '+(x.v===null?'sin datos':fmtMoney(x.v))).join(', '));
+}
 // Cache de montos previos por gasto, para saber a cuáles aplicarles el
 // destello "Phosphor Trail" (solo a los nuevos o con monto modificado).
 let _expensePrevAmounts={};
@@ -4640,27 +4964,34 @@ function renderExpenses(){
   const empty=document.getElementById('expenseEmpty');
   if(!list)return;
   const title=document.getElementById('expenseTitle');
-  if(title)title.textContent='Gastos de '+MONTHS_ES[new Date().getMonth()].toLowerCase();
-  const items=monthExpenses();
+  if(title)title.textContent=budgetView==='mes'?'Gastos de '+MONTHS_ES[new Date().getMonth()].toLowerCase():'Gastos de la '+(budgetView==='1'?'1ª':'2ª')+' quincena';
+  const items=viewExpenses();
   if(items.length===0){list.innerHTML='';if(empty)empty.style.display='block';_expensePrevAmounts={};return;}
   if(empty)empty.style.display='none';
   // Cada gasto muestra su parte del sueldo neto como barra y porcentaje
-  const net=salary!==null&&salary>0?salary*(1-CCSS_RATE):null;
+  const gross=viewGross();
+  const net=gross!==null&&gross>0?gross*(1-CCSS_RATE):null;
   const frag=document.createDocumentFragment();
   items.forEach(e=>{
-    const isNewOrChanged=_expensePrevAmounts[e.id]!==e.amount;
-    _expensePrevAmounts[e.id]=e.amount;
-    const pct=net?e.amount/net:null;
+    const amt=viewAmount(e);
+    const isNewOrChanged=_expensePrevAmounts[e.id]!==amt;
+    _expensePrevAmounts[e.id]=amt;
+    const pct=net?amt/net:null;
     const row=document.createElement('div');
-    row.className='reg-field-group exp-row';row.style.setProperty('--c',Safe.hex(e.color,'#7fb38a'));
+    row.className='reg-field-group exp-row';row.style.setProperty('--c',expColor(e));
     row.innerHTML=`<span class="exp-dot" aria-hidden="true"></span>
-      <div class="exp-main"><div class="exp-name"></div>
-        <div class="exp-bar" aria-hidden="true"><span style="transform:scaleX(${pct?Math.min(1,pct).toFixed(4):0})"></span></div></div>
-      <div class="exp-amt"><div class="reg-field-val${isNewOrChanged?' phosphor-flash':''}">${fmtMoney(e.amount)}</div>
+      <button type="button" class="exp-main exp-edit"><span class="exp-name"></span><span class="exp-meta"></span>
+        <span class="exp-bar" aria-hidden="true"><span style="transform:scaleX(${pct?Math.min(1,pct).toFixed(4):0})"></span></span></button>
+      <div class="exp-amt"><div class="reg-field-val${isNewOrChanged?' phosphor-flash':''}">${fmtMoney(amt)}</div>
         <div class="exp-pct">${pct!==null?(pct*100).toFixed(pct<0.1?1:0)+'% del neto':''}</div></div>
       <button class="exp-del" aria-label="Eliminar gasto">${ICON.trash(17)}</button>`;
     row.querySelector('.exp-name').textContent=e.name;
+    const meta=[];
+    if(payFreq==='biweekly')meta.push(e.q==='b'||!e.q?'Las dos quincenas':(e.q==='1'?'1ª quincena':'2ª quincena'));
+    row.querySelector('.exp-meta').textContent=meta.join(' · ');
     if(e.fixed){const t=document.createElement('span');t.className='exp-tag';t.textContent='Fijo';t.title='Se repite cada mes';row.querySelector('.exp-name').appendChild(t);}
+    const ed=row.querySelector('.exp-edit');ed.setAttribute('aria-label','Editar '+e.name);
+    ed.addEventListener('click',()=>openExpenseModal(e.id));
     row.querySelector('.exp-del').setAttribute('aria-label','Eliminar '+e.name);
     row.querySelector('.exp-del').addEventListener('click',()=>deleteExpense(e.id));
     frag.appendChild(row);
@@ -4827,9 +5158,30 @@ const MoneyPicker=(()=>{
 })();
 MoneyPicker.init('budgetPicker','budgetInput',3000000);
 MoneyPicker.init('expensePicker','expenseAmount',500000);
+MoneyPicker.init('budgetPicker2','budgetInput2',2000000);
+MoneyPicker.init('goalPicker','goalAmount',5000000);
 
+// Sueldo: mensual (un monto) o quincenal (un bruto por quincena; pueden
+// ser distintos, p. ej. si una trae horas extra). salary siempre es el
+// total del mes, así el resto de Vesta no cambia.
+let salaryQ=null;          // {'1':bruto 1ª,'2':bruto 2ª} cuando payFreq='biweekly'
+let _modalFreq='monthly';
+function setModalFreq(f){
+  _modalFreq=f==='biweekly'?'biweekly':'monthly';
+  const bi=_modalFreq==='biweekly';
+  document.querySelectorAll('#payFreqSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===_modalFreq)));
+  document.querySelector('#budgetModalOverlay .mini-modal-title').textContent=bi?'SUELDO POR QUINCENA':'SUELDO BRUTO MENSUAL';
+  document.getElementById('budgetQ1Label').hidden=!bi;
+  document.getElementById('budgetQ2Wrap').hidden=!bi;
+  document.getElementById('budgetHint').textContent=bi?'Pagos el 15 y a fin de mes. Si las dos son iguales, poné el mismo monto.':'Deslizá sobre la regla o tocá el monto para escribirlo';
+  if(bi){
+    const half=salary!==null?Math.round(salary/2):0;
+    MoneyPicker.open('budgetInput',salaryQ?salaryQ['1']:half);
+    MoneyPicker.open('budgetInput2',salaryQ?salaryQ['2']:half);
+  }else MoneyPicker.open('budgetInput',salary!==null?salary:0);
+}
 function openBudgetModal(){
-  MoneyPicker.open('budgetInput',salary!==null?salary:0);
+  setModalFreq(payFreq);
   document.getElementById('budgetModalOverlay').classList.add('open');
 }
 function closeBudgetModal(){document.getElementById('budgetModalOverlay').classList.remove('open');}
@@ -4837,49 +5189,156 @@ function saveBudgetModal(){
   MoneyPicker.commitTyping('budgetInput');
   const v=Safe.num(document.getElementById('budgetInput').value,0,1e9);
   if(v===null){showBanner('Valor inválido',3000,'warn');return;}
-  salary=v;closeBudgetModal();renderBudgetFields();saveStorage();showBanner('Sueldo guardado',3000,'ok');
+  if(_modalFreq==='biweekly'){
+    MoneyPicker.commitTyping('budgetInput2');
+    const v2=Safe.num(document.getElementById('budgetInput2').value,0,1e9);
+    if(v2===null){showBanner('Valor inválido en la 2ª quincena',3000,'warn');return;}
+    salaryQ={'1':v,'2':v2};salary=v+v2;
+    if(payFreq!=='biweekly')budgetView=curQ();
+  }else{salaryQ=null;salary=v;budgetView='mes';}
+  payFreq=_modalFreq;
+  closeBudgetModal();renderBudgetFields();saveStorage();showBanner('Sueldo guardado',3000,'ok');
 }
-function openExpenseModal(){
-  selectedColor=expenseNextColor();
-  document.getElementById('expenseName').value='';
-  document.getElementById('expenseFixed').setAttribute('aria-checked','false');
-  MoneyPicker.open('expenseAmount',0);
+document.getElementById('payFreqSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModalFreq(b.dataset.f);});
+document.getElementById('budgetViewSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBudgetView(b.dataset.v);});
+// El mismo modal sirve para agregar y para editar (tocás el gasto).
+let _expEditId=null,_expQ='1';
+function setExpQ(q){
+  _expQ=['1','2','b'].includes(q)?q:'1';
+  document.querySelectorAll('#expenseQSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===_expQ)));
+}
+function openExpenseModal(id){
+  const e=id!==undefined?expenses.find(x=>String(x.id)===String(id)):null;
+  _expEditId=e?e.id:null;
+  document.getElementById('expenseModalTitle').textContent=e?'EDITAR GASTO':'NUEVO GASTO';
+  document.getElementById('expenseSaveBtn').textContent=e?'GUARDAR':'AGREGAR';
+  document.getElementById('expenseName').value=e?e.name:'';
+  document.getElementById('expenseFixed').setAttribute('aria-checked',String(!!(e&&e.fixed)));
+  MoneyPicker.open('expenseAmount',e?e.amount:0);
+  selectedColor=e?Safe.hex(e.color,expenseNextColor()):expenseNextColor();
   const cp=document.getElementById('colorPicker');
   cp.replaceChildren(...EXPENSE_COLORS.map(c=>{
     const b=document.createElement('button');
     b.type='button';b.className='swatch';b.dataset.color=c.hex;
     b.style.setProperty('--c',c.hex);
     b.setAttribute('aria-label',c.name);b.title=c.name;
-    b.setAttribute('aria-pressed',String(c.hex===selectedColor));
     b.addEventListener('click',()=>selectExpenseColor(c.hex));
     return b;
   }));
   selectExpenseColor(selectedColor);
+  document.getElementById('expenseQWrap').hidden=payFreq!=='biweekly';
+  // Gasto nuevo: cae en la quincena que estás mirando (o en la de hoy).
+  setExpQ(e?(e.q||'b'):(budgetView==='mes'?curQ():budgetView));
   document.getElementById('expenseModalOverlay').classList.add('open');
-  setTimeout(()=>document.getElementById('expenseName').focus(),100);
+  if(!e)setTimeout(()=>document.getElementById('expenseName').focus(),100);
 }
-function closeExpenseModal(){document.getElementById('expenseModalOverlay').classList.remove('open');}
+function closeExpenseModal(){document.getElementById('expenseModalOverlay').classList.remove('open');_expEditId=null;}
 function selectExpenseColor(hex){
   selectedColor=hex;
   document.querySelectorAll('#colorPicker .swatch').forEach(d=>d.setAttribute('aria-pressed',String(d.dataset.color===hex)));
   const c=EXPENSE_COLORS.find(x=>x.hex===hex);
   const n=document.getElementById('colorName');if(n)n.textContent=c?c.name:'';
 }
+document.getElementById('expenseQSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setExpQ(b.dataset.q);});
 function saveExpense(){
   const name=Safe.text(document.getElementById('expenseName').value,40);
   MoneyPicker.commitTyping('expenseAmount');
   const amount=Safe.num(document.getElementById('expenseAmount').value,0.01,1e9);
   if(!name){showBanner('Ingresá un nombre',3000,'warn');return;}
   if(amount===null){showBanner('Monto inválido',3000,'warn');return;}
-  const color=EXPENSE_COLORS.some(c=>c.hex===selectedColor)?selectedColor:EXPENSE_COLORS[0].hex;
   const fixed=document.getElementById('expenseFixed').getAttribute('aria-checked')==='true';
-  expenses.push(fixed?{id:uid(),name,amount,color,fixed:true}:{id:uid(),name,amount,color,fixed:false,month:curMonth()});
-  closeExpenseModal();renderBudgetFields();saveStorage();showBanner('Gasto agregado',3000,'ok');
+  const old=_expEditId!==null?expenses.find(x=>x.id===_expEditId):null;
+  const color=Safe.hex(selectedColor,EXPENSE_COLORS[0].hex);
+  const item={id:old?old.id:uid(),name,amount,color,fixed,q:payFreq==='biweekly'?_expQ:(old&&old.q)||'b'};
+  if(!fixed)item.month=old&&old.month?old.month:curMonth();
+  if(old)expenses[expenses.indexOf(old)]=item;else expenses.push(item);
+  const wasEdit=!!old;
+  closeExpenseModal();renderBudgetFields();saveStorage();showBanner(wasEdit?'Gasto actualizado':'Gasto agregado',3000,'ok');
 }
 function deleteExpense(id){
   const i=expenses.findIndex(e=>String(e.id)===String(id));
   if(i>-1)expenses.splice(i,1);
   renderBudgetFields();saveStorage();showBanner('Gasto eliminado',3000,'danger');
+}
+
+// ── Metas de ahorro ──────────────────────────────────────────────────
+let _goalEdit=null,_goalMode='new';   // 'new' | 'edit' | 'add' (abonar)
+function renderGoals(){
+  const list=document.getElementById('goalList'),empty=document.getElementById('goalEmpty');
+  if(!list)return;
+  empty.style.display=goals.length?'none':'block';
+  list.replaceChildren(...goals.map(g=>{
+    const p=Math.max(0,Math.min(1,g.saved/g.target)),done=p>=1;
+    const card=document.createElement('div');card.className='goal'+(done?' done':'');
+    card.innerHTML=`<div class="goal-top"><button type="button" class="goal-name"></button><span class="goal-pct">${Math.round(p*100)}%</span></div>
+      <div class="goal-bar" aria-hidden="true"><span style="transform:scaleX(${p.toFixed(4)})"></span></div>
+      <div class="goal-foot"><span>${fmtMoney(g.saved)} de ${fmtMoney(g.target)}</span>
+        <span class="goal-acts"><button type="button" class="goal-add">${done?'¡Lista!':'+ Abonar'}</button>
+        <button type="button" class="goal-del">${ICON.trash(15)}</button></span></div>`;
+    const nm=card.querySelector('.goal-name');nm.textContent=g.name;nm.setAttribute('aria-label','Editar meta '+g.name);
+    nm.addEventListener('click',()=>openGoalModal(g.id,'edit'));
+    const add=card.querySelector('.goal-add');add.setAttribute('aria-label','Abonar a '+g.name);
+    add.addEventListener('click',()=>openGoalModal(g.id,'add'));
+    const del=card.querySelector('.goal-del');del.setAttribute('aria-label','Eliminar meta '+g.name);
+    del.addEventListener('click',()=>{goals=goals.filter(x=>x.id!==g.id);renderGoals();saveStorage();showBanner('Meta eliminada',3000,'danger');});
+    return card;
+  }));
+}
+function openGoalModal(id,mode){
+  const g=id!==undefined?goals.find(x=>x.id===id):null;
+  _goalEdit=g?g.id:null;_goalMode=g?mode:'new';
+  const add=_goalMode==='add';
+  document.getElementById('goalModalTitle').textContent=add?'ABONAR':(g?'EDITAR META':'NUEVA META');
+  const n=document.getElementById('goalName');n.value=g?g.name:'';n.hidden=add;
+  document.getElementById('goalAmountLabel').textContent=add?'¿Cuánto le metés a "'+g.name+'"?':'Cuánto necesitás';
+  document.getElementById('goalHint').textContent=add?'Llevás '+fmtMoney(g.saved)+' de '+fmtMoney(g.target)+'.':(g?'Ahorrado hasta hoy: '+fmtMoney(g.saved)+'.':'');
+  MoneyPicker.open('goalAmount',add?0:(g?g.target:0));
+  document.getElementById('goalSaveBtn').textContent=add?'ABONAR':'GUARDAR';
+  document.getElementById('goalModalOverlay').classList.add('open');
+  if(!add&&!g)setTimeout(()=>n.focus(),100);
+}
+function closeGoalModal(){document.getElementById('goalModalOverlay').classList.remove('open');}
+function saveGoal(){
+  MoneyPicker.commitTyping('goalAmount');
+  const v=Safe.num(document.getElementById('goalAmount').value,0,1e10);
+  const g=_goalEdit!==null?goals.find(x=>x.id===_goalEdit):null;
+  if(_goalMode==='add'){
+    if(!g||!v){showBanner('Poné cuánto abonás',3000,'warn');return;}
+    const was=g.saved<g.target;g.saved+=v;
+    closeGoalModal();renderGoals();saveStorage();
+    showBanner(was&&g.saved>=g.target?'¡Llegaste a la meta "'+g.name+'"!':'Abono guardado',3500,'ok');
+    if(was&&g.saved>=g.target&&window.VestaFondo)VestaFondo.burst&&VestaFondo.burst();
+    return;
+  }
+  const name=Safe.text(document.getElementById('goalName').value,40);
+  if(!name){showBanner('Ponele un nombre a la meta',3000,'warn');return;}
+  if(!v){showBanner('Poné cuánto necesitás',3000,'warn');return;}
+  if(g){g.name=name;g.target=v;}else goals.push({id:uid(),name,target:v,saved:0});
+  closeGoalModal();renderGoals();saveStorage();showBanner(g?'Meta actualizada':'Meta creada',3000,'ok');
+}
+
+// ── Exportar gastos a CSV (se abre en Excel o Google Sheets) ─────────
+// Se arma acá mismo y se descarga: no sale a ningún servidor.
+function csvCell(v){
+  let s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;                // evita fórmulas al abrirlo en Excel
+  return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function downloadFile(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function exportExpensesCSV(){
+  if(!expenses.length){showBanner('Todavía no hay gastos para exportar',3000,'warn');return;}
+  const head=['Nombre','Monto (CRC)','Tipo','Mes','Quincena'];
+  const rows=expenses.map(e=>[e.name,e.amount,e.fixed?'Fijo':'Variable',e.fixed?'Todos':e.month,Q_NAME[e.q||'b']]);
+  rows.push([]);rows.push(['Sueldo bruto mensual',salary!==null?salary:'']);
+  Object.keys(expenseHist).sort().forEach(k=>rows.push(['Total '+k,expenseHist[k]]));
+  // ; como separador y BOM: así Excel en español lo abre en columnas y con tildes.
+  const csv='\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n');
+  downloadFile('vesta-gastos-'+curMonth()+'.csv',csv,'text/csv;charset=utf-8');
+  showBanner('CSV descargado',3000,'ok');
 }
 
 
@@ -5241,6 +5700,36 @@ function saveEvent(){
   if(typeof scheduleCalNotifications === 'function') scheduleCalNotifications();
 }
 
+// ── Exportar eventos a .ics ─────────────────────────────────────────
+// Un archivo estándar que abren Google Calendar, Apple Calendar y Outlook.
+// Se arma acá y se descarga; Vesta no se conecta a ninguna cuenta.
+function exportCalICS(){
+  const keys=Object.keys(calEvents);
+  if(!keys.length){showBanner('No hay eventos para exportar',3000,'warn');return;}
+  const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const d8=k=>k.replace(/-/g,'');
+  const next=k=>{const d=calKeyDate(k);d.setDate(d.getDate()+1);return d8(calDateKey(d));};
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const fold=l=>{let o='';while(l.length>74){o+=l.slice(0,74)+'\r\n ';l=l.slice(74);}return o+l;};
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vesta//ES','CALSCALE:GREGORIAN','X-WR-CALNAME:Vesta'];
+  let n=0;
+  keys.sort().forEach(k=>(calEvents[k]||[]).forEach(ev=>{
+    L.push('BEGIN:VEVENT','UID:vesta-'+ev.id+'@vesta','DTSTAMP:'+stamp);
+    if(ev.allDay!==false||!ev.from){L.push('DTSTART;VALUE=DATE:'+d8(k),'DTEND;VALUE=DATE:'+next(ev.end||k));}
+    else{
+      const endK=ev.end||k;
+      L.push('DTSTART:'+d8(k)+'T'+ev.from.replace(':','')+'00','DTEND:'+d8(endK)+'T'+(ev.to||ev.from).replace(':','')+'00');
+    }
+    if(ev.repeat)L.push('RRULE:FREQ='+(ev.repeat==='weekly'?'WEEKLY':'MONTHLY'));
+    L.push(fold('SUMMARY:'+esc(ev.text)));
+    if(ev.remind&&ev.from)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(ev.text),'TRIGGER:-PT60M','END:VALARM');
+    L.push('END:VEVENT');n++;
+  }));
+  L.push('END:VCALENDAR');
+  downloadFile('vesta-eventos.ics',L.join('\r\n')+'\r\n','text/calendar;charset=utf-8');
+  showBanner(n+' evento'+(n===1?'':'s')+' exportado'+(n===1?'':'s')+'. Abrí el archivo para pasarlos a tu calendario.',4500,'ok');
+}
+
 function deleteCalEvent(key,id){
   if(!calEvents[key])return;
   calEvents[key]=calEvents[key].filter(e=>e.id!==id);
@@ -5271,7 +5760,7 @@ document.getElementById('calGrid').addEventListener('click',e=>{
 const _audioWritten=new Map();
 function saveStorage(){
   try{
-    const meta=alarms.map(a=>({id:a.id,h24:a.h24,mm:a.mm,label:a.label,days:a.days,audioName:a.audioName,active:a.active}));
+    const meta=alarms.map(a=>({id:a.id,h24:a.h24,mm:a.mm,label:a.label,days:a.days,audioName:a.audioName,active:a.active,color:a.color||''}));
     localStorage.setItem('bat_alarms',JSON.stringify(meta));
     // El audio de una alarma es un Base64 que puede pesar megabytes y
     // localStorage escribe de forma síncrona (congela la interfaz). Antes se
@@ -5293,6 +5782,9 @@ function saveStorage(){
       });
     });
     localStorage.setItem('bat_salary',salary!==null?String(salary):'');
+    localStorage.setItem('bat_pay',JSON.stringify({freq:payFreq,q:salaryQ}));
+    localStorage.setItem('bat_exp_histq',JSON.stringify(expenseHistQ));
+    localStorage.setItem('bat_goals',JSON.stringify(goals));
     localStorage.setItem('bat_expenses',JSON.stringify(expenses));
     expenseRecordMonth();
     localStorage.setItem('bat_exp_hist',JSON.stringify(expenseHist));
@@ -5311,10 +5803,29 @@ function loadStorage(){
       alarms.push({audio: null, paused: false, id, h24: Math.round(h24), mm: Math.round(mm),
         label:Safe.text(x.label,30)||'Alarma',
         days:Array.isArray(x.days)?x.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6):[],
-        audioName:Safe.text(x.audioName,80)||null,active:x.active===true,audioDataUrl:audioUrl});
+        audioName:Safe.text(x.audioName,80)||null,active:x.active===true,audioDataUrl:audioUrl,
+        color:ALARM_COLORS.some(c=>c.hex===x.color)?x.color:''});
     });
     const sl=Safe.num(localStorage.getItem('bat_salary'),0,1e9);
     if(sl!==null)salary=sl;
+    const pay=Safe.readJSON('bat_pay',null);
+    if(pay&&pay.freq==='biweekly'){
+      payFreq='biweekly';budgetView=curQ();
+      const a=Safe.num(pay.q&&pay.q['1'],0,1e9),b=Safe.num(pay.q&&pay.q['2'],0,1e9);
+      if(a!==null&&b!==null){salaryQ={'1':a,'2':b};salary=a+b;}
+    }
+    const ehq=Safe.readJSON('bat_exp_histq',{});
+    if(ehq&&typeof ehq==='object')Object.keys(ehq).forEach(k=>{
+      const v=Safe.num(ehq[k],0,1e10);
+      if(/^\d{4}-\d{2}-[12]$/.test(k)&&v!==null)expenseHistQ[k]=v;
+    });
+    const gl=Safe.readJSON('bat_goals',[]);
+    if(Array.isArray(gl))gl.forEach(g=>{
+      if(!g||typeof g!=='object')return;
+      const name=Safe.text(g.name,40),target=Safe.num(g.target,1,1e10),saved=Safe.num(g.saved,0,1e10);
+      if(!name||target===null)return;
+      goals.push({id:typeof Safe.id(g.id)==='number'?g.id:uid(),name,target,saved:saved||0});
+    });
     const ex=Safe.readJSON('bat_expenses',[]);
     if(Array.isArray(ex))ex.forEach(e=>{
       if(!e||typeof e!=='object')return;
@@ -5325,8 +5836,10 @@ function loadStorage(){
       const month=/^\d{4}-\d{2}$/.test(String(e.month))?String(e.month):null;
       const fixed=e.fixed===true||(e.fixed===undefined)||!month;
       if(!fixed&&month<curMonth(new Date(new Date().getFullYear(),new Date().getMonth()-12,1)))return; // más de un año: se descarta
+      // Quincena de la que sale (los gastos de antes quedan en "Las dos").
+      const extra={q:['1','2','b'].includes(e.q)?e.q:'b'};
       expenses.push(Object.assign({id:typeof Safe.id(e.id)==='number'?e.id:uid(),name,amount,
-        color:Safe.hex(e.color,EXPENSE_COLORS[0].hex),fixed},fixed?{}:{month}));
+        color:Safe.hex(e.color,EXPENSE_COLORS[0].hex),fixed},fixed?{}:{month},extra));
     });
     const eh=Safe.readJSON('bat_exp_hist',{});
     if(eh&&typeof eh==='object')Object.keys(eh).forEach(k=>{
@@ -5995,7 +6508,7 @@ const IA={
         body:JSON.stringify(body),signal:ctl.signal,credentials:'omit',
         referrerPolicy:'no-referrer',cache:'no-store'});
       const txt=await r.text();
-      if(txt.length>20000)throw new Error('respuesta muy grande');
+      if(txt.length>60000)throw new Error('respuesta muy grande');
       let j;try{j=JSON.parse(txt);}catch(e){throw new Error('respuesta ilegible');}
       if(!r.ok)throw new Error((j&&j.error)||('error '+r.status));
       return j;
@@ -6014,6 +6527,18 @@ const IA={
     c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     return c.toDataURL('image/jpeg',0.8);
+  },
+  // Para facturas y rutinas: 1280 px, así la letra chica se sigue leyendo.
+  // Acepta un File o un dataURL.
+  async big(src){
+    if(src instanceof Blob)src=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(src);});
+    const im=await awLoadImg(src);
+    if(!im)throw new Error('no se pudo leer la imagen');
+    const k=Math.min(1,1280/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',0.82);
   }
 };
 const AW_LAYER_NAME={base:'una prenda Base',outer:'una Capa externa',bottom:'una prenda Inferior',shoes:'Calzado',acc:'un Accesorio'};
@@ -6332,8 +6857,29 @@ async function awRenderLook(){
     `</div><div class="aw-wear"><div class="aw-wear-q" id="awWearQ">¿Cuál te pusiste hoy?</div>
      <div class="aw-wear-row" role="group" aria-labelledby="awWearQ">${awOutfitOptions.map((o,i)=>
       `<button type="button" class="aw-wear-btn" data-i="${i}" aria-pressed="false" onclick="awMarkWorn(${i})" aria-label="Me puse la opción ${i+1}">${i+1}</button>`).join('')}</div>
-     <div class="aw-wear-done" id="awWearDone" aria-live="polite"></div>`;
+     <div class="aw-wear-done" id="awWearDone" aria-live="polite"></div>
+     <div class="aw-share-row" role="group" aria-label="Compartir un outfit">${awOutfitOptions.map((o,i)=>
+      `<button type="button" class="aw-share-btn" onclick="awShareOutfit(${i})" aria-label="Compartir la opción ${i+1}">${ICON.share(14)}<span>${i+1}</span></button>`).join('')}</div>`;
   awPaintWorn();
+}
+// Compartir un outfit (WhatsApp, Instagram, etc.) con el menú del teléfono.
+// La imagen se arma acá; Vesta no la sube a ningún lado.
+async function awShareOutfit(i){
+  const o=awOutfitOptions[i];if(!o)return;
+  try{
+    const url=await awOutfitImage(o,i);
+    // (sin fetch: el CSP no deja pedir data: URLs)
+    const bin=atob(url.split(',')[1]),buf=new Uint8Array(bin.length);
+    for(let k=0;k<bin.length;k++)buf[k]=bin.charCodeAt(k);
+    const blob=new Blob([buf],{type:'image/jpeg'});
+    const file=new File([blob],'outfit-vesta.jpg',{type:'image/jpeg'});
+    const names=['base','outer','bottom','shoes','acc'].map(k=>o[k]).filter(Boolean).map(it=>it.name).filter(Boolean).join(' + ');
+    const data={files:[file],title:'Mi outfit',text:names?'Outfit de hoy: '+names:'Outfit de hoy'};
+    if(navigator.canShare&&navigator.canShare(data)){await navigator.share(data);return;}
+    // Sin menú de compartir (p. ej. en computadora): se descarga la imagen.
+    const a=document.createElement('a');a.href=url;a.download='outfit-vesta.jpg';document.body.appendChild(a);a.click();a.remove();
+    showBanner('Imagen del outfit descargada',3000,'ok');
+  }catch(e){if(e&&e.name!=='AbortError')showBanner('No se pudo compartir',3000,'warn');}
 }
 
 // ── 9b) HISTORIAL DE USO ─────────────────────────────────────────────
@@ -7042,6 +7588,109 @@ function gymRender(force){
 }
 gymLoadCollapsedDays();
 gymLoadStore().then(()=>gymRender(true));
+
+// ── Importar rutina ──────────────────────────────────────────────────
+// Foto, captura o PDF → tu Worker (acción 'routine') → lista para revisar.
+// TXT o CSV → se lee acá mismo, sin IA y sin internet.
+// Nada se guarda hasta que tocás Agregar o Reemplazar.
+let gymImportItems=[];
+const GI_DAYS=[[1,'Lun'],[2,'Mar'],[3,'Mié'],[4,'Jue'],[5,'Vie'],[6,'Sáb'],[0,'Dom'],[-1,'Sin día']];
+function gymParseText(txt){
+  const out=[];let day=-1;
+  const DAYW={lunes:1,martes:2,miercoles:3,'miércoles':3,jueves:4,viernes:5,sabado:6,'sábado':6,domingo:0};
+  const lines=String(txt).replace(/\r/g,'').split('\n').slice(0,400);
+  // CSV con encabezado: nombre;series;reps;dia (coma o punto y coma)
+  const sep=/;/.test(lines[0]||'')?';':',';
+  const head=(lines[0]||'').toLowerCase().split(sep).map(s=>s.trim());
+  if(head.length>=2&&/ejerc|nombre|name/.test(head[0])){
+    const iS=head.findIndex(h=>/serie|sets/.test(h)),iR=head.findIndex(h=>/rep/.test(h)),iD=head.findIndex(h=>/d[ií]a|day/.test(h));
+    lines.slice(1).forEach(l=>{
+      const c=l.split(sep).map(s=>s.trim().replace(/^"|"$/g,''));if(!c[0])return;
+      const dw=iD>-1?DAYW[(c[iD]||'').toLowerCase()]:undefined;
+      out.push({name:c[0],sets:+c[iS]||3,reps:+String(c[iR]||'').split(/[-–]/).pop()||10,day:dw!==undefined?dw:-1,dudoso:false});
+    });
+    return out;
+  }
+  let dayN=0;
+  lines.forEach(raw=>{
+    const l=raw.trim().replace(/^[-•*·\d.)\s]+(?=[A-Za-zÁÉÍÓÚáéíóúñÑ])/,'');if(!l)return;
+    const low=l.toLowerCase().replace(/[:\-–]+$/,'').trim();
+    const w=Object.keys(DAYW).find(k=>low===k||low.startsWith(k+' ')||low.startsWith(k+':'));
+    if(w&&!/\d+\s*[x×]\s*\d+/.test(low)){day=DAYW[w];return;}
+    const dn=/^d[ií]a\s*(\d)/.exec(low);
+    if(dn&&!/\d+\s*[x×]\s*\d+/.test(low.slice(5))){dayN=+dn[1];day=[1,2,3,4,5,6,0][(dayN-1)%7];return;}
+    const m=/^(.*?)[\s:,\-–]*(\d{1,2})\s*(?:x|×|series de|sets? of)\s*(\d{1,3})(?:\s*[-–a]\s*(\d{1,3}))?/i.exec(l);
+    if(m&&m[1].trim())out.push({name:m[1].trim(),sets:+m[2],reps:+(m[4]||m[3]),day,dudoso:false});
+    else if(/[a-záéíóúñ]{3}/i.test(l)&&l.length<=60&&!/^(rutina|semana|calentamiento|notas?)\b/i.test(low))
+      out.push({name:l,sets:3,reps:10,day,dudoso:true});   // sin números: se marca para revisar
+  });
+  return out;
+}
+function gymFileToDataUrl(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f);});}
+document.getElementById('gymImportFile').addEventListener('change',async ev=>{
+  const f=ev.target.files&&ev.target.files[0];ev.target.value='';
+  if(!f)return;
+  const btn=document.getElementById('gymImportBtn'),txt=document.getElementById('gymImportTxt');
+  const isText=/^text\//.test(f.type)||/\.(txt|csv)$/i.test(f.name);
+  const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  if(f.size>(isPdf?4:15)*1024*1024){showBanner(isPdf?'El PDF pesa más de 4 MB':'El archivo es muy grande',3500,'warn');return;}
+  if(!isText&&!IA.on()){showBanner('La lectura con IA no está disponible; probá con un TXT o CSV',4000,'warn');return;}
+  btn.disabled=true;btn.classList.add('busy');txt.textContent=isText?'Leyendo…':'La IA está leyendo tu rutina…';
+  try{
+    let items,src;
+    if(isText){items=gymParseText(await f.text());src='local';}
+    else{
+      const file=isPdf?await gymFileToDataUrl(f):await IA.big(f);
+      const j=await IA.call({action:'routine',file});
+      if(j.esRutina===false)throw new Error('no parece una rutina de ejercicios');
+      items=Array.isArray(j.ejercicios)?j.ejercicios:[];src='ia';
+    }
+    items=items.slice(0,60).map(e=>({name:Safe.text(e.name,60),sets:Safe.num(e.sets,1,99)??3,reps:Safe.num(e.reps,1,999)??10,
+      day:Number.isInteger(e.day)&&e.day>=-1&&e.day<=6?e.day:-1,dudoso:!!e.dudoso})).filter(e=>e.name);
+    if(!items.length)throw new Error('no encontré ejercicios');
+    openGymImport(items,src);
+  }catch(e){showBanner('No se pudo importar: '+e.message,4500,'warn');}
+  finally{btn.disabled=false;btn.classList.remove('busy');txt.textContent='Importar rutina (foto, captura, PDF o texto)';}
+});
+function openGymImport(items,src){
+  gymImportItems=items;
+  const dz=items.filter(e=>e.dudoso).length;
+  document.getElementById('giNote').textContent=items.length+' ejercicio'+(items.length===1?'':'s')+
+    (src==='ia'?' leídos con IA.':' leídos del archivo.')+(dz?' Los marcados en naranja hay que revisarlos.':' Corregí lo que haga falta.');
+  document.getElementById('giReplace').hidden=!gymRoutine.length;
+  renderGymImport();
+  document.getElementById('gymImportOverlay').classList.add('open');
+}
+function renderGymImport(){
+  const list=document.getElementById('giList');
+  list.replaceChildren(...gymImportItems.map((e,i)=>{
+    const row=document.createElement('div');row.className='gi-row'+(e.dudoso?' doubt':'');
+    row.innerHTML=`<input class="gi-n" type="text" maxlength="60" aria-label="Ejercicio">
+      <input class="gi-s" type="number" min="1" max="99" inputmode="numeric" aria-label="Series">
+      <input class="gi-r" type="number" min="1" max="999" inputmode="numeric" aria-label="Repeticiones">
+      <select class="gi-d" aria-label="Día">${GI_DAYS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select>
+      <button type="button" class="gi-del" aria-label="Quitar">${ICON.trash(15)}</button>`;
+    const n=row.querySelector('.gi-n'),s=row.querySelector('.gi-s'),r=row.querySelector('.gi-r'),d=row.querySelector('.gi-d');
+    n.value=e.name;s.value=e.sets;r.value=e.reps;d.value=String(e.day);
+    n.addEventListener('input',()=>{e.name=n.value;if(e.dudoso){e.dudoso=false;row.classList.remove('doubt');const fl=row.querySelector('.gi-flag');if(fl)fl.remove();}});
+    s.addEventListener('input',()=>{e.sets=+s.value;});r.addEventListener('input',()=>{e.reps=+r.value;});
+    d.addEventListener('change',()=>{e.day=+d.value;});
+    row.querySelector('.gi-del').addEventListener('click',()=>{gymImportItems.splice(i,1);renderGymImport();});
+    if(e.dudoso){const fl=document.createElement('div');fl.className='gi-flag';fl.textContent='Revisar: no se leyó bien';row.appendChild(fl);}
+    return row;
+  }));
+  document.getElementById('giAdd').disabled=!gymImportItems.length;
+}
+function closeGymImport(){document.getElementById('gymImportOverlay').classList.remove('open');}
+function applyGymImport(replace){
+  const items=gymImportItems.map(e=>gymCleanEx({id:gymId(),name:e.name,variant:'',sets:e.sets,reps:e.reps,
+    day:e.day>=0?e.day:null})).filter(e=>e&&e.name);
+  if(!items.length){showBanner('No quedó ningún ejercicio',3000,'warn');return;}
+  if(replace)gymRoutine.length=0;
+  items.forEach(e=>gymRoutine.push(e));
+  closeGymImport();gymPersist('routine');gymRender(true);
+  showBanner(items.length+' ejercicio'+(items.length===1?'':'s')+(replace?' (rutina reemplazada)':' agregados'),3500,'ok');
+}
 </script>
 
 <script>
