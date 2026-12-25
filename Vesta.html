@@ -2523,6 +2523,112 @@ body.theme-light .goal-add{background:rgba(255,255,255,0.85);}
 .dw-ov{opacity:.5;}
 body.theme-light .aw-wall-frame{background:radial-gradient(ellipse 80% 70% at 50% 45%,#f7faf5,#e9f0e6 75%);}
 body.theme-light .dw-ov{opacity:.38;}
+/* Calendario: editar un evento */
+.cal-event-edit{flex:1;min-width:0;border:none;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;}
+.cal-event-edit:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:6px;}
+.cal-event-card.is-editing{border-color:rgba(var(--ember-rgb),.6);box-shadow:0 0 0 1px rgba(var(--ember-rgb),.35);}
+.cal-sched.editing{box-shadow:0 0 0 1px rgba(var(--ember-rgb),.5),0 10px 30px rgba(0,0,0,0.18);}
+.cal-sched.editing .cal-title{color:var(--ember);}
+/* Gym: racha */
+.gym-streak{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:13px 14px;
+  border-radius:16px;background:var(--gym-surface,var(--panel));border:1px solid var(--line);}
+.gym-streak.on{border-color:rgba(var(--ember-rgb),.45);}
+.gym-streak-info{min-width:0;}
+.gym-streak-big{font-size:16px;font-weight:750;color:var(--ink);}
+.gym-streak.on .gym-streak-big{color:var(--ember);}
+.gym-streak-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.gym-week{display:flex;gap:4px;margin-top:8px;}
+.gym-week span{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;
+  color:var(--faint);background:rgba(127,179,138,0.10);}
+.gym-week span.today{box-shadow:inset 0 0 0 1.5px var(--amber);color:var(--ink);}
+.gym-week span.done{background:var(--ember);color:var(--ember-ink);}
+.gym-streak-btn{flex-shrink:0;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid rgba(var(--ember-rgb),.5);
+  background:rgba(var(--ember-rgb),.10);color:var(--ember);font:inherit;font-size:13px;font-weight:750;cursor:pointer;}
+.gym-streak-btn[aria-pressed="true"]{background:var(--ember);color:var(--ember-ink);}
+body.theme-light .gym-streak{background:rgba(255,255,255,0.8);}
+/* Ajustes: año y copia */
+.mech-year{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:13px 14px;border-radius:14px;cursor:pointer;
+  border:1px solid rgba(var(--ember-rgb),.45);background:rgba(var(--ember-rgb),.08);color:var(--ink);font:inherit;text-align:left;}
+.mech-year-k{font-weight:750;font-size:14.5px;color:var(--ember);}
+.mech-year-sub{flex:1;font-size:12px;color:var(--muted);}
+.mech-backup{margin:0 0 16px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);}
+.mech-backup-btns{display:flex;gap:8px;margin:10px 0 6px;flex-wrap:wrap;}
+.mech-backup-btns .aw-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:12.5px;}
+#backupRestoreBtn.armed{border-color:var(--danger,#e05c5c);color:var(--danger,#e05c5c);}
+/* Tu año en Vesta */
+.year-modal{max-width:380px;}
+.year-title{font-size:22px;font-weight:800;color:var(--ink);text-align:center;margin:-4px 0 14px;}
+.year-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.year-card{padding:13px 15px;border-radius:15px;background:rgba(20,40,28,0.55);border:1px solid var(--line);
+  animation:yearIn .5s var(--ease-glide) both;animation-delay:calc(var(--i) * 80ms);}
+@keyframes yearIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.year-card{animation:none;}}
+.year-k{font-size:var(--kicker);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);}
+.year-big{font-size:24px;font-weight:800;color:var(--ink);margin:3px 0 2px;font-variant-numeric:tabular-nums;}
+.year-sub{font-size:12.5px;color:var(--muted);line-height:1.4;}
+.year-empty{font-size:13.5px;color:var(--muted);text-align:center;line-height:1.5;margin:10px 0;}
+body.theme-light .year-card{background:rgba(255,255,255,0.85);}
+/* Armario: ocasión y lavandería */
+.aw-occ{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.aw-occ-hint,.aw-dirty-row small{font-weight:500;color:var(--faint);font-size:11px;}
+.aw-dirty-row{margin:0 0 14px;gap:12px;}
+.aw-dirty-row label{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;}
+.aw-dirty-row small{display:block;}
+.aw-occ-pick{margin:0 0 10px;}
+.aw-occ-k{font-size:var(--kicker);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:8px;}
+.aw-occ-pick .aw-filters{margin-bottom:0;}
+.aw-occ-why{font-size:12.5px;color:var(--ember);margin:4px 0 0;line-height:1.4;}
+.aw-occ-why:empty{display:none;}
+.aw-laundry{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:9px 12px;
+  border-radius:12px;border:1px dashed var(--line-strong);font-size:12.5px;color:var(--muted);}
+.aw-laundry[hidden]{display:none;}
+.aw-laundry-btn{border:none;background:none;color:var(--amber);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 2px;}
+.aw-dirty-tag{position:absolute;top:8px;left:8px;z-index:3;padding:3px 8px;border-radius:9px;font-size:10px;font-weight:800;
+  letter-spacing:.3px;background:rgba(8,17,12,0.82);color:#bfe3c6;border:1px solid rgba(156,207,166,0.35);}
+.aw-card.is-dirty img,.dw-tile.is-dirty img{filter:grayscale(.85) brightness(.75);}
+body.theme-light .aw-dirty-tag{background:rgba(255,255,255,0.92);color:#2f6b42;border-color:rgba(47,107,66,0.3);}
+/* Calendario: feriados y días de gym */
+.cal-day.holiday .cal-day-num{color:var(--ember);font-weight:800;}
+.cal-day.holiday::before{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--ember);z-index:2;}
+.cal-day.gym-day{box-shadow:inset 0 3px 0 -1px rgba(92,194,182,0.85);}
+.cal-day.other-month.gym-day{box-shadow:none;}
+.cal-day.is-start.holiday .cal-day-num,.cal-day.is-end.holiday .cal-day-num{color:#0d2214;}
+body.theme-light .cal-day.is-start.holiday .cal-day-num,body.theme-light .cal-day.is-end.holiday .cal-day-num{color:#fff;}
+.cal-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px;}
+.cal-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;}
+.cal-legend .lg-ev{background:var(--amber);}
+.cal-legend .lg-holi{background:var(--ember);}
+.cal-legend .lg-gym{width:12px;height:3px;border-radius:2px;background:#5cc2b6;}
+.cal-holi-card{border-left:3px solid var(--ember);}
+.cal-holi-card .cal-event-date{text-transform:none;}
+.cal-holi-card .cal-event-date::first-letter{text-transform:uppercase;}
+.cal-no-events-sm{padding:10px 0;font-size:12.5px;}
+/* Presupuesto: renta y aguinaldo */
+.reg-field-note{font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.35;}
+.reg-field-note:empty{display:none;}
+.agui-card{margin:4px 0 6px;padding:14px 16px 13px;border-radius:16px;background:var(--panel);
+  border:1px solid rgba(var(--ember-rgb),.35);}
+.agui-card[hidden]{display:none;}
+.agui-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.agui-k{font-size:var(--kicker);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ember);}
+.agui-when{font-size:12px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums;}
+.agui-big{font-size:clamp(22px,7vw,28px);font-weight:750;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.agui-sub{font-size:12.5px;color:var(--muted);line-height:1.45;}
+.agui-bar{height:5px;border-radius:5px;background:rgba(var(--ember-rgb),.14);overflow:hidden;margin-top:10px;}
+.agui-bar span{display:block;height:100%;background:var(--ember);transform-origin:0 50%;border-radius:5px;transition:transform var(--dur-3) var(--ease-glide);}
+.mini-modal-tall{max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;}
+.pay-extra{display:flex;flex-direction:column;gap:10px;margin:2px 0 16px;padding-top:12px;border-top:1px solid var(--line);}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.pay-lbl{font-size:13px;color:var(--ink);font-weight:600;line-height:1.25;}
+.pay-lbl small{display:block;font-size:11px;font-weight:500;color:var(--faint);}
+.pay-step{display:inline-flex;align-items:center;gap:4px;}
+.pay-step button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(12,26,17,0.45);
+  color:var(--ink);font:inherit;font-size:18px;cursor:pointer;}
+.pay-step output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);}
+.pay-date{min-height:38px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(12,26,17,0.45);
+  color:var(--ink);font:inherit;font-size:13px;color-scheme:dark;max-width:150px;}
+body.theme-light .pay-step button,body.theme-light .pay-date{background:rgba(255,255,255,0.85);color-scheme:light;}
 /* Armario: compartir outfit */
 .aw-share-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px;}
 .aw-share-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 11px;border-radius:17px;
@@ -2545,6 +2651,7 @@ body.theme-light .dw-ov{opacity:.38;}
 .gi-head{display:grid;grid-template-columns:1fr 48px 52px 64px 30px;gap:6px;font-size:10px;font-weight:700;
   letter-spacing:1px;text-transform:uppercase;color:var(--faint);padding:0 2px;}
 .gi-note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 10px;line-height:1.45;}
+body.theme-light .gym-import{color:#86490f;}
 body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(255,255,255,0.85);}
 </style>
 </head>
@@ -2769,10 +2876,18 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
       </div>
       <div class="reg-field-group" style="cursor:default;">
         <div class="reg-field-left" style="flex:1">
-          <div class="reg-field-title">Descuento CCSS (10.67%)</div>
+          <div class="reg-field-title" id="ccssTitle">Descuento CCSS</div>
           <div class="reg-field-val" id="ccssVal">—</div>
         </div>
         <svg class="reg-field-icon" viewBox="0 0 24 24" fill="none" stroke="#b03030" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="reg-field-group" style="cursor:default;">
+        <div class="reg-field-left" style="flex:1">
+          <div class="reg-field-title" id="rentaTitle">Impuesto de renta</div>
+          <div class="reg-field-val" id="rentaVal">—</div>
+          <div class="reg-field-note" id="rentaNote"></div>
+        </div>
+        <svg class="reg-field-icon" viewBox="0 0 24 24" fill="none" stroke="#b03030" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg>
       </div>
       <div class="reg-field-group" style="cursor:default;">
         <div class="reg-field-left" style="flex:1">
@@ -2782,6 +2897,12 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
         <svg class="reg-field-icon" viewBox="0 0 24 24" fill="none" stroke="#4a8c3a" stroke-width="1.8" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
       </div>
     </div>
+    <section class="agui-card" id="aguiCard" hidden aria-labelledby="aguiK">
+      <div class="agui-top"><span class="agui-k" id="aguiK">Aguinaldo</span><span class="agui-when" id="aguiWhen"></span></div>
+      <div class="agui-big" id="aguiVal">—</div>
+      <div class="agui-sub" id="aguiSub"></div>
+      <div class="agui-bar" aria-hidden="true"><span id="aguiBar"></span></div>
+    </section>
     <div class="reg-section-head">
       <div class="reg-section-title" id="expenseTitle">Gastos</div>
       <button class="reg-add" onclick="openExpenseModal()"><span data-icon="plus" data-icon-size="14"></span>Agregar gasto</button>
@@ -2807,7 +2928,7 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
 
   <!-- Modal sueldo -->
   <div class="mini-modal-overlay" id="budgetModalOverlay" onclick="if(event.target===this)closeBudgetModal()">
-    <div class="mini-modal">
+    <div class="mini-modal mini-modal-tall">
       <div class="mini-modal-title">SUELDO BRUTO MENSUAL</div>
       <div class="bv-seg bv-seg-sm" id="payFreqSeg" role="group" aria-label="Cada cuánto te pagan">
         <button type="button" data-f="monthly" aria-pressed="true">Me pagan al mes</button>
@@ -2822,6 +2943,24 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
         <div id="budgetPicker2"></div>
       </div>
       <div class="mini-hint" id="budgetHint">Deslizá sobre la regla o tocá el monto para escribirlo</div>
+      <div class="pay-extra">
+        <div class="pay-row">
+          <span class="pay-lbl" id="payKidsLbl">Hijos <small>(rebajan la renta)</small></span>
+          <span class="pay-step" role="group" aria-labelledby="payKidsLbl">
+            <button type="button" onclick="payKidsStep(-1)" aria-label="Un hijo menos">−</button>
+            <output id="payKids" aria-live="polite">0</output>
+            <button type="button" onclick="payKidsStep(1)" aria-label="Un hijo más">+</button>
+          </span>
+        </div>
+        <div class="pay-row">
+          <label class="pay-lbl" for="paySpouse">Cónyuge a cargo <small>(rebaja la renta)</small></label>
+          <button type="button" class="cal-switch" id="paySpouse" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'))"><span></span></button>
+        </div>
+        <div class="pay-row">
+          <label class="pay-lbl" for="payStart">Empecé en este trabajo <small>(para el aguinaldo)</small></label>
+          <input type="date" id="payStart" class="pay-date">
+        </div>
+      </div>
       <div class="mini-btns">
         <button class="mini-cancel" onclick="closeBudgetModal()">Cancelar</button>
         <button class="mini-ok" onclick="saveBudgetModal()">GUARDAR</button>
@@ -2891,14 +3030,27 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
     </div>
   </div>
 
+  <!-- Tu año en Vesta -->
+  <div class="mini-modal-overlay" id="yearOverlay" onclick="if(event.target===this)closeYear()">
+    <div class="mini-modal year-modal mini-modal-tall" role="dialog" aria-labelledby="yearTitle">
+      <div class="mini-modal-title">RESUMEN</div>
+      <div class="year-title" id="yearTitle">Tu año en Vesta</div>
+      <div class="year-cards" id="yearCards"></div>
+      <div class="mini-btns">
+        <button class="mini-cancel" onclick="closeYear()">Cerrar</button>
+        <button class="mini-ok" id="yearShare" onclick="shareYear()">COMPARTIR</button>
+      </div>
+    </div>
+  </div>
+
   <!-- CALENDARIO -->
   <div class="page" id="page-calendario">
     <div class="cal-sched">
       <header class="cal-head">
         <span class="cal-head-ic" data-icon="clock" data-icon-size="22"></span>
         <div>
-          <div class="cal-title">Agenda</div>
-          <div class="cal-desc">Elegí un día o un rango y anotá tu evento.</div>
+          <div class="cal-title" id="calSchedTitle">Agenda</div>
+          <div class="cal-desc" id="calSchedDesc">Elegí un día o un rango y anotá tu evento.</div>
         </div>
       </header>
       <div class="cal-body">
@@ -2914,6 +3066,9 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
             <div class="cal-wd">Do</div>
           </div>
           <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend" aria-hidden="true">
+            <span><i class="lg-ev"></i>Evento</span><span><i class="lg-holi"></i>Feriado</span><span><i class="lg-gym"></i>Día de gym</span>
+          </div>
         </section>
         <section class="cal-right">
           <div class="cal-field">
@@ -2981,6 +3136,15 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
         <!-- ARMARIO / LOOKBOOK -->
         <section class="aw-pane" id="aw-pane-look">
           <button type="button" class="aw-weather" id="awWeather" onclick="awWeatherLocate()">Clima: cargando…</button>
+          <div class="aw-occ-pick">
+            <div class="aw-occ-k" id="awOccPickLbl">¿Para qué es?</div>
+            <div class="aw-filters" id="awOccPick" role="group" aria-labelledby="awOccPickLbl"></div>
+            <p class="aw-occ-why" id="awOccWhy" aria-live="polite"></p>
+          </div>
+          <div class="aw-laundry" id="awLaundry" hidden>
+            <span id="awLaundryTxt"></span>
+            <button type="button" class="aw-laundry-btn" onclick="awAllClean()">Ya está todo limpio</button>
+          </div>
           <div id="awLookCard"></div>
           <div class="aw-look-actions">
             <button class="aw-btn ghost" onclick="awGenerate()" data-icon="refresh" data-icon-size="16">Generar más opciones</button>
@@ -3030,6 +3194,13 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
             <span class="aw-ia-msg" id="awIaMsg" aria-live="polite"></span>
           </div>
 
+          <div class="aw-flabel" id="awOccLabel">Ocasión <small class="aw-occ-hint">(podés marcar varias)</small></div>
+          <div class="aw-occ" id="awDetailOcc" role="group" aria-labelledby="awOccLabel"></div>
+          <div class="cal-switch-row aw-dirty-row">
+            <label for="awDetailDirty">En lavandería <small>(no la sugiere hasta que la desmarqués)</small></label>
+            <button type="button" class="cal-switch" id="awDetailDirty" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',String(this.getAttribute('aria-checked')!=='true'))"><span></span></button>
+          </div>
+
           <div class="aw-flabel aw-color-head">
             Color · <span id="awDetailColorName">gris</span>
           </div>
@@ -3061,6 +3232,14 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
 
     <!-- 1) Gestión de ejercicios diarios -->
     <section class="gym-pane active" id="gym-pane-routine">
+      <div class="gym-streak" id="gymStreak">
+        <div class="gym-streak-info">
+          <div class="gym-streak-big" id="gymStreakBig">Sin racha todavía</div>
+          <div class="gym-streak-sub" id="gymStreakSub">Marcá los días que entrenás</div>
+          <div class="gym-week" id="gymWeek" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="gym-streak-btn" id="gymStreakBtn" aria-pressed="false" onclick="gymToggleToday()">Entrené hoy</button>
+      </div>
       <div class="gym-rest" id="gymRest" role="group" aria-label="Descanso entre series">
         <span class="gym-rest-label" id="gymRestLabel">Descanso</span>
         <span class="gym-rest-time" id="gymRestTime" role="timer" aria-live="off">0:00</span>
@@ -3137,7 +3316,7 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
 <div class="event-modal-overlay" id="eventModalOverlay" onclick="handleEventOverlay(event)">
   <div class="event-modal">
     <div class="event-modal-handle"></div>
-    <div class="event-modal-title">ANOTAR EVENTO</div>
+    <div class="event-modal-title" id="eventModalTitle">ANOTAR EVENTO</div>
     <div class="event-date-display" id="eventDateDisplay"></div>
     <textarea class="event-textarea" id="eventTextarea" placeholder="¿Qué tenés para ese día?" maxlength="300"></textarea>
     <div class="ev-opts">
@@ -3158,7 +3337,7 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
     </div>
     <div class="event-modal-btns">
       <button class="event-btn-cancel" onclick="closeEventModal()">Cancelar</button>
-      <button class="event-btn-save" onclick="saveEvent()">GUARDAR</button>
+      <button class="event-btn-save" id="eventSaveBtn" onclick="saveEvent()">GUARDAR</button>
     </div>
   </div>
 </div>
@@ -3226,10 +3405,28 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
       </div>
       <button type="button" class="cal-switch" id="themeSwitch" role="switch" aria-checked="false" aria-labelledby="themeLabel"><span></span></button>
     </div>
+    <div class="mech-theme">
+      <div>
+        <div class="mech-theme-title" id="vibraLabel">Vibración</div>
+        <div class="mech-theme-sub" id="vibraSub">Al completar una meta, anotar un entrenamiento o terminar el descanso</div>
+      </div>
+      <button type="button" class="cal-switch" id="vibraSwitch" role="switch" aria-checked="true" aria-labelledby="vibraLabel"><span></span></button>
+    </div>
+    <button type="button" class="mech-year" onclick="openYear()"><span class="mech-year-k">Tu año en Vesta</span><span class="mech-year-sub" id="mechYearSub">Tu resumen para compartir</span><span aria-hidden="true">›</span></button>
+    <div class="mech-backup">
+      <div class="mech-theme-title">Copia de seguridad</div>
+      <div class="mech-theme-sub">Todo (alarmas, gastos, clóset, rutina…) en un archivo que guardás vos. Sirve para pasarte a otro teléfono.</div>
+      <div class="mech-backup-btns">
+        <button type="button" class="aw-btn ghost" onclick="backupDownload()"><span data-icon="download" data-icon-size="15"></span>Descargar copia</button>
+        <button type="button" class="aw-btn ghost" id="backupRestoreBtn" onclick="document.getElementById('backupFile').click()">Restaurar copia</button>
+      </div>
+      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <div class="mech-theme-sub" id="backupLast"></div>
+    </div>
     <p class="mech-lead">Vesta guarda todo dentro de este dispositivo. No hay cuentas ni analítica. Solo salen tu zona aproximada para el clima y, cuando vos usás la IA, la foto que elegís (prenda o rutina).</p>
     <div class="mech-plate">
       <div class="mech-row">
-        <span class="mech-row-what">Alarmas, sueldo, gastos, metas y eventos</span>
+        <span class="mech-row-what">Alarmas, sueldo, gastos, metas, eventos y ajustes</span>
         <span class="mech-row-where">almacenamiento local</span>
       </div>
       <div class="mech-row">
@@ -3254,7 +3451,8 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
       <li>Las notificaciones las arma el propio dispositivo, sin pasar por nadie</li>
       <li>Solo puede conectarse al clima y a tu Worker de IA; cualquier otra conexión se bloquea</li>
       <li>Rutina: la foto o el PDF va a tu Worker, la lee Gemini y no se guarda en ningún servidor. Los TXT y CSV se leen acá, sin internet</li>
-      <li>Exportar a CSV o .ics y compartir un outfit arman el archivo en tu teléfono: no pasa por nadie</li>
+      <li>Exportar a CSV o .ics, la copia de seguridad, compartir un outfit y "Tu año en Vesta" arman el archivo en tu teléfono: no pasa por nadie</li>
+      <li>Renta, aguinaldo y feriados se calculan acá con los datos oficiales de 2026 y 2027 (Hacienda, CCSS y Ministerio de Trabajo)</li>
     </ul>
 
     <div class="modal-btns">
@@ -3267,6 +3465,25 @@ body.theme-light .gi-row input,body.theme-light .gi-row select{background:rgba(2
 
 <script>
 // @ts-nocheck
+// ── Vibración ────────────────────────────────────────────────────────
+// Un interruptor en la tuerquita la apaga en toda la app: navigator.vibrate
+// se reemplaza por uno que pregunta primero. Las alarmas sonando usan
+// Haptic.alarm y vibran igual (para eso están). La web no puede leer el
+// modo silencio/vibración del teléfono; iPhone directamente no vibra.
+const Haptic=(()=>{
+  const raw=navigator.vibrate?navigator.vibrate.bind(navigator):null;
+  let on=true;try{on=localStorage.getItem('vesta_vibra')!=='0';}catch(e){}
+  if(raw){try{navigator.vibrate=function(p){return on?raw(p):false;};}catch(e){}}
+  return {
+    get on(){return on;},
+    supported:!!raw,
+    set(v){on=!!v;try{localStorage.setItem('vesta_vibra',on?'1':'0');}catch(e){}},
+    buzz(p=[18]){if(on&&raw){try{raw(p);}catch(e){}}},
+    done(){this.buzz([22,60,22]);},
+    alarm(p){if(raw){try{raw(p);}catch(e){}}}
+  };
+})();
+window.Haptic=Haptic;
 // ══════════════════════════════════════════════════════════════════
 // 0) BASE — iconos, caché de nodos y preferencias de movimiento
 // Todo lo de abajo se define antes que el resto del JS porque lo usan
@@ -4436,7 +4653,7 @@ function tmFire(){
   document.querySelector('#sw-pane-timer .sw-circle-wrap').classList.add('tm-ringing');
   SwEngine.run('timer',false);
   tmStartChime();
-  if(navigator.vibrate){try{navigator.vibrate([300,150,300,150,500]);}catch(e){}}
+  Haptic.alarm([300,150,300,150,500]);
   showBanner('Se acabó el tiempo',6000,'alarm');
   // Si la app quedó en segundo plano, el aviso del sistema es lo único
   // que el usuario va a ver.
@@ -4623,7 +4840,43 @@ document.addEventListener('visibilitychange',()=>{
 // ── 6) PRESUPUESTO ("Registro") ──────────────────────────────────────
 let salary=null;
 const expenses=[];
-const CCSS_RATE=0.1067;
+// ── Cargas e impuestos de Costa Rica ─────────────────────────────────
+// CCSS (cuota obrera): 10,67 % hasta 2025; 10,83 % desde el 1/1/2026
+// (sube el IVM de 4,17 % a 4,33 %; rige hasta el 31/12/2028).
+// Renta sobre el salario: tramos MENSUALES sobre el bruto, por año.
+//   2026 → Decreto 45333-H · 2027 → Decreto 46032-H
+// Cada diciembre Hacienda publica los del año siguiente: se agregan acá.
+const TAX={
+  ccss(y){return y>=2026?0.1083:0.1067;},
+  years:{
+    2026:{t:[918000,1347000,2364000,4727000],kid:1710,spouse:2590},
+    2027:{t:[923000,1354000,2377000,4753000],kid:1720,spouse:2600}
+  },
+  table(y){const ks=Object.keys(this.years).map(Number).sort();
+    const k=ks.filter(x=>x<=y).pop()||ks[0];return Object.assign({year:k},this.years[k]);},
+  // Impuesto del mes para un bruto mensual (ya con créditos por hijos y cónyuge).
+  renta(gross,y,kids=0,spouse=false){
+    const T=this.table(y),r=[0.10,0.15,0.20,0.25],t=T.t;
+    let tax=0;
+    for(let i=0;i<4;i++){
+      const lo=t[i],hi=i<3?t[i+1]:Infinity;
+      if(gross>lo)tax+=(Math.min(gross,hi)-lo)*r[i];
+    }
+    if(tax>0)tax-=kids*T.kid+(spouse?T.spouse:0);
+    return Math.max(0,Math.round(tax));
+  }
+};
+const CCSS_RATE=TAX.ccss(new Date().getFullYear());
+// Datos para la renta y el aguinaldo (se guardan en bat_pay).
+let payKids=0,paySpouse=false,payStart=null;   // payStart: 'AAAA-MM-DD' o null
+// Renta del período que se está viendo: se calcula sobre el bruto del MES
+// (así lo hace Hacienda) y se reparte según lo que pesa cada quincena.
+function rentaFor(gross){
+  if(salary===null||!salary||gross===null)return 0;
+  const m=TAX.renta(salary,new Date().getFullYear(),payKids,paySpouse);
+  return Math.round(m*gross/salary);
+}
+function netOf(gross){return gross===null?null:gross-gross*CCSS_RATE-rentaFor(gross);}
 // Cada gasto es FIJO (se repite todos los meses: alquiler, Netflix) o del
 // mes en que se anotó (month = 'AAAA-MM'). La lista y el gráfico de dona
 // muestran solo los del mes actual. expenseHist guarda el total de cada
@@ -4741,6 +4994,7 @@ function fmtMoney(v){if(v===null||isNaN(v))return '—';return '₡'+Math.round(
 // No aparece en EXPENSE_COLORS ni en el verde "Disponible" (#4a8c3a),
 // así nunca se confunde con un gasto.
 const CCSS_COLOR = '#6e6b86';
+const RENTA_COLOR = '#8f5f73';
 
 function updateDonut(){
   const CIRC = 2 * Math.PI * 100;          // circunferencia (r = 100)
@@ -4757,7 +5011,8 @@ function updateDonut(){
   // reducción automática de la Caja (CCSS) cabe como su propio segmento.
   const gross     = viewGross();
   const ccss      = gross !== null ? gross * CCSS_RATE : null;
-  const net       = gross !== null ? gross - ccss : null;
+  const renta     = rentaFor(gross);
+  const net       = gross !== null ? gross - ccss - renta : null;
   const totalExp  = viewTotal();
   const available = net !== null ? net - totalExp : null;
 
@@ -4818,6 +5073,10 @@ function updateDonut(){
   // 2) REDUCCIÓN DE LA CAJA (CCSS) — color exclusivo, fracción sobre el bruto
   drawSeg(ccss / gross, CCSS_COLOR);
   legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${CCSS_COLOR};"></div>Caja (CCSS)<span class="legend-pct">${pctTxt(ccss)}</span></div>`;
+  if (renta > 0) {
+    drawSeg(renta / gross, RENTA_COLOR);
+    legend.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${RENTA_COLOR};"></div>Renta<span class="legend-pct">${pctTxt(renta)}</span></div>`;
+  }
 
   // 3) UN SEGMENTO POR CADA GASTO (fracción sobre el bruto del período)
   viewExpenses().forEach(e => {
@@ -4839,16 +5098,91 @@ function updateDonut(){
 }
 function renderBudgetFields(){
   const gross=viewGross();
-  const net=gross!==null?gross*(1-CCSS_RATE):null;
+  const net=netOf(gross);
   const ccss=gross!==null?gross*CCSS_RATE:null;
+  const renta=rentaFor(gross);
+  document.getElementById('ccssTitle').textContent='Descuento CCSS ('+(CCSS_RATE*100).toFixed(2)+'%)';
+  const T=TAX.table(new Date().getFullYear());
+  document.getElementById('rentaVal').textContent=gross===null?'—':(renta>0?'−'+fmtMoney(renta):'₡0');
+  document.getElementById('rentaNote').textContent=gross===null?'':(renta>0
+    ?'Tramos de Hacienda '+T.year+(payKids||paySpouse?' · con créditos':'')
+    :'Exento: el salario mensual no pasa de '+fmtMoney(T.t[0])+' ('+T.year+')');
   const half=budgetView!=='mes';
   const st=document.getElementById('salaryTitle');
   if(st)st.textContent=half?'Sueldo bruto de la quincena':'Sueldo bruto';
   if(document.getElementById('salaryVal'))document.getElementById('salaryVal').textContent=gross!==null?fmtMoney(gross):'No ingresado';
   if(document.getElementById('ccssVal'))document.getElementById('ccssVal').textContent=ccss!==null?'−'+fmtMoney(ccss):'—';
   if(document.getElementById('netVal'))document.getElementById('netVal').textContent=net!==null?fmtMoney(net):'—';
-  renderBudgetView();renderQCard();
+  renderBudgetView();renderQCard();renderAguinaldo();
   renderExpenses();updateDonut();renderBudgetMonths();renderGoals();
+}
+// ── Aviso del día de pago ────────────────────────────────────────────
+// Quincenal: el 15 y el último día del mes. Mensual: el último día.
+// Una vez por día, al abrir Vesta: cuánto entra y cuánto te queda por día
+// para el período que empieza (descontando los gastos de esa quincena).
+function paydayCheck(now=new Date()){
+  if(salary===null||!salary)return;
+  const d=now.getDate(),last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const isLast=d===last,is15=d===15&&payFreq==='biweekly';
+  if(!isLast&&!is15)return;
+  const key='vesta_payday_'+calDateKey(now);
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1');}catch(e){return;}
+  let msg;
+  if(payFreq==='biweekly'){
+    const q=is15?'2':'1';                         // la quincena que se paga con esta plata
+    const net=netOf(viewGross(q)),spent=viewTotal(q),left=net-spent;
+    const days=is15?last-15:15;
+    msg='Hoy entra la quincena: tenés '+fmtMoney(left)+' para estos '+days+' días ('+fmtMoney(Math.max(0,left)/days)+' por día).';
+  }else{
+    const net=netOf(salary),left=net-monthTotal();
+    msg='Hoy es día de pago: tenés '+fmtMoney(left)+' para el mes que viene ('+fmtMoney(Math.max(0,left)/30)+' por día).';
+  }
+  setTimeout(()=>showBanner(msg,7000,'ok'),1200);
+  try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)
+    showAppNotification('Vesta — Día de pago',{body:msg,icon:'./icon-192.png',tag:'payday'});}catch(e){}
+}
+
+// ── Aguinaldo ────────────────────────────────────────────────────────
+// Ley 2412: suma de los salarios BRUTOS del 1 de diciembre al 30 de
+// noviembre, dividida entre 12. Se paga a más tardar el 20 de diciembre.
+// No le rebajan CCSS ni renta. Vesta lo estima con tu sueldo actual y,
+// si lo pusiste, desde la fecha en que empezaste en el trabajo.
+function aguiCalc(now=new Date()){
+  if(salary===null||!salary)return null;
+  const y=now.getFullYear();
+  const pay=new Date(y,11,20);                       // 20 de diciembre de este año
+  const upcoming=now<=new Date(y,11,20,23,59);
+  const py=upcoming?y:y+1;                           // año en que se paga el que viene
+  const from=new Date(py-1,11,1),to=new Date(py,10,30);
+  const start=payStart?calKeyDate(payStart):null;
+  const eff=start&&start>from?start:from;
+  const dayMs=864e5,total=(to-from)/dayMs+1;
+  const worked=Math.max(0,Math.min(total,(to-eff)/dayMs+1));
+  const full=salary*worked/total;                    // = suma de brutos del período / 12 × 12/12
+  const amount=Math.round(full);
+  const soFarDays=Math.max(0,Math.min(worked,(Math.min(now,to)-eff)/dayMs+1));
+  const soFar=Math.round(salary*soFarDays/total);
+  const due=new Date(py,11,20);
+  const days=Math.ceil((due-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/dayMs);
+  return {amount,soFar,py,days,partial:worked<total-1,eligible:worked>=28,upcoming,start:eff};
+}
+function renderAguinaldo(){
+  const card=document.getElementById('aguiCard');if(!card)return;
+  const a=aguiCalc();
+  if(!a){card.hidden=true;return;}
+  card.hidden=false;
+  const inDec=a.upcoming&&new Date().getMonth()===11;
+  document.getElementById('aguiK').textContent='Aguinaldo '+a.py;
+  document.getElementById('aguiVal').textContent=fmtMoney(inDec?a.amount:a.soFar);
+  document.getElementById('aguiWhen').textContent=a.days<=0?'Ya debería estar depositado':(a.days===1?'Falta 1 día':'Faltan '+a.days+' días');
+  let sub;
+  if(!a.eligible)sub='Se gana después de un mes con el mismo patrono.';
+  else if(inDec)sub='Te lo pagan a más tardar el 20 de diciembre. Sin rebajos de CCSS ni renta.';
+  else sub='Llevás acumulado hasta hoy · si seguís igual, en diciembre serían '+fmtMoney(a.amount)+'. Sin rebajos.';
+  if(a.partial&&a.eligible)sub+=' Calculado desde el '+a.start.getDate()+' de '+MONTHS_ES[a.start.getMonth()].toLowerCase()+'.';
+  document.getElementById('aguiSub').textContent=sub;
+  const p=a.amount?Math.min(1,(inDec?a.amount:a.soFar)/a.amount):0;
+  document.getElementById('aguiBar').style.transform='scaleX('+p.toFixed(4)+')';
 }
 // Selector Mes / 1ª / 2ª: solo aparece si te pagan por quincena.
 function renderBudgetView(){
@@ -4867,7 +5201,7 @@ function renderQCard(){
   const card=document.getElementById('qCard');if(!card)return;
   if(payFreq!=='biweekly'||budgetView==='mes'||salary===null){card.hidden=true;return;}
   card.hidden=false;
-  const net=viewGross()*(1-CCSS_RATE),spent=viewTotal(),left=net-spent;
+  const net=netOf(viewGross()),spent=viewTotal(),left=net-spent;
   const now=new Date(),isCur=budgetView===curQ(now);
   const last=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
   const end=budgetView==='1'?15:last;
@@ -4970,7 +5304,7 @@ function renderExpenses(){
   if(empty)empty.style.display='none';
   // Cada gasto muestra su parte del sueldo neto como barra y porcentaje
   const gross=viewGross();
-  const net=gross!==null&&gross>0?gross*(1-CCSS_RATE):null;
+  const net=gross!==null&&gross>0?netOf(gross):null;
   const frag=document.createDocumentFragment();
   items.forEach(e=>{
     const amt=viewAmount(e);
@@ -5180,8 +5514,15 @@ function setModalFreq(f){
     MoneyPicker.open('budgetInput2',salaryQ?salaryQ['2']:half);
   }else MoneyPicker.open('budgetInput',salary!==null?salary:0);
 }
+function payKidsStep(d){
+  const o=document.getElementById('payKids');
+  o.value=o.textContent=String(Math.max(0,Math.min(12,(parseInt(o.textContent,10)||0)+d)));
+}
 function openBudgetModal(){
   setModalFreq(payFreq);
+  const k=document.getElementById('payKids');k.textContent=String(payKids);
+  document.getElementById('paySpouse').setAttribute('aria-checked',String(paySpouse));
+  const st=document.getElementById('payStart');st.value=payStart||'';st.max=calDateKey(new Date());
   document.getElementById('budgetModalOverlay').classList.add('open');
 }
 function closeBudgetModal(){document.getElementById('budgetModalOverlay').classList.remove('open');}
@@ -5197,6 +5538,9 @@ function saveBudgetModal(){
     if(payFreq!=='biweekly')budgetView=curQ();
   }else{salaryQ=null;salary=v;budgetView='mes';}
   payFreq=_modalFreq;
+  payKids=Math.max(0,Math.min(12,parseInt(document.getElementById('payKids').textContent,10)||0));
+  paySpouse=document.getElementById('paySpouse').getAttribute('aria-checked')==='true';
+  payStart=Safe.date(document.getElementById('payStart').value)||null;
   closeBudgetModal();renderBudgetFields();saveStorage();showBanner('Sueldo guardado',3000,'ok');
 }
 document.getElementById('payFreqSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModalFreq(b.dataset.f);});
@@ -5307,6 +5651,7 @@ function saveGoal(){
     const was=g.saved<g.target;g.saved+=v;
     closeGoalModal();renderGoals();saveStorage();
     showBanner(was&&g.saved>=g.target?'¡Llegaste a la meta "'+g.name+'"!':'Abono guardado',3500,'ok');
+    if(was&&g.saved>=g.target)Haptic.done();else Haptic.buzz();
     if(was&&g.saved>=g.target&&window.VestaFondo)VestaFondo.burst&&VestaFondo.burst();
     return;
   }
@@ -5334,6 +5679,8 @@ function exportExpensesCSV(){
   const head=['Nombre','Monto (CRC)','Tipo','Mes','Quincena'];
   const rows=expenses.map(e=>[e.name,e.amount,e.fixed?'Fijo':'Variable',e.fixed?'Todos':e.month,Q_NAME[e.q||'b']]);
   rows.push([]);rows.push(['Sueldo bruto mensual',salary!==null?salary:'']);
+  if(salary!==null){rows.push(['CCSS ('+(CCSS_RATE*100).toFixed(2)+'%)',Math.round(salary*CCSS_RATE)]);
+    rows.push(['Impuesto de renta',rentaFor(salary)]);rows.push(['Sueldo neto',Math.round(netOf(salary))]);}
   Object.keys(expenseHist).sort().forEach(k=>rows.push(['Total '+k,expenseHist[k]]));
   // ; como separador y BOM: así Excel en español lo abre en columnas y con tildes.
   const csv='\ufeff'+[head,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n');
@@ -5453,7 +5800,9 @@ const Clima=(()=>{
 // Los eventos viejos ({id,text}) siguen funcionando como eventos de un día.
 const calEvents = {};
 let calCurrent = new Date(); calCurrent.setDate(1);
-let calEventEditId = null;
+let calEventEditId = null;   // id del evento que se está editando (null = evento nuevo)
+let calEditKey = null;       // día donde está guardado ese evento
+let calEditFresh = false;    // true hasta el primer toque en la grilla al editar
 const calSel = {start:null,end:null,allDay:true,from:'09:00',to:'10:00'};
 
 const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -5504,6 +5853,44 @@ function calRepeatLabel(k,ev){
   return '';
 }
 
+// ── Feriados de Costa Rica ───────────────────────────────────────────
+// Código de Trabajo, art. 148 (12 feriados; 9 de pago obligatorio). Semana
+// Santa se calcula (Pascua gregoriana). 2026 y 2027 no tienen traslados a
+// lunes: cada feriado se disfruta en su fecha aunque caiga en fin de semana.
+function calEaster(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),
+    g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,
+    l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,da);
+}
+const _holiCache=new Map();
+function calHolidays(y){
+  if(_holiCache.has(y))return _holiCache.get(y);
+  const m=new Map(),add=(mo,d,name,paid=true)=>m.set(calKey(y,mo,d),{name,paid});
+  add(0,1,'Año Nuevo');
+  const e=calEaster(y),th=new Date(e),fr=new Date(e);th.setDate(e.getDate()-3);fr.setDate(e.getDate()-2);
+  m.set(calDateKey(th),{name:'Jueves Santo',paid:true});m.set(calDateKey(fr),{name:'Viernes Santo',paid:true});
+  add(3,11,'Día de Juan Santamaría');
+  add(4,1,'Día del Trabajo');
+  add(6,25,'Anexión del Partido de Nicoya');
+  add(7,2,'Virgen de los Ángeles',false);
+  add(7,15,'Día de la Madre');
+  add(7,31,'Día de la Persona Negra',false);
+  add(8,15,'Independencia');
+  add(11,1,'Abolición del Ejército',false);
+  add(11,25,'Navidad');
+  _holiCache.set(y,m);return m;
+}
+function calHoliday(key){return calHolidays(+key.slice(0,4)).get(key)||null;}
+// Días de la semana con rutina en Gym (0=Dom … 6=Sáb). La rutina vive en
+// otro <script> y carga después: si todavía no está, no se marca nada.
+function calGymDays(){
+  try{if(typeof gymRoutine==='undefined')return new Map();}catch(e){return new Map();}
+  const m=new Map();
+  gymRoutine.forEach(ex=>{if(Number.isInteger(ex.day)&&ex.name){const a=m.get(ex.day)||[];a.push(ex.name);m.set(ex.day,a);}});
+  return m;
+}
+
 // Qué días tocan algún evento (los rangos pintan todos sus días)
   function calCoverage() {
     const cov = new Set();
@@ -5539,6 +5926,7 @@ function renderCalendar(dir){
   const grid=document.getElementById('calGrid');
   const todayKey=calDateKey(new Date());
   const cov=calCoverage();
+  const gymDays=calGymDays();
   const first=new Date(y,mo,1);
   const lead=(first.getDay()+6)%7;                  // lunes = 0
   const start=new Date(y,mo,1-lead);
@@ -5550,8 +5938,11 @@ function renderCalendar(dir){
     const key=calDateKey(dt);
     const el=document.createElement('button');
     el.type='button';el.dataset.key=key;
-    el.className='cal-day'+(dt.getMonth()!==mo?' other-month':'')+(key===todayKey?' today':'')+(cov.has(key)?' has-event':'');
-    el.setAttribute('aria-label',calDisplayDate(key));
+    const hol=calHoliday(key),gym=gymDays.has(dt.getDay());
+    el.className='cal-day'+(dt.getMonth()!==mo?' other-month':'')+(key===todayKey?' today':'')+(cov.has(key)?' has-event':'')
+      +(hol?' holiday':'')+(gym?' gym-day':'');
+    el.setAttribute('aria-label',calDisplayDate(key)+(hol?', feriado: '+hol.name:'')+(gym?', día de gym':'')+(cov.has(key)?', con eventos':''));
+    if(hol)el.title=hol.name;
     el.innerHTML=`<span class="cal-day-num">${dt.getDate()}</span>`;
     frag.appendChild(el);
   }
@@ -5586,6 +5977,11 @@ function calPaintPanel(){
   sw.setAttribute('aria-checked',String(allDay));
   let sum='Elegí un día para empezar.';
   if(start)sum='Evento: '+calRangeLabel(start,end,allDay,from,to);
+  if(start){
+    const h=calHoliday(start);if(h)sum+=' · Feriado: '+h.name+(h.paid?'':' (pago no obligatorio)');
+    const g=calGymDays().get(calKeyDate(start).getDay());
+    if(g)sum+=' · Gym: '+g.length+' ejercicio'+(g.length===1?'':'s')+' ('+g.slice(0,2).join(', ')+(g.length>2?'…':'')+')';
+  }
   document.getElementById('calSummary').textContent=sum;
   calPaintWeather();
   document.getElementById('calScheduleBtn').disabled=!start;
@@ -5603,6 +5999,8 @@ function calPaintWeather(){
 }
 function calDayClick(key){
   const s=calSel;
+  // Editando: el primer toque elige el día nuevo (no arma un rango con el viejo).
+  if(calEditFresh){calEditFresh=false;s.start=key;s.end=null;calPaint();return;}
   if(!s.start||(s.start&&s.end)){s.start=key;s.end=null;}
   else if(key<s.start){s.start=key;}
   else if(key===s.start){s.end=null;}              // mismo día: evento de un día
@@ -5611,7 +6009,36 @@ function calDayClick(key){
 }
 function calToggleAllDay(){calSel.allDay=!calSel.allDay;calPaintPanel();}
 function calSetTime(which,val){if(val)calSel[which]=val;calPaintPanel();}
-function calClearRange(){calSel.start=calSel.end=null;calPaint();}
+function calClearRange(){calSel.start=calSel.end=null;calExitEdit();calPaint();}
+
+// ── Editar un evento ─────────────────────────────────────────────────
+// Tocás el evento en la lista: sus días y su hora pasan a la Agenda de
+// arriba, donde los cambiás igual que al crearlo. "Siguiente" abre la
+// hoja con el texto, la repetición y el aviso ya puestos.
+function calEditEvent(key,id){
+  const ev=(calEvents[key]||[]).find(e=>e.id===id);if(!ev)return;
+  calEventEditId=id;calEditKey=key;calEditFresh=true;
+  calSel.start=key;calSel.end=ev.end||null;
+  calSel.allDay=ev.allDay!==false;
+  if(!calSel.allDay&&ev.from){calSel.from=ev.from;calSel.to=ev.to||ev.from;}
+  const d=calKeyDate(key);
+  const sameMonth=d.getFullYear()===calCurrent.getFullYear()&&d.getMonth()===calCurrent.getMonth();
+  // Un evento que se repite y empezó otro mes: se queda en el mes que estás viendo.
+  if(!sameMonth&&!ev.repeat){calCurrent=new Date(d.getFullYear(),d.getMonth(),1);renderCalendar();}
+  else calPaint();
+  calPaintEditUI();
+  const box=document.querySelector('.cal-sched');
+  if(box)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function calExitEdit(){calEventEditId=null;calEditKey=null;calEditFresh=false;calPaintEditUI();}
+function calPaintEditUI(){
+  const ed=calEventEditId!==null;
+  const box=document.querySelector('.cal-sched');if(box)box.classList.toggle('editing',ed);
+  document.getElementById('calSchedTitle').textContent=ed?'Editando evento':'Agenda';
+  document.getElementById('calSchedDesc').textContent=ed?'Tocá el día nuevo (y el último, si dura varios) o cambiá la hora. Después, Siguiente.':'Elegí un día o un rango y anotá tu evento.';
+  document.getElementById('calScheduleBtn').textContent=ed?'Siguiente':'Anotar evento';
+  document.querySelectorAll('.cal-event-card').forEach(c=>c.classList.toggle('is-editing',ed&&c.dataset.id===String(calEventEditId)));
+}
 function calSchedule(){if(calSel.start)openEventModal();}
 
 function renderCalEvents(){
@@ -5627,16 +6054,30 @@ function renderCalEvents(){
       if(k<=mEnd&&e>=mStart)items.push({k,ev});   // empieza, termina o cruza este mes
     });
   });
-  if(!items.length){
-    title.textContent='Eventos del mes';
-    list.innerHTML='<div class="cal-no-events"><div class="cal-no-icon">'+ICON.calendar(34)+'</div>Sin eventos este mes</div>';
-    return;
-  }
-  title.textContent=`Eventos del mes (${items.length})`;
   const frag=document.createDocumentFragment();
+  // Feriados del mes, arriba y sin botón de borrar (no son tuyos).
+  const hols=[...calHolidays(y)].filter(([k])=>k>=mStart&&k<=mEnd).sort();
+  hols.forEach(([k,h])=>{
+    const card=document.createElement('div');card.className='cal-event-card cal-holi-card';
+    const t=document.createElement('div');t.className='cal-event-text';t.textContent=h.name;
+    const d=document.createElement('div');d.className='cal-event-date';
+    d.textContent='Feriado · '+calKeyDate(k).toLocaleDateString('es-CR',{weekday:'long',day:'numeric'})+(h.paid?' · pago obligatorio':' · pago no obligatorio');
+    const info=document.createElement('div');info.style.flex='1';info.append(t,d);
+    card.append(info);frag.appendChild(card);
+  });
+  if(!items.length){
+    title.textContent=hols.length?'Este mes':'Eventos del mes';
+    if(!hols.length){list.innerHTML='<div class="cal-no-events"><div class="cal-no-icon">'+ICON.calendar(34)+'</div>Sin eventos este mes</div>';return;}
+    const none=document.createElement('div');none.className='cal-no-events cal-no-events-sm';none.textContent='Sin eventos tuyos este mes';
+    frag.appendChild(none);list.replaceChildren(frag);return;
+  }
+  title.textContent=`Eventos del mes (${items.length})`+(hols.length?' · '+hols.length+' feriado'+(hols.length===1?'':'s'):'');
   items.forEach(({k,ev})=>{
-    const card=document.createElement('div');card.className='cal-event-card';
-    const info=document.createElement('div');info.style.flex='1';
+    const card=document.createElement('div');card.className='cal-event-card';card.dataset.id=ev.id;
+    if(ev.id===calEventEditId)card.classList.add('is-editing');
+    const info=document.createElement('button');info.type='button';info.className='cal-event-edit';
+    info.setAttribute('aria-label','Editar evento: '+ev.text);
+    info.addEventListener('click',()=>calEditEvent(k,ev.id));
     const t=document.createElement('div');t.className='cal-event-text';t.textContent=ev.text;
     const d=document.createElement('div');d.className='cal-event-date';
     d.textContent=ev.repeat
@@ -5659,24 +6100,29 @@ function calMove(dir){
 
 function openEventModal(){
   const{start,end,allDay,from,to}=calSel;
-  calEventEditId=null;
+  const ev=calEventEditId!==null?(calEvents[calEditKey]||[]).find(e=>e.id===calEventEditId):null;
+  if(calEventEditId!==null&&!ev)calExitEdit();   // lo borraron mientras tanto
+  document.getElementById('eventModalTitle').textContent=ev?'EDITAR EVENTO':'ANOTAR EVENTO';
+  document.getElementById('eventSaveBtn').textContent='GUARDAR';
   document.getElementById('eventDateDisplay').textContent=calRangeLabel(start,end,allDay,from,to);
-  document.getElementById('eventTextarea').value='';
+  document.getElementById('eventTextarea').value=ev?ev.text:'';
   const single=!end||end===start;
+  const rep=ev&&ev.repeat&&single?ev.repeat:'';
   document.querySelectorAll('#evRepeat button').forEach(b=>{
-    b.setAttribute('aria-pressed',String(b.dataset.rep===''));
+    b.setAttribute('aria-pressed',String(b.dataset.rep===rep));
     b.disabled=!single&&b.dataset.rep!=='';
   });
   document.getElementById('evRepNote').hidden=single;
   const rm=document.getElementById('evRemind');
-  rm.setAttribute('aria-checked','false');rm.disabled=allDay;
+  rm.setAttribute('aria-checked',String(!!(ev&&ev.remind&&!allDay)));rm.disabled=allDay;
   document.getElementById('evRemindNote').hidden=!allDay;
   document.getElementById('eventModalOverlay').classList.add('open');
   setTimeout(()=>document.getElementById('eventTextarea').focus(),200);
 }
+// Cerrar la hoja no cancela la edición: seguís en la Agenda y podés
+// volver a tocar Siguiente (o Cancelar para dejarlo como estaba).
 function closeEventModal(){
   document.getElementById('eventModalOverlay').classList.remove('open');
-  calEventEditId=null;
 }
 function handleEventOverlay(e){if(e.target===document.getElementById('eventModalOverlay'))closeEventModal();}
 
@@ -5685,18 +6131,24 @@ function saveEvent(){
   if(!text){showBanner('Escribí un evento',3000,'warn');return;}
   const{start,end,allDay,from,to}=calSel;
   if(!start){closeEventModal();return;}
-  const ev={id:uid(),text,allDay};
+  const editing=calEventEditId!==null&&(calEvents[calEditKey]||[]).some(e=>e.id===calEventEditId);
+  const ev={id:editing?calEventEditId:uid(),text,allDay};
   if(end&&end!==start)ev.end=end;
   if(!allDay){ev.from=from;ev.to=to;}
   const rp=document.querySelector('#evRepeat button[aria-pressed="true"]');
   if(rp&&rp.dataset.rep&&!ev.end)ev.repeat=rp.dataset.rep;
   if(!allDay&&document.getElementById('evRemind').getAttribute('aria-checked')==='true')ev.remind=60;
+  if(editing){
+    calEvents[calEditKey]=calEvents[calEditKey].filter(e=>e.id!==ev.id);
+    if(!calEvents[calEditKey].length)delete calEvents[calEditKey];
+  }
   (calEvents[start]=calEvents[start]||[]).push(ev);
   closeEventModal();
   calSel.start=calSel.end=null;
+  calExitEdit();
   renderCalendar();
   saveStorage();
-  showBanner('Evento guardado',3000,'event');
+  showBanner(editing?'Evento actualizado':'Evento guardado',3000,'event');
   if(typeof scheduleCalNotifications === 'function') scheduleCalNotifications();
 }
 
@@ -5733,6 +6185,7 @@ function exportCalICS(){
 function deleteCalEvent(key,id){
   if(!calEvents[key])return;
   calEvents[key]=calEvents[key].filter(e=>e.id!==id);
+  if(id===calEventEditId){calSel.start=calSel.end=null;calExitEdit();}
   if(calEvents[key].length===0)delete calEvents[key];
   renderCalendar();
   saveStorage();
@@ -5782,7 +6235,7 @@ function saveStorage(){
       });
     });
     localStorage.setItem('bat_salary',salary!==null?String(salary):'');
-    localStorage.setItem('bat_pay',JSON.stringify({freq:payFreq,q:salaryQ}));
+    localStorage.setItem('bat_pay',JSON.stringify({freq:payFreq,q:salaryQ,kids:payKids,spouse:paySpouse,start:payStart}));
     localStorage.setItem('bat_exp_histq',JSON.stringify(expenseHistQ));
     localStorage.setItem('bat_goals',JSON.stringify(goals));
     localStorage.setItem('bat_expenses',JSON.stringify(expenses));
@@ -5809,6 +6262,9 @@ function loadStorage(){
     const sl=Safe.num(localStorage.getItem('bat_salary'),0,1e9);
     if(sl!==null)salary=sl;
     const pay=Safe.readJSON('bat_pay',null);
+    if(pay){
+      payKids=Safe.num(pay.kids,0,12)||0;paySpouse=pay.spouse===true;payStart=Safe.date(pay.start)||null;
+    }
     if(pay&&pay.freq==='biweekly'){
       payFreq='biweekly';budgetView=curQ();
       const a=Safe.num(pay.q&&pay.q['1'],0,1e9),b=Safe.num(pay.q&&pay.q['2'],0,1e9);
@@ -5920,6 +6376,7 @@ function loadStorage(){
 })();
 
 loadStorage();
+setTimeout(paydayCheck,800);
 loadAlarmAudios();
 expenseMigratePalette();
 renderAlarms();startWatching();renderBudgetFields();renderCalendar();
@@ -5979,7 +6436,7 @@ let awCurrentSub='lib';      // sub-pestaña activa: 'lib' | 'look'
 let awOutfit=null;           // outfit "principal" (compat. con awDeleteItem)
 let awOutfitOptions=[];      // las N opciones generadas en la última tanda
 let awSaved=[];              // outfits guardados como favoritos
-let awWorn=[];               // historial: [{d:'AAAA-MM-DD', ids:[id de cada prenda]}], 90 días
+let awWorn=[];               // historial: [{d:'AAAA-MM-DD', ids:[id de cada prenda]}], ~13 meses
 let awPickCat='top';         // categoría elegida en la hoja de "agregar prenda"
 
 // Cuántas opciones se arman de una sola vez cada vez que el usuario genera.
@@ -6096,7 +6553,11 @@ function awWeatherLocate(){
 // No se filtra por ningún tag de estilo: cualquier prenda de esa capa
 // —de la librería original o subida por el usuario— puede participar.
 function awFilterByLayer(category){
-  return awItems.filter(it=>it.category===category);
+  const clean=awItems.filter(it=>it.category===category&&!it.dirty);
+  if(awOccasion==='any')return clean;
+  // Las de esa ocasión + las que no tienen ninguna marcada (sirven para todo).
+  const pool=clean.filter(it=>!it.occ||!it.occ.length||it.occ.includes(awOccasion));
+  return pool.length?pool:clean;
 }
 // Llave única para identificar una pareja Base+Inferior (las 2 únicas capas
 // obligatorias) — sirve para no repetir la misma base dentro de una tanda.
@@ -6174,17 +6635,21 @@ function awBuildOneOutfit(excludeKeys,avoidKeys){
   return outfit;
 }
 // Punto de entrada: arma AW_OPTIONS_PER_BATCH outfits distintos de una sola vez.
+let awGenOcc=null;   // ocasión con la que se armó la tanda actual
 function awGenerate(){
+  awOccSync();awGenOcc=awOccasion;
   // Lo que te pusiste hoy y ayer no se repite (si el clóset da para otra cosa).
   const recent=awRecentPairKeys(2),opts=[],used=new Set(recent);
   for(let i=0;i<AW_OPTIONS_PER_BATCH;i++){
     const o=awBuildOneOutfit(used,recent);
     if(!o)break; // sin prendas suficientes en Base o Inferior (las únicas capas obligatorias)
+    if(opts.length&&used.has(awPairKey(o)))break;   // ya no hay combinaciones nuevas: no repetir
     used.add(awPairKey(o));
     opts.push(o);
   }
   if(!opts.length){
-    showBanner('Te faltan prendas de Base o Inferior en tu clóset',3000,'warn');
+    const inLaundry=awItems.some(it=>it.dirty&&(it.category==='base'||it.category==='bottom'));
+    showBanner(inLaundry?'Lo que tenés de Base o Inferior está en lavandería':'Te faltan prendas de Base o Inferior en tu clóset',3500,'warn');
     awSwitchSub('lib');
     return;
   }
@@ -6204,7 +6669,7 @@ function awSwitchSub(sub){
   document.getElementById('aw-pane-lib').classList.toggle('active',sub==='lib');
   document.getElementById('aw-pane-look').classList.toggle('active',sub==='look');
   document.getElementById('awFab').classList.toggle('hidden',sub!=='lib');
-  if(sub==='look'&&!awOutfitOptions.length)awGenerate();
+  if(sub==='look'){awRenderOccPick();if(!awOutfitOptions.length||awGenOcc!==awOccasion)awGenerate();}
   if(sub==='lib')AwWall.start();
 }
 
@@ -6225,14 +6690,15 @@ function awRenderGrid(){
   if(!items.length){g.innerHTML=`<div class="aw-empty">No hay prendas en esta categoría.<br>Tocá <b>+</b> para agregar.</div>`;return;}
   // La tarjeta entera es el botón de editar; el aspa borra sin preguntar.
   g.innerHTML=items.map(it=>`
-    <div class="aw-card" role="button" tabindex="0" aria-label="Editar ${awEsc(it.name)}"
+    <div class="aw-card${it.dirty?' is-dirty':''}" role="button" tabindex="0" aria-label="Editar ${awEsc(it.name)}${it.dirty?' (en lavandería)':''}"
          onclick="awEditItem('${it.id}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();awEditItem('${it.id}');}">
       <button class="aw-card-del" onclick="awDeleteItem('${it.id}',event)" aria-label="Eliminar ${awEsc(it.name)}">×</button>
       ${awImg(it)}
+      ${it.dirty?'<span class="aw-dirty-tag">En lavandería</span>':''}
       <div class="aw-card-foot">
         <div class="aw-card-name">${awEsc(it.name)}</div>
-        <div class="aw-card-cat">${(AW_CATMAP[it.cat]||{}).label||''}${it.color?' · '+awEsc(it.color):''}</div>
+        <div class="aw-card-cat">${(AW_CATMAP[it.cat]||{}).label||''}${it.color?' · '+awEsc(it.color):''}${it.occ&&it.occ.length?' · '+it.occ.map(o=>(AW_OCC.find(x=>x.key===o)||{}).label).join(', '):''}</div>
       </div>
     </div>`).join('');
 }
@@ -6335,7 +6801,7 @@ const AwWall=(()=>{
       for(let k=0;k<copies;k++){
         col.forEach(it=>{
           const tile=document.createElement('div');
-          tile.className='dw-tile';tile.dataset.col=c;tile.tabIndex=k===0?0:-1;
+          tile.className='dw-tile'+(it.dirty?' is-dirty':'');tile.dataset.col=c;tile.tabIndex=k===0?0:-1;
           tile.setAttribute('role','button');tile.setAttribute('aria-label',it.name||'Prenda');
           if(k>0)tile.setAttribute('aria-hidden','true');
           const inner=document.createElement('span');inner.className='dw-inner';
@@ -6344,7 +6810,9 @@ const AwWall=(()=>{
           img.onerror=()=>{inner.style.visibility='hidden';};
           const ov=document.createElement('span');ov.className='dw-ov';
           const cap=document.createElement('span');cap.className='dw-cap';cap.textContent=it.name||'';
-          inner.append(img,ov,cap);tile.append(inner);frag.append(tile);
+          inner.append(img,ov,cap);
+          if(it.dirty){const t=document.createElement('span');t.className='aw-dirty-tag';t.textContent='Lavandería';inner.append(t);}
+          tile.append(inner);frag.append(tile);
         });
       }
       track.append(frag);colEl.append(track);plane.append(colEl);tracks[c]=track;
@@ -6624,6 +7092,19 @@ function awDetailOpen(draft,isNew){
   layer.disabled=opts.length<2;   // sin alternativa real, no se ofrece elegir
 
   awDetailPaintColors();
+  const occ=document.getElementById('awDetailOcc');
+  awDetailDraft.occ=Array.isArray(awDetailDraft.occ)?awDetailDraft.occ.slice():[];
+  occ.replaceChildren(...AW_OCC.map(o=>{
+    const b=document.createElement('button');b.type='button';b.className='aw-chip';b.textContent=o.label;
+    const on=()=>awDetailDraft&&awDetailDraft.occ.includes(o.key);
+    const paint=()=>{b.classList.toggle('active',on());b.setAttribute('aria-pressed',String(on()));};
+    b.addEventListener('click',()=>{
+      if(!awDetailDraft)return;
+      const a=awDetailDraft.occ;const i=a.indexOf(o.key);if(i>-1)a.splice(i,1);else a.push(o.key);paint();
+    });
+    paint();return b;
+  }));
+  document.getElementById('awDetailDirty').setAttribute('aria-checked',String(!!awDetailDraft.dirty));
   // IA: visible solo si está configurada y la prenda tiene foto; en alta
   // se lanza sola para que la ficha llegue completa.
   const iaOn=IA.on()&&!!awDetailDraft.src;
@@ -6666,9 +7147,11 @@ function awDetailSave(){
   d.name=Safe.text(document.getElementById('awDetailName').value,40)
          || ((AW_CATMAP[d.cat]||{}).short||'Prenda');
   d.category=document.getElementById('awDetailLayer').value||d.category;
+  d.occ=(d.occ||[]).filter(o=>AW_OCC_KEYS.includes(o));
+  d.dirty=document.getElementById('awDetailDirty').getAttribute('aria-checked')==='true';
   const existing=d.id?awItems.find(it=>it.id===d.id):null;
   if(existing){
-    Object.assign(existing,{name:d.name,category:d.category,color:d.color,tone:d.tone});
+    Object.assign(existing,{name:d.name,category:d.category,color:d.color,tone:d.tone,occ:d.occ,dirty:d.dirty});
     showBanner('Prenda actualizada',3000,'ok');
   }else{
     d.id='u'+Date.now();
@@ -6680,7 +7163,7 @@ function awDetailSave(){
   // viejas, así que se descartan para no mostrar combinaciones inválidas.
   awOutfitOptions=[];awOutfit=null;
   awDetailClose();
-  awRenderGrid();awRenderLook();awPersist();
+  awRenderGrid();awRenderLook();awPersist();awRenderOccPick();
 }
 function awDetailDelete(){
   if(!awDetailDraft||!awDetailDraft.id)return;
@@ -6903,7 +7386,7 @@ function awMarkWorn(i){
   const cur=awWorn.find(w=>w.d===today);
   if(cur&&cur.ids.join()===ids.join()){awWorn=awWorn.filter(w=>w.d!==today);}   // tocar de nuevo lo desmarca
   else{awWorn=awWorn.filter(w=>w.d!==today);awWorn.push({d:today,ids});}
-  awPaintWorn();awRenderStats();idbSetList('aw_worn',awWorn);
+  awPaintWorn();awRenderStats();idbSetList('aw_worn',awWorn);Haptic.buzz();
 }
 function awPaintWorn(){
   const today=awWorn.find(w=>w.d===awToday());
@@ -6981,15 +7464,76 @@ function awCleanItem(it){
     name:Safe.text(it.name,40)||AW_CATMAP[it.cat].short,
     src:Safe.dataUrl(it.src,['image'])||'',
     color:Safe.text(it.color,12).toLowerCase(),
-    tone:Safe.hex(it.tone,'#8b8b90')};
+    tone:Safe.hex(it.tone,'#8b8b90'),
+    occ:(Array.isArray(it.occ)?it.occ:[]).filter(o=>AW_OCC_KEYS.includes(o)),
+    dirty:it.dirty===true};
 }
+// ── Ocasión y lavandería ─────────────────────────────────────────────
+// Cada prenda puede tener una o varias ocasiones. Al generar, elegís para
+// qué es (o Vesta lo deduce de tus eventos de hoy) y se usan primero las
+// prendas de esa ocasión; las que no tienen ninguna marcada sirven para
+// todo. Lo que está en lavandería nunca se sugiere.
+const AW_OCC=[
+  {key:'casual',label:'Casual'},{key:'formal',label:'Formal'},{key:'trabajo',label:'Trabajo'},
+  {key:'gym',label:'Gym'},{key:'salida',label:'Salida'}
+];
+const AW_OCC_KEYS=AW_OCC.map(o=>o.key);
+const AW_OCC_WORDS={
+  gym:/\b(gym|gimnasio|entreno|entrenar|entrenamiento|crossfit|correr|fútbol|futbol|mejenga|pierna|deporte|yoga|natación|nadar)\b/i,
+  formal:/\b(boda|graduación|graduacion|entrevista|misa|gala|formal|funeral|acto|ceremonia)\b/i,
+  trabajo:/\b(trabajo|turno|oficina|reunión|reunion|brete|cognizant|work|clase|clases|u|universidad|presentación|presentacion)\b/i,
+  salida:/\b(fiesta|cena|cumple|cumpleaños|salida|cita|bar|concierto|cine|paseo|playa|almuerzo|party)\b/i
+};
+let awOccasion='any',awOccManual=null;   // awOccManual: {d:'AAAA-MM-DD', occ} si la elegiste vos hoy
+function awOccFromCalendar(){
+  try{
+    const evs=calEventsOn(calDateKey(new Date())).map(x=>x.ev.text);
+    for(const k of ['formal','trabajo','gym','salida']){
+      const hit=evs.find(t=>AW_OCC_WORDS[k].test(t));
+      if(hit)return {occ:k,why:hit};
+    }
+  }catch(e){}
+  return null;
+}
+function awOccSync(){
+  const today=calDateKey(new Date());
+  if(awOccManual&&awOccManual.d===today){awOccasion=awOccManual.occ;return null;}
+  const c=awOccFromCalendar();
+  awOccasion=c?c.occ:'any';
+  return c;
+}
+function awRenderOccPick(){
+  const host=document.getElementById('awOccPick');if(!host)return;
+  const c=awOccSync();
+  const chips=[{key:'any',label:'Cualquiera'}].concat(AW_OCC);
+  host.innerHTML=chips.map(o=>`<button type="button" class="aw-chip ${awOccasion===o.key?'active':''}" aria-pressed="${awOccasion===o.key}" onclick="awSetOccasion('${o.key}')">${o.label}</button>`).join('');
+  const why=document.getElementById('awOccWhy');
+  why.textContent=c?'Hoy tenés "'+Safe.text(c.why,40)+'" en el calendario: te sugiero '+AW_OCC.find(o=>o.key===c.occ).label.toLowerCase()+'.':'';
+  const dirty=awItems.filter(it=>it.dirty).length;
+  const lb=document.getElementById('awLaundry');
+  lb.hidden=!dirty;
+  document.getElementById('awLaundryTxt').textContent=dirty===1?'1 prenda en lavandería':dirty+' prendas en lavandería';
+}
+function awSetOccasion(k){
+  if(k!=='any'&&!AW_OCC_KEYS.includes(k))return;
+  awOccManual={d:calDateKey(new Date()),occ:k};
+  try{localStorage.setItem('aw_occ',JSON.stringify(awOccManual));}catch(e){}
+  awRenderOccPick();awGenerate();
+}
+function awAllClean(){
+  awItems.forEach(it=>{it.dirty=false;});
+  awPersist();awRenderGrid();awRenderOccPick();
+  showBanner('Toda la ropa está disponible otra vez',3000,'ok');
+}
+try{const v=JSON.parse(localStorage.getItem('aw_occ')||'null');
+  if(v&&typeof v.d==='string'&&(v.occ==='any'||AW_OCC_KEYS.includes(v.occ)))awOccManual=v;}catch(e){}
 function awLoad(){
   return Promise.all([
     idbMigrateListFromLocalStorage('aw_items','aw_items'),
     idbMigrateListFromLocalStorage('aw_saved','aw_saved'),
     idbGetList('aw_worn')
   ]).then(([items,saved,worn])=>{
-    const since=awToday(89);
+    const since=awToday(399);   // ~13 meses: alcanza para "Tu año en Vesta"
     awWorn=worn.filter(w=>w&&Safe.date(w.d)&&w.d>=since&&Array.isArray(w.ids))
       .map(w=>({d:w.d,ids:w.ids.slice(0,5).map(id=>String(Safe.id(id))).filter(id=>id!=='null')}));
     if(items.length)awItems=items.map(awCleanItem).filter(Boolean);
@@ -7035,6 +7579,7 @@ Clima.get().then(()=>{awRenderWeather();calPaintWeather();});
 // ── 1) ESTADO Y CONFIGURACIÓN ────────────────────────────────────────
 let gymRoutine=[];   // [{id, name, sets, reps, day}]  day: 0=Dom..6=Sáb (Date.getDay), igual convención que las alarmas
 let gymLoads=[];     // [{id, name, weight, unit, date}]
+let gymLog=[];       // días que entrenaste: ['AAAA-MM-DD', …] (último año y algo)
 let gymSub='routine';
 // Abreviaturas de 3 letras para el <select> de día, en el mismo orden que DAY_ORDER (Lunes primero)
 const GYM_DAY_ABBR=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
@@ -7505,7 +8050,7 @@ function gymDeleteLoad(id){
 // cierra o pasa a segundo plano antes, se guarda en ese momento.
 let gymSaveTimer=null,gymDirtyRoutine=false,gymDirtyLoads=false;
 function gymPersist(which){
-  if(which!=='loads')gymDirtyRoutine=true;
+  if(which!=='loads'){gymDirtyRoutine=true;gymCalRefresh();}
   if(which!=='routine')gymDirtyLoads=true;
   clearTimeout(gymSaveTimer);
   gymSaveTimer=setTimeout(gymFlush,350);
@@ -7558,8 +8103,11 @@ function gymDedupeLoads(){
 function gymLoadStore(){
   return Promise.all([
     idbMigrateListFromLocalStorage('bat_gym_routine','bat_gym_routine'),
-    idbMigrateListFromLocalStorage('bat_gym_loads','bat_gym_loads')
-  ]).then(([routine,loads])=>{
+    idbMigrateListFromLocalStorage('bat_gym_loads','bat_gym_loads'),
+    idbGetList('bat_gym_log')
+  ]).then(([routine,loads,log])=>{
+    const since=gymDayKey(-400);
+    gymLog=[...new Set(log.map(d=>Safe.date(d)).filter(d=>d&&d>=since))].sort();
     if(routine.length)gymRoutine=routine.map(gymCleanEx).filter(Boolean);
     if(loads.length)gymLoads=loads.map(gymCleanLoad).filter(Boolean);
     const removedEx=gymDedupeRoutine();
@@ -7587,7 +8135,231 @@ function gymRender(force){
   gymLoadsOrder=order;
 }
 gymLoadCollapsedDays();
-gymLoadStore().then(()=>gymRender(true));
+gymLoadStore().then(()=>{gymRender(true);gymCalRefresh();gymPaintStreak();});
+// ── Rachas ───────────────────────────────────────────────────────────
+// "Entrené hoy" anota el día. La racha cuenta SEMANAS seguidas (lunes a
+// domingo) con al menos un entrenamiento: así un día de descanso no la
+// corta. Si esta semana todavía no entrenaste, la racha sigue viva hasta
+// el domingo.
+function gymDayKey(off=0){const d=new Date();d.setDate(d.getDate()+off);return calDateKey(d);}
+function gymWeekStart(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function gymStreakInfo(){
+  const weeks=new Set(gymLog.map(k=>calDateKey(gymWeekStart(calKeyDate(k)))));
+  const cur=gymWeekStart(new Date());
+  let w=new Date(cur),streak=0;
+  if(!weeks.has(calDateKey(w)))w.setDate(w.getDate()-7);        // esta semana aún puede sumar
+  while(weeks.has(calDateKey(w))){streak++;w.setDate(w.getDate()-7);}
+  const thisWeek=gymLog.filter(k=>calKeyDate(k)>=cur).length;
+  // Mejor racha histórica
+  const all=[...weeks].sort();let best=0,run=0,prev=null;
+  all.forEach(k=>{const d=calKeyDate(k);run=prev&&Math.round((d-prev)/864e5)===7?run+1:1;best=Math.max(best,run);prev=d;});
+  return {streak,thisWeek,best,today:gymLog.includes(gymDayKey(0))};
+}
+function gymPaintStreak(){
+  const big=document.getElementById('gymStreakBig');if(!big)return;
+  const s=gymStreakInfo();
+  big.textContent=s.streak?(s.streak===1?'1 semana seguida':s.streak+' semanas seguidas'):'Sin racha todavía';
+  document.getElementById('gymStreakSub').textContent=(s.thisWeek?s.thisWeek+(s.thisWeek===1?' entrenamiento':' entrenamientos')+' esta semana':'Esta semana todavía no')
+    +(s.best>s.streak?' · mejor racha: '+s.best:'');
+  const btn=document.getElementById('gymStreakBtn');
+  btn.setAttribute('aria-pressed',String(s.today));btn.textContent=s.today?'¡Hoy sí!':'Entrené hoy';
+  document.getElementById('gymStreak').classList.toggle('on',s.streak>0);
+  const ws=gymWeekStart(new Date()),wk=document.getElementById('gymWeek');
+  wk.innerHTML=['L','K','M','J','V','S','D'].map((l,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const k=calDateKey(d);
+    return `<span class="${gymLog.includes(k)?'done':''}${k===gymDayKey(0)?' today':''}">${l}</span>`;}).join('');
+}
+function gymToggleToday(){
+  const k=gymDayKey(0),i=gymLog.indexOf(k);
+  const before=gymStreakInfo().streak;
+  if(i>-1)gymLog.splice(i,1);else{gymLog.push(k);gymLog.sort();}
+  idbSetList('bat_gym_log',gymLog);
+  const s=gymStreakInfo();gymPaintStreak();
+  if(i===-1){
+    if(s.streak>before&&s.streak>1){Haptic.done();showBanner('¡Racha de '+s.streak+' semanas!',3500,'ok');}
+    else{Haptic.buzz();showBanner('Entrenamiento anotado',2500,'ok');}
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// COPIA DE SEGURIDAD
+// Un .json con todo: lo de localStorage (bat_*, aw_*, vesta_* salvo cosas
+// pasajeras) y todo lo de IndexedDB (sonidos, clóset, rutina…). Se arma y
+// se lee acá: no sale a ningún servidor. Al restaurar se REEMPLAZA todo y
+// se recarga; la carga normal vuelve a validar cada dato (Safe.*).
+// ══════════════════════════════════════════════════════════════════
+const BACKUP_LS=/^(bat_|aw_|vesta_)/,BACKUP_SKIP=/^(vesta_payday_|vesta_clima$|vesta_fx$)/;
+function idbAll(){
+  return vestaDB().then(db=>new Promise((resolve,reject)=>{
+    const out={},tx=db.transaction(VESTA_STORE,'readonly'),st=tx.objectStore(VESTA_STORE);
+    const req=st.openCursor();
+    req.onsuccess=()=>{const c=req.result;if(c){out[c.key]=c.value;c.continue();}else resolve(out);};
+    req.onerror=()=>reject(req.error);
+  }));
+}
+async function backupDownload(){
+  try{
+    gymFlush();
+    const ls={};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BACKUP_LS.test(k)&&!BACKUP_SKIP.test(k))ls[k]=localStorage.getItem(k);}
+    const idb=await idbAll();
+    const data={app:'Vesta',v:1,date:new Date().toISOString(),ls,idb};
+    const txt=JSON.stringify(data);
+    downloadFile('vesta-copia-'+calDateKey(new Date())+'.json',txt,'application/json');
+    try{localStorage.setItem('vesta_backup_last',calDateKey(new Date()));}catch(e){}
+    backupPaintLast();
+    showBanner('Copia descargada ('+(txt.length/1048576).toFixed(1).replace('.',',')+' MB). Guardala en Drive o en tu correo.',5000,'ok');
+  }catch(e){showBanner('No se pudo crear la copia',3500,'danger');}
+}
+function backupPaintLast(){
+  const el=document.getElementById('backupLast');if(!el)return;
+  let d=null;try{d=localStorage.getItem('vesta_backup_last');}catch(e){}
+  el.textContent=d?'Última copia: '+calDisplayDate(d):'Todavía no has hecho ninguna copia.';
+}
+let _restoreArm=null;
+document.getElementById('backupFile').addEventListener('change',async ev=>{
+  const f=ev.target.files&&ev.target.files[0];ev.target.value='';
+  if(!f)return;
+  if(f.size>80*1048576){showBanner('El archivo es demasiado grande',3500,'warn');return;}
+  let data;
+  try{data=JSON.parse(await f.text());}catch(e){showBanner('Ese archivo no es una copia de Vesta',3500,'warn');return;}
+  if(!data||data.app!=='Vesta'||typeof data.ls!=='object'||typeof data.idb!=='object'){showBanner('Ese archivo no es una copia de Vesta',3500,'warn');return;}
+  // Segundo paso: confirmar con otro toque (reemplaza todo lo de este teléfono).
+  _restoreArm=data;
+  const btn=document.getElementById('backupRestoreBtn');
+  btn.textContent='Tocá otra vez para reemplazar todo';btn.classList.add('armed');
+  btn.onclick=()=>backupRestore();
+  setTimeout(()=>{if(_restoreArm===data){_restoreArm=null;btn.textContent='Restaurar copia';btn.classList.remove('armed');
+    btn.onclick=()=>document.getElementById('backupFile').click();}},8000);
+  const when=Safe.date(String(data.date||'').slice(0,10));
+  showBanner('Copia del '+(when?calDisplayDate(when):'—')+' lista. Tocá el botón otra vez para restaurarla.',6000,'info');
+});
+async function backupRestore(){
+  const data=_restoreArm;if(!data)return;_restoreArm=null;
+  try{
+    // localStorage: se borra lo de Vesta y se escribe lo de la copia
+    const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BACKUP_LS.test(k))old.push(k);}
+    old.forEach(k=>localStorage.removeItem(k));
+    Object.keys(data.ls).forEach(k=>{if(BACKUP_LS.test(k)&&typeof data.ls[k]==='string')localStorage.setItem(k,data.ls[k]);});
+    // IndexedDB
+    const db=await vestaDB();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(VESTA_STORE,'readwrite'),st=tx.objectStore(VESTA_STORE);
+      st.clear();Object.keys(data.idb).forEach(k=>st.put(data.idb[k],k));
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+    });
+    showBanner('Copia restaurada. Recargando…',2500,'ok');
+    setTimeout(()=>location.reload(),900);
+  }catch(e){showBanner('No se pudo restaurar: '+(e&&e.message||'error'),4500,'danger');}
+}
+
+// ══════════════════════════════════════════════════════════════════
+// TU AÑO EN VESTA
+// Resumen del año con lo que ya está guardado (nada nuevo se recolecta).
+// Se ve en una hoja y se comparte como imagen vertical para historias.
+// ══════════════════════════════════════════════════════════════════
+function yearStats(y=new Date().getFullYear()){
+  const P=String(y);
+  const st={y};
+  // Armario
+  let worn=[];try{worn=awWorn.filter(w=>w.d.startsWith(P));}catch(e){}
+  st.outfits=worn.length;
+  const cnt={};worn.forEach(w=>w.ids.forEach(id=>{cnt[id]=(cnt[id]||0)+1;}));
+  let topId=null;Object.keys(cnt).forEach(id=>{if(!topId||cnt[id]>cnt[topId])topId=id;});
+  try{st.topItem=topId?awItems.find(it=>it.id===topId)||null:null;}catch(e){st.topItem=null;}
+  st.topItemN=topId?cnt[topId]:0;
+  try{st.items=awItems.length;}catch(e){st.items=0;}
+  // Gym
+  st.workouts=gymLog.filter(d=>d.startsWith(P)).length;
+  st.bestStreak=gymStreakInfo().best;
+  let pr=null;
+  gymLoads.forEach(l=>{const h=(l.hist||[]).filter(x=>x.d.startsWith(P));if(h.length<2)return;
+    const gain=h[h.length-1].kg-h[0].kg;if(gain>0&&(!pr||gain>pr.gain))pr={name:l.name,gain:Math.round(gain*10)/10};});
+  st.pr=pr;
+  st.exercises=gymRoutine.length;
+  // Presupuesto
+  const months=Object.keys(expenseHist).filter(k=>k.startsWith(P));
+  st.spent=months.reduce((s,k)=>s+expenseHist[k],0);
+  let topM=null;months.forEach(k=>{if(!topM||expenseHist[k]>expenseHist[topM])topM=k;});
+  st.topMonth=topM?MONTHS_ES[+topM.slice(5)-1]:null;
+  st.saved=goals.reduce((s,g)=>s+g.saved,0);
+  st.goalsDone=goals.filter(g=>g.saved>=g.target).length;
+  // Calendario y alarmas
+  st.events=Object.keys(calEvents).filter(k=>k.startsWith(P)).reduce((s,k)=>s+calEvents[k].length,0);
+  st.alarms=alarms.length;
+  return st;
+}
+function yearCards(st){
+  const c=[];
+  if(st.outfits)c.push({k:'Armario',big:st.outfits+(st.outfits===1?' outfit':' outfits'),sub:st.topItem?'Tu prenda estrella: '+st.topItem.name+' ('+st.topItemN+' veces)':'anotados con "¿Cuál te pusiste hoy?"'});
+  else if(st.items)c.push({k:'Armario',big:st.items+' prendas',sub:'en tu clóset digital'});
+  if(st.workouts)c.push({k:'Gym',big:st.workouts+(st.workouts===1?' entrenamiento':' entrenamientos'),sub:(st.bestStreak>1?'Mejor racha: '+st.bestStreak+' semanas seguidas':'')+(st.pr?(st.bestStreak>1?' · ':'')+st.pr.name+' +'+String(st.pr.gain).replace('.',',')+' kg':'')});
+  else if(st.exercises)c.push({k:'Gym',big:st.exercises+' ejercicios',sub:'en tu rutina'});
+  if(st.spent)c.push({k:'Presupuesto',big:fmtMoney(st.spent),sub:'en gastos anotados'+(st.topMonth?' · el mes más caro: '+st.topMonth.toLowerCase():'')});
+  if(st.saved)c.push({k:'Ahorro',big:fmtMoney(st.saved),sub:st.goalsDone?(st.goalsDone===1?'1 meta cumplida':st.goalsDone+' metas cumplidas'):'abonado a tus metas'});
+  if(st.events)c.push({k:'Calendario',big:st.events+(st.events===1?' evento':' eventos'),sub:'anotados este año'});
+  if(st.alarms)c.push({k:'Alarmas',big:st.alarms+(st.alarms===1?' alarma':' alarmas'),sub:'cuidando tus mañanas'});
+  return c;
+}
+function openYear(){
+  const st=yearStats(),cards=yearCards(st);
+  document.getElementById('yearTitle').textContent='Tu '+st.y+' en Vesta';
+  const box=document.getElementById('yearCards');
+  if(!cards.length){box.innerHTML='<p class="year-empty">Todavía no hay suficiente para tu resumen. Usá Vesta unas semanas y volvé.</p>';}
+  else box.replaceChildren(...cards.map((c,i)=>{
+    const d=document.createElement('div');d.className='year-card';d.style.setProperty('--i',i);
+    const k=document.createElement('div');k.className='year-k';k.textContent=c.k;
+    const b=document.createElement('div');b.className='year-big';b.textContent=c.big;
+    const s=document.createElement('div');s.className='year-sub';s.textContent=c.sub;
+    d.append(k,b,s);return d;
+  }));
+  document.getElementById('yearShare').hidden=!cards.length;
+  if(typeof closeMechSheet==='function')closeMechSheet();
+  document.getElementById('yearOverlay').classList.add('open');
+}
+function closeYear(){document.getElementById('yearOverlay').classList.remove('open');}
+// Imagen 1080×1920 para historias: se dibuja en un canvas y se comparte.
+async function shareYear(){
+  const st=yearStats(),cards=yearCards(st).slice(0,5);
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  const grd=g.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#0e1d14');grd.addColorStop(1,'#060d09');
+  g.fillStyle=grd;g.fillRect(0,0,W,H);
+  // curvas de nivel suaves de fondo
+  g.strokeStyle='rgba(156,207,166,0.10)';g.lineWidth=3;
+  for(let r=120;r<1400;r+=70){g.beginPath();g.ellipse(W*0.78,H*0.12,r,r*0.62,-0.4,0,Math.PI*2);g.stroke();}
+  g.fillStyle='#e8b273';g.font='800 44px system-ui,sans-serif';g.textBaseline='top';
+  g.fillText('TU '+st.y+' EN VESTA',90,150);
+  g.fillStyle='#e7f2e9';g.font='800 96px system-ui,sans-serif';g.fillText('Mi año',90,220);
+  let y=420;
+  for(const cd of cards){
+    g.fillStyle='rgba(20,40,28,0.78)';
+    const h=230;g.beginPath();g.roundRect(70,y,W-140,h,36);g.fill();
+    g.strokeStyle='rgba(156,207,166,0.25)';g.lineWidth=2;g.stroke();
+    g.fillStyle='#9ccfa6';g.font='700 34px system-ui,sans-serif';g.fillText(cd.k.toUpperCase(),110,y+34);
+    g.fillStyle='#ffffff';g.font='800 72px system-ui,sans-serif';g.fillText(cd.big,110,y+80);
+    g.fillStyle='rgba(231,242,233,0.75)';g.font='500 32px system-ui,sans-serif';
+    let sub=cd.sub;while(g.measureText(sub).width>W-240&&sub.length>4)sub=sub.slice(0,-2);
+    if(sub!==cd.sub)sub=sub.trimEnd()+'…';
+    g.fillText(sub,110,y+170);
+    y+=h+34;
+  }
+  g.fillStyle='rgba(231,242,233,0.6)';g.font='600 34px system-ui,sans-serif';g.fillText('Hecho con Vesta · sin cuentas, todo en mi teléfono',90,H-130);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const file=new File([blob],'mi-'+st.y+'-en-vesta.png',{type:'image/png'});
+  const data={files:[file],title:'Mi '+st.y+' en Vesta'};
+  try{
+    if(navigator.canShare&&navigator.canShare(data)){await navigator.share(data);return;}
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  showBanner('Imagen descargada',3000,'ok');
+}
+setTimeout(backupPaintLast,0);
+
+// El calendario marca los días con rutina: se redibuja cuando cambia.
+let _gymCalT=null;
+function gymCalRefresh(){clearTimeout(_gymCalT);_gymCalT=setTimeout(()=>{try{renderCalendar();}catch(e){}},400);}
 
 // ── Importar rutina ──────────────────────────────────────────────────
 // Foto, captura o PDF → tu Worker (acción 'routine') → lista para revisar.
@@ -7888,6 +8660,8 @@ if (!SW_OK && location.protocol === 'file:') {
 }
 
 async function showAppNotification(title, options) {
+  // Sin vibración: los avisos tampoco vibran (salvo la alarma sonando).
+  if (options && !Haptic.on && !/^Vesta — Alarma/.test(title)) options = Object.assign({}, options, { vibrate: [] });
   try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.ready;
@@ -9875,6 +10649,12 @@ async function showAppNotification(title, options) {
     themeSw.addEventListener('click',()=>setTheme(!document.body.classList.contains('theme-light')));
   }
   window.setVestaTheme=setTheme;
+  const vibSw=document.getElementById('vibraSwitch');
+  if(vibSw){
+    vibSw.setAttribute('aria-checked',String(Haptic.on));
+    if(!Haptic.supported){vibSw.disabled=true;document.getElementById('vibraSub').textContent='Este teléfono o navegador no permite vibrar (en iPhone no está disponible)';}
+    vibSw.addEventListener('click',()=>{Haptic.set(!Haptic.on);vibSw.setAttribute('aria-checked',String(Haptic.on));if(Haptic.on)Haptic.buzz([30]);});
+  }
 
   window.openMechSheet = function () {
     const ov=EL.mechOverlay;

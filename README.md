@@ -18,10 +18,10 @@ recomendadas · **100** SEO.
 |---|---|
 | **Alarmas** | Alarmas por día de la semana con tu propio audio o video como tono y un **color** que pinta el borde de la tarjeta |
 | **Tiempo** | Cronómetro con vueltas y temporizador con ruedas de duración y timbre propio |
-| **Presupuesto** | Pago **mensual o quincenal** (un bruto por quincena), descuento CCSS y neto; vista **Mes / 1ª / 2ª quincena** con *"Te quedan ₡X · ₡Y por día · faltan N días"*; gastos **fijos** o del mes, con quincena (1ª, 2ª o las dos) y **24 colores** para elegir; tocar un gasto lo **edita**; dona de proporciones; gráfico por mes o **por quincena**; **metas de ahorro**; exportar a **CSV** |
-| **Calendario** | Eventos de un día o de un rango, con hora o todo el día; eventos que se **repiten cada semana o cada mes**; aviso el día antes, el mismo día y **1 hora antes**; pronóstico del día elegido; exportar a **.ics** (Google / Apple Calendar / Outlook) |
-| **Armario** | Librería de prendas con foto (Muro o Cuadrícula), generador de outfits por colores y clima, IA que describe la prenda y elige el mejor outfit; **historial** de lo que te pusiste: no repite el outfit de hoy ni el de ayer y muestra qué prendas no usás hace 30 días; **compartir** el outfit con el menú del teléfono |
-| **Gym** | Rutina por día con series y repeticiones, **importar la rutina** desde foto, captura, PDF (con IA) o TXT/CSV (sin IA), **descanso entre series** (1:00, 1:30, 2:00) y cargas máximas con **gráfico de progreso** por ejercicio |
+| **Presupuesto** | Pago **mensual o quincenal** (un bruto por quincena), descuento **CCSS 10,83 %** e **impuesto de renta** con los tramos de Hacienda (y créditos por hijos y cónyuge), neto exacto; **aguinaldo** estimado con cuenta regresiva al 20 de diciembre; **aviso el día de pago**; vista **Mes / 1ª / 2ª quincena** con *"Te quedan ₡X · ₡Y por día · faltan N días"*; gastos **fijos** o del mes, con quincena (1ª, 2ª o las dos) y **24 colores** para elegir; tocar un gasto lo **edita**; dona de proporciones; gráfico por mes o **por quincena**; **metas de ahorro**; exportar a **CSV** |
+| **Calendario** | **Feriados de Costa Rica** marcados (con Semana Santa calculada), **días de rutina del gym** marcados, eventos de un día o de un rango, con hora o todo el día; tocar un evento lo **edita** (días, hora, texto, repetición y aviso); eventos que se **repiten cada semana o cada mes**; aviso el día antes, el mismo día y **1 hora antes**; pronóstico del día elegido; exportar a **.ics** (Google / Apple Calendar / Outlook) |
+| **Armario** | Librería de prendas con foto (Muro o Cuadrícula), **ocasión** por prenda (Casual, Formal, Trabajo, Gym, Salida) y elegir para qué es antes de generar (o lo deduce de tus eventos de hoy), **En lavandería** para que no te la sugiera, generador de outfits por colores y clima, IA que describe la prenda y elige el mejor outfit; **historial** de lo que te pusiste: no repite el outfit de hoy ni el de ayer y muestra qué prendas no usás hace 30 días; **compartir** el outfit con el menú del teléfono |
+| **Gym** | **Racha** de semanas seguidas con "Entrené hoy", rutina por día con series y repeticiones, **importar la rutina** desde foto, captura, PDF (con IA) o TXT/CSV (sin IA), **descanso entre series** (1:00, 1:30, 2:00) y cargas máximas con **gráfico de progreso** por ejercicio |
 
 > Los avisos del calendario y las alarmas funcionan con Vesta abierta o en segundo
 > plano. Una página web no puede despertarse sola con la app cerrada sin un servidor
@@ -111,7 +111,7 @@ GitHub Pages sirve la rama configurada. Con hacer commit y push alcanza.
 El `sw.js` usa estrategia *network-first* para el HTML, así que la versión nueva
 se ve en la siguiente carga, sin tener que borrar la caché a mano.
 Cada vez que cambie algo estructural, subí el número en `CACHE_NAME`
-(va en `vesta-cache-v27`).
+(va en `vesta-cache-v29`).
 
 ---
 
@@ -354,8 +354,8 @@ entre Vesta y Gemini:
 
 | Dato | Dónde |
 |---|---|
-| Alarmas, sueldo, forma de pago (`bat_pay`), gastos, historial por mes (`bat_exp_hist`) y por quincena (`bat_exp_histq`), metas (`bat_goals`), calendario, clima | `localStorage` |
-| Sonidos de alarmas (`alarm_audio_<id>`), sonido del temporizador, prendas, outfits guardados, historial de uso (`aw_worn`), rutina y cargas del gym | IndexedDB `VestaDB` |
+| Alarmas, sueldo, forma de pago, hijos, cónyuge y fecha de ingreso (`bat_pay`), vibración (`vesta_vibra`), última copia (`vesta_backup_last`), gastos, historial por mes (`bat_exp_hist`) y por quincena (`bat_exp_histq`), metas (`bat_goals`), calendario, clima | `localStorage` |
+| Sonidos de alarmas (`alarm_audio_<id>`), sonido del temporizador, prendas (con ocasión y lavandería), outfits guardados, historial de uso (`aw_worn`, ~13 meses), rutina, cargas y días entrenados (`bat_gym_log`) | IndexedDB `VestaDB` |
 
 Los sonidos de alarmas están en IndexedDB porque pesan megabytes: en `localStorage`
 llenaban el límite de ~5 MB y congelaban la app al guardar. Los de versiones
@@ -424,6 +424,56 @@ showBanner('Sueldo guardado', 3000, 'ok');
 
 ## Qué cambió en esta versión (diciembre 2026)
 
+**Hecho para Costa Rica**
+
+- **CCSS 10,83 %** (desde enero 2026 sube el IVM a 4,33 %). Antes decía 10,67 %.
+- **Impuesto de renta** sobre el salario, por tramos mensuales del bruto:
+
+  | Año | Exento hasta | 10 % | 15 % | 20 % | 25 % sobre | Crédito hijo / cónyuge |
+  |---|---|---|---|---|---|---|
+  | 2026 (Dec. 45333-H) | ₡918 000 | hasta ₡1 347 000 | hasta ₡2 364 000 | hasta ₡4 727 000 | ₡4 727 000 | ₡1 710 / ₡2 590 |
+  | 2027 (Dec. 46032-H) | ₡923 000 | hasta ₡1 354 000 | hasta ₡2 377 000 | hasta ₡4 753 000 | ₡4 753 000 | ₡1 720 / ₡2 600 |
+
+  Están en el objeto `TAX` de `Vesta.html`: cada diciembre se agrega el año nuevo.
+  Con pago quincenal la renta se calcula sobre el mes y se reparte entre quincenas.
+- **Aguinaldo**: salarios brutos del 1 de diciembre al 30 de noviembre ÷ 12, con la
+  fecha en que empezaste en el trabajo. Sin CCSS ni renta. Cuenta regresiva al 20 de
+  diciembre y, el resto del año, cuánto llevás acumulado.
+- **Feriados** en el calendario (los 12 del Código de Trabajo, con el tipo de pago).
+  Semana Santa se calcula sola. En 2026 y 2027 no hay traslados a lunes.
+- **Aviso del día de pago** (15 y fin de mes si es quincenal; fin de mes si es mensual):
+  cuánto te queda para el período y por día.
+
+**Las pestañas hablan entre sí**
+
+- Armario: si hoy tenés un evento como "Turno", "Reunión", "Gym", "Boda" o "Cena",
+  sugiere la ocasión que corresponde (la podés cambiar).
+- Calendario: los días con rutina en Gym llevan una rayita turquesa y el resumen del
+  día dice cuántos ejercicios tenés.
+
+**Armario**
+
+- **Ocasión** por prenda: Casual, Formal, Trabajo, Gym, Salida (varias a la vez). Las
+  prendas sin ocasión sirven para todo. Si ya no hay combinaciones nuevas, no repite.
+- **En lavandería**: la prenda sale en gris y no se sugiere hasta que la desmarqués.
+  Un botón "Ya está todo limpio" las libera todas.
+
+**Gym**
+
+- **Racha**: "Entrené hoy" anota el día; la racha cuenta semanas seguidas con al menos
+  un entrenamiento, más la semana actual y tu mejor racha.
+
+**Vibración, copia y Tu año**
+
+- **Vibración** suave al cumplir una meta, anotar un entrenamiento, terminar el
+  descanso y marcar el outfit, con **interruptor** en la tuerquita (apaga también la de
+  los avisos; la alarma sonando sigue vibrando). La web no puede leer el modo
+  silencio del teléfono, y en iPhone no hay vibración.
+- **Copia de seguridad**: descarga un `.json` con todo y lo restaura en otro teléfono
+  (reemplaza todo, con confirmación de dos toques).
+- **Tu año en Vesta**: resumen del año (outfits, entrenamientos y racha, gastos, ahorro,
+  eventos) y una imagen vertical para historias.
+
 **Presupuesto quincenal y más exacto**
 
 - Forma de pago mensual o **quincenal**, con un bruto distinto por quincena si hace falta.
@@ -445,7 +495,7 @@ showBanner('Sueldo guardado', 3000, 'ok');
 
 - Gym: **importar rutina** desde foto, captura, PDF (IA) o TXT/CSV (sin IA), con
   pantalla de revisión y *Agregar* o *Reemplazar*.
-- Calendario: exportar a **.ics**. Armario: **compartir** el outfit.
+- Calendario: **editar eventos** tocándolos (los días y la hora se cambian en la Agenda) y exportar a **.ics**. Armario: **compartir** el outfit.
 - Worker con la acción nueva `routine`.
 
 **Arreglos**
