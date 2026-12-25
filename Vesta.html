@@ -142,6 +142,12 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;height:100%;}
+/* Sin zoom con doble toque (en el teléfono se sentía como un error al tocar
+   rápido). Pellizcar para hacer zoom SIGUE funcionando: quitarlo del todo
+   (user-scalable=no) es malo para quien necesita agrandar la letra y baja
+   la nota de accesibilidad. touch-action se suma con lo de los hijos, así
+   que basta con ponerlo en html. */
+html{touch-action:manipulation;}
 
 /* ── Feedback táctil por defecto ───────────────────────────────────
    Cualquier <button> (o elemento role="button", como el acordeón de
